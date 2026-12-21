@@ -612,7 +612,7 @@ export default function ReadyFormsHubTab({ externalSector }: ReadyFormsHubTabPro
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">* اختيار ملف من الجهاز (Word / Excel / PDF / فيديو)</label>
+            <label className="block text-xs font-bold text-slate-700 mb-1">*إرفاق ملف جاهز (Word / Excel / PDF / فيديو)</label>
             <input
               type="file"
               required
@@ -637,7 +637,7 @@ export default function ReadyFormsHubTab({ externalSector }: ReadyFormsHubTabPro
         <div className="flex justify-end">
           <button
             type="submit"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold bg-emerald-700 text-white hover:bg-emerald-800 transition"
+            className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[2.5rem] rounded-xl text-sm font-bold bg-emerald-700 text-white hover:bg-emerald-800 transition"
           >
             <FolderUp className="w-4 h-4" />
             إرفاق وحفظ النموذج
