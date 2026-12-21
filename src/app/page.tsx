@@ -343,7 +343,7 @@ export default function HomePage() {
             )}
           </div>
 
-          <nav className="mt-3 flex flex-nowrap items-center gap-2 overflow-x-auto pb-1">
+          <nav className="mt-3 flex flex-nowrap items-center gap-2 overflow-x-auto scroll-px-2 px-2 pb-1">
             {navItems.map((item) => {
               const selected = activeTab === item.key;
               return (
@@ -444,6 +444,7 @@ export default function HomePage() {
     </main>
   );
 }
+
 
 
 
