@@ -203,7 +203,7 @@ export default function ClinicEmergencyTab({
   const handleExportPdf = () => {
     exportPrintablePdfReport(
       'تقرير العيادة والطوارئ والإسعافات الأولية',
-      `إجمالي الحالات المعروضة: ${filteredLogs.length} | تحتاج متابعة/تصعيد: ${stats.followUp}`,
+      `تقرير العيادة والطوارئ | الإجمالي: ${filteredLogs.length} | تحتاج متابعة / تصعيد: ${stats.followUp}`,
       [
         'رمز الحالة',
         'التاريخ',
@@ -245,7 +245,7 @@ export default function ClinicEmergencyTab({
             className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition"
           >
             <FileDown className="w-4 h-4" />
-            تصدير CSV ({filteredLogs.length})
+              تصدير CSV ({filteredLogs.length})
           </button>
           <button
             type="button"
@@ -253,7 +253,7 @@ export default function ClinicEmergencyTab({
             className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold bg-slate-800 text-white hover:bg-slate-900 transition"
           >
             <FileText className="w-4 h-4" />
-            طباعة / PDF
+              طباعة / PDF
           </button>
         </div>
       </div>
@@ -262,14 +262,14 @@ export default function ClinicEmergencyTab({
         <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div className="flex items-center gap-2.5 text-amber-900 text-sm font-bold">
             <CalendarClock className="w-5 h-5 text-amber-600 shrink-0" />
-            <span>تنبيه: يوجد {stats.followUp} سجل عيادة أو طوارئ بحاجة لمتابعة أو تصعيد.</span>
+            <span>تنبيه المتابعة: يوجد {stats.followUp} سجل يحتاج متابعة أو تصعيد.</span>
           </div>
           <button
             type="button"
             onClick={() => setNeedsActionOnly((prev) => !prev)}
             className="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-600 text-white hover:bg-amber-700 transition self-start sm:self-auto"
           >
-            {needsActionOnly ? 'عرض كل السجلات' : `عرض المحتاجة لمتابعة (${stats.followUp})`}
+            {needsActionOnly ? 'عرض الكل' : `عرض المحتاجة للمتابعة (${stats.followUp})`}
           </button>
         </div>
       )}
@@ -520,7 +520,7 @@ export default function ClinicEmergencyTab({
             }`}
           >
             <CalendarClock className="w-4 h-4" />
-            {needsActionOnly ? `عرض المحتاجة لمتابعة (${stats.followUp})` : `فلتر المتابعة والتصعيد (${stats.followUp})`}
+            {needsActionOnly ? 'عرض الكل' : `عرض المحتاجة للمتابعة (${stats.followUp})`}
           </button>
           <span className="text-xs text-slate-500">عدد النتائج المعروضة: {filteredLogs.length}</span>
         </div>
@@ -562,7 +562,7 @@ export default function ClinicEmergencyTab({
                     <td className="py-3 px-4 text-xs whitespace-nowrap">
                       <div className="text-slate-600">{item.createdAt}</div>
                       {item.followUpDate && (
-                        <div className="mt-0.5 font-semibold text-amber-700">متابعة: <span dir="ltr">{item.followUpDate}</span></div>
+                  <div className="mt-0.5 font-semibold text-amber-700">متابعة: <span dir="ltr">{item.followUpDate}</span></div>
                       )}
                     </td>
                     <td className="py-3 px-4 font-medium text-slate-900 whitespace-nowrap">
