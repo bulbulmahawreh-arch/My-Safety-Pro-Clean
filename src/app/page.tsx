@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 import { ShieldAlert, Siren, BellRing, Flame, GraduationCap, BarChart3, FileCheck, Settings } from 'lucide-react';
 import { logAudit } from '../lib/safetySync';
 
@@ -343,7 +343,7 @@ export default function HomePage() {
             )}
           </div>
 
-          <nav className="mt-3 flex flex-wrap gap-2">
+          <nav className="mt-3 flex flex-nowrap items-center gap-2 overflow-x-auto pb-1">
             {navItems.map((item) => {
               const selected = activeTab === item.key;
               return (
@@ -351,7 +351,7 @@ export default function HomePage() {
                   key={item.key}
                   type="button"
                   onClick={() => setActiveTab(item.key)}
-                  className={`rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
+                  className={`shrink-0 whitespace-nowrap min-h-[2.5rem] inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
                     selected
                       ? 'bg-[#0369a1] text-white shadow-sm shadow-cyan-200'
                       : 'border border-[#6ba8c2] bg-[#d6ebf5] text-[#0b2e3d] hover:bg-[#bfe0ef]'
@@ -444,6 +444,7 @@ export default function HomePage() {
     </main>
   );
 }
+
 
 
 
