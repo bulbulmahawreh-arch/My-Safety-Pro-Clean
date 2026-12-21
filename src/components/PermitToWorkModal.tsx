@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -509,7 +509,7 @@ export default function PermitToWorkModal({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white"
+            className="inline-flex min-h-[2.5rem] min-w-[2.5rem] items-center justify-center rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white"
             aria-label="إغلاق نظام تصاريح العمل"
           >
             <X className="h-5 w-5" />
