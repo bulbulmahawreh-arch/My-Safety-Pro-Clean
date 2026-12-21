@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useEffect, useState } from 'react';
 import {
@@ -406,7 +406,7 @@ export default function WaterAndHandheldFireModule({
               type="text"
               value={extNotes}
               onChange={(e) => setExtNotes(e.target.value)}
-              placeholder="مؤشر الضغط ضمن الأخضر، الأختام سليمة، الوصول سهل..."
+              placeholder="مثال: مؤشر الضغط ضمن الأخضر، الأختام سليمة..."
               className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
             />
           </div>
@@ -414,7 +414,7 @@ export default function WaterAndHandheldFireModule({
           <div className="flex items-end">
             <button
               type="submit"
-              className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-bold bg-emerald-700 text-white hover:bg-emerald-800 transition"
+              className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[2.5rem] rounded-xl text-sm font-bold bg-emerald-700 text-white hover:bg-emerald-800 transition"
             >
               <PlusCircle className="w-4 h-4" />
               إضافة طفاية
