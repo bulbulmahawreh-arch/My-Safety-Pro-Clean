@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useMemo, useState } from 'react';
 import {
@@ -242,7 +242,7 @@ export default function ClinicEmergencyTab({
           <button
             type="button"
             onClick={handleExportCsv}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition"
+            className="inline-flex shrink-0 items-center gap-1.5 px-3.5 py-2 min-h-[2.5rem] rounded-xl text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition"
           >
             <FileDown className="w-4 h-4" />
               تصدير CSV ({filteredLogs.length})
@@ -250,7 +250,7 @@ export default function ClinicEmergencyTab({
           <button
             type="button"
             onClick={handleExportPdf}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold bg-slate-800 text-white hover:bg-slate-900 transition"
+            className="inline-flex shrink-0 items-center gap-1.5 px-3.5 py-2 min-h-[2.5rem] rounded-xl text-sm font-semibold bg-slate-800 text-white hover:bg-slate-900 transition"
           >
             <FileText className="w-4 h-4" />
               طباعة / PDF

@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useEffect, useMemo, useState } from 'react';
 import * as XLSX from 'xlsx';
@@ -637,7 +637,7 @@ export default function ReadyFormsHubTab({ externalSector }: ReadyFormsHubTabPro
         <div className="flex justify-end">
           <button
             type="submit"
-            className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[2.5rem] rounded-xl text-sm font-bold bg-emerald-700 text-white hover:bg-emerald-800 transition"
+            className="inline-flex shrink-0 items-center gap-2 px-5 py-2.5 min-h-[2.5rem] rounded-xl text-sm font-bold bg-emerald-700 text-white hover:bg-emerald-800 transition"
           >
             <FolderUp className="w-4 h-4" />
             إرفاق وحفظ النموذج
@@ -695,3 +695,4 @@ export default function ReadyFormsHubTab({ externalSector }: ReadyFormsHubTabPro
     </div>
   );
 }
+
