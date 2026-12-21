@@ -1,0 +1,449 @@
+'use client';
+import { ShieldAlert, Siren, BellRing, Flame, GraduationCap, BarChart3, FileCheck, Settings } from 'lucide-react';
+import { logAudit } from '../lib/safetySync';
+
+import React, { Component, type ErrorInfo, type ReactNode, useEffect, useState } from 'react';
+import BrandLogo from '../components/BrandLogo';
+import { useLanguage } from '../i18n/LanguageContext';
+import SafetyRecordsTab from '../components/tabs/SafetyRecordsTab';
+import ClinicEmergencyTab from '../components/tabs/ClinicEmergencyTab';
+import EvacuationPlanTab from '../components/tabs/EvacuationPlanTab';
+import PermitsEquipmentTab from '../components/tabs/PermitsEquipmentTab';
+import TrainingAwarenessTab from '../components/tabs/TrainingAwarenessTab';
+import RiskAnalysisTab from '../components/tabs/RiskAnalysisTab';
+import SettingsZonesTab from '../components/tabs/SettingsZonesTab';
+import ReadyFormsHubTab from '../components/tabs/ReadyFormsHubTab';
+import { isSupabaseConfigured } from '../lib/supabase';
+import {
+  loadSafetyRecords,
+  addSafetyRecord,
+  updateSafetyStatus,
+  deleteSafetyRecord,
+  loadClinicLogs,
+  addClinicLog,
+  updateClinicStatus,
+  deleteClinicLog,
+  loadUserWorkspaces,
+  type WorkspaceItem,
+  loadDepartments,
+  saveDepartments,
+  loadZones,
+  saveZones,
+  loadVehicleInspections,
+  saveVehicleInspections,
+  loadWorkPermits,
+  saveWorkPermits,
+  loadFireAlarms,
+  saveFireAlarms,
+  loadTrainingSessions,
+  saveTrainingSessions,
+  loadRiskAssessments,
+  saveRiskAssessments,
+} from '../services/safetyStorageService';
+import type {
+  SafetyRecord,
+  ClinicEmergencyEntry,
+  MainMenuKey,
+  DepartmentItem,
+  ZoneItem,
+  VehicleInspectionEntry,
+  WorkPermitEntry,
+  FireAlarmEntry,
+  TrainingSessionEntry,
+  RiskAssessmentEntry,
+} from '../types/safety';
+
+type ExtendedMenuKey = MainMenuKey | 'ready_forms';
+
+class TabErrorBoundary extends Component<
+  { children: ReactNode; tabName: string },
+  { hasError: boolean; message: string }
+> {
+  constructor(props: { children: ReactNode; tabName: string }) {
+    super(props);
+    this.state = { hasError: false, message: '' };
+  }
+
+  static getDerivedStateFromError(error: Error) {
+    return { hasError: true, message: error?.message || 'حدث خطأ أثناء تحميل التبويب.' };
+  }
+
+  componentDidCatch(error: Error, info: ErrorInfo) {
+    console.error(`Tab error [${this.props.tabName}]:`, error, info);
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="space-y-2 rounded-xl border border-cyan-300 bg-cyan-50 p-5 text-cyan-950">
+          <div className="font-bold">تعذر تشغيل تبويب: {this.props.tabName}</div>
+          <p className="text-sm text-cyan-800">{this.state.message}</p>
+          <button
+            type="button"
+            onClick={() => this.setState({ hasError: false, message: '' })}
+            className="rounded-xl bg-cyan-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#075985]"
+          >
+            إعادة محاولة التبويب
+          </button>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
+export default function HomePage() {
+  const { t, dir } = useLanguage();
+  const isAr = dir === 'rtl';
+
+  const [activeTab, setActiveTab] = useState<ExtendedMenuKey | 'evacuation_plan'>('safety_risk');
+  const [safetyRecords, setSafetyRecords] = useState<SafetyRecord[]>([]);
+  const [clinicLogs, setClinicLogs] = useState<ClinicEmergencyEntry[]>([]);
+  const [departments, setDepartments] = useState<DepartmentItem[]>([]);
+  const [zones, setZones] = useState<ZoneItem[]>([]);
+  const [vehicles, setVehicles] = useState<VehicleInspectionEntry[]>([]);
+  const [permits, setPermits] = useState<WorkPermitEntry[]>([]);
+  const [alarms, setAlarms] = useState<FireAlarmEntry[]>([]);
+  const [trainings, setTrainings] = useState<TrainingSessionEntry[]>([]);
+  const [risks, setRisks] = useState<RiskAssessmentEntry[]>([]);
+  const [workspaces, setWorkspaces] = useState<WorkspaceItem[]>([]);
+  const [activeWorkspaceId, setActiveWorkspaceId] = useState<string | null>(null);
+  const [statusBanner, setStatusBanner] = useState<string>('');
+  const [isLoadingRecords, setIsLoadingRecords] = useState<boolean>(false);
+
+  const resolvedWorkspaceId = activeWorkspaceId?.trim() || 'default';
+  const supabaseReady = isSupabaseConfigured();
+
+  const refreshRecords = async (wsId: string = resolvedWorkspaceId) => {
+    setIsLoadingRecords(true);
+    try {
+      const [safetyRes, clinicRes] = await Promise.all([
+        loadSafetyRecords(wsId),
+        loadClinicLogs(wsId),
+      ]);
+      const safeRecords = Array.isArray(safetyRes)
+        ? safetyRes
+        : ((safetyRes as { records?: unknown[] } | null | undefined)?.records ?? []);
+      const safeLogs = Array.isArray(clinicRes)
+        ? clinicRes
+        : ((clinicRes as { logs?: unknown[] } | null | undefined)?.logs ?? []);
+      setSafetyRecords(safeRecords as unknown as SafetyRecord[]);
+      setClinicLogs(safeLogs as unknown as ClinicEmergencyEntry[]);
+    } finally {
+      setIsLoadingRecords(false);
+    }
+  };
+
+  useEffect(() => {
+    let active = true;
+    async function init() {
+      try {
+        const [deptRows, zoneRows, vehicleRows, permitRows, alarmRows, trainingRows, riskRows] =
+          await Promise.all([
+            loadDepartments(activeWorkspaceId),
+            loadZones(activeWorkspaceId),
+            loadVehicleInspections(activeWorkspaceId),
+            loadWorkPermits(activeWorkspaceId),
+            loadFireAlarms(activeWorkspaceId),
+            loadTrainingSessions(activeWorkspaceId),
+            loadRiskAssessments(activeWorkspaceId),
+          ]);
+        if (!active) return;
+        setDepartments(deptRows as unknown as DepartmentItem[]);
+        setZones(zoneRows as unknown as ZoneItem[]);
+        setVehicles(vehicleRows as unknown as VehicleInspectionEntry[]);
+        setPermits(permitRows as unknown as WorkPermitEntry[]);
+        setAlarms(alarmRows as unknown as FireAlarmEntry[]);
+        setTrainings(trainingRows as unknown as TrainingSessionEntry[]);
+        setRisks(riskRows as unknown as RiskAssessmentEntry[]);
+
+        const remoteWorkspaces = await loadUserWorkspaces().catch(() => []);
+        if (active && Array.isArray(remoteWorkspaces)) {
+          setWorkspaces(remoteWorkspaces as WorkspaceItem[]);
+        }
+        await refreshRecords(resolvedWorkspaceId);
+      } catch {
+        // Keep safe initial state
+      }
+    }
+    void init();
+    return () => {
+      active = false;
+    };
+  }, [activeWorkspaceId, resolvedWorkspaceId, supabaseReady]);
+
+  const handleAddSafety = async (record: Record<string, unknown>) => {
+    const result = await addSafetyRecord({
+      ...record,
+      workspace_id: activeWorkspaceId ?? resolvedWorkspaceId,
+    } as Parameters<typeof addSafetyRecord>[0]);
+    const safeResult = Array.isArray(result)
+      ? result
+      : ((result as { records?: unknown[] } | null | undefined)?.records ?? []);
+    setSafetyRecords(safeResult as unknown as SafetyRecord[]);
+    setStatusBanner(t.common?.savedSuccess || 'تم حفظ السجل بنجاح.');
+  };
+
+  const handleChangeSafetyStatus = async (id: string, status: SafetyRecord['status']) => {
+    const result = await updateSafetyStatus(id, status, activeWorkspaceId ?? resolvedWorkspaceId);
+    setSafetyRecords(Array.isArray(result) ? result : (result?.records ?? []));
+        try { await logAudit({ action: 'upsert', entityType: 'safety_record', entityId: id }); } catch {}
+    setStatusBanner(t.common?.updatedSuccess || 'تم تحديث الحالة.');
+  };
+
+  const handleDeleteSafety = async (id: string) => {
+    const result = await deleteSafetyRecord(id, activeWorkspaceId ?? resolvedWorkspaceId);
+    const safeResult = Array.isArray(result)
+      ? result
+      : ((result as { records?: unknown[] } | null | undefined)?.records ?? []);
+    setSafetyRecords(safeResult as unknown as SafetyRecord[]);
+    setStatusBanner(t.common?.deletedSuccess || 'تم حذف السجل.');
+  };
+
+  useEffect(() => {
+    const onDeleteRecordEvent = (event: Event) => {
+      const id = (event as CustomEvent<{ id?: string }>).detail?.id;
+      if (!id) return;
+      void handleDeleteSafety(id);
+    };
+    const onStatusChangeEvent = (event: Event) => {
+      const detail = (event as CustomEvent<{ id?: string; status?: SafetyRecord['status'] }>).detail;
+      if (!detail?.id || !detail?.status) return;
+      void handleChangeSafetyStatus(detail.id, detail.status);
+    };
+    window.addEventListener('safety-record-delete', onDeleteRecordEvent as EventListener);
+    window.addEventListener('safety-record-status-change', onStatusChangeEvent as EventListener);
+    return () => {
+      window.removeEventListener('safety-record-delete', onDeleteRecordEvent as EventListener);
+      window.removeEventListener('safety-record-status-change', onStatusChangeEvent as EventListener);
+    };
+  }, [handleChangeSafetyStatus, handleDeleteSafety]);
+
+  const handleAddClinic = async (entry: ClinicEmergencyEntry) => {
+    const result = await addClinicLog(entry, activeWorkspaceId ?? resolvedWorkspaceId);
+    const safeLogs = Array.isArray(result)
+      ? result
+      : ((result as { logs?: unknown[] } | null | undefined)?.logs ?? []);
+    setClinicLogs(safeLogs as unknown as ClinicEmergencyEntry[]);
+    setStatusBanner(t.common?.savedSuccess || 'تم حفظ بلاغ العيادة.');
+  };
+
+  const handleChangeClinicStatus = async (id: string, status: ClinicEmergencyEntry['status']) => {
+    const result = await updateClinicStatus(
+      id,
+      status as unknown as Parameters<typeof updateClinicStatus>[1],
+      activeWorkspaceId ?? resolvedWorkspaceId
+    );
+    const safeLogs = Array.isArray(result)
+      ? result
+      : ((result as { logs?: unknown[] } | null | undefined)?.logs ?? []);
+    setClinicLogs(safeLogs as unknown as ClinicEmergencyEntry[]);
+        try { await logAudit({ action: 'upsert', entityType: 'safety_record', entityId: id }); } catch {}
+    setStatusBanner(t.common?.updatedSuccess || 'تم تحديث حالة البلاغ.');
+  };
+
+  const handleDeleteClinic = async (id: string) => {
+    const result = await deleteClinicLog(id, activeWorkspaceId ?? resolvedWorkspaceId);
+    const safeLogs = Array.isArray(result)
+      ? result
+      : ((result as { logs?: unknown[] } | null | undefined)?.logs ?? []);
+    setClinicLogs(safeLogs as unknown as ClinicEmergencyEntry[]);
+    setStatusBanner(t.common?.deletedSuccess || 'تم حذف البلاغ.');
+  };
+
+  // معالجات الحفظ للتبويبات الأربعة
+  const handleSaveDepartments = (items: DepartmentItem[]) => {
+    setDepartments(items);
+    void saveDepartments(items);
+    setStatusBanner('تم حفظ الأقسام بنجاح.');
+  };
+
+  const handleSaveZones = (items: ZoneItem[]) => {
+    setZones(items);
+    void saveZones(items);
+    setStatusBanner('تم حفظ المناطق بنجاح.');
+  };
+
+  const handleSaveVehicles = (items: VehicleInspectionEntry[]) => {
+    setVehicles(items);
+    void saveVehicleInspections(items);
+    setStatusBanner('تم حفظ فحوصات المركبات بنجاح.');
+  };
+
+  const handleSavePermits = (items: WorkPermitEntry[]) => {
+    setPermits(items);
+    void saveWorkPermits(items);
+    setStatusBanner('تم حفظ تصاريح العمل بنجاح.');
+  };
+
+  const handleSaveAlarms = (items: FireAlarmEntry[]) => {
+    setAlarms(items);
+    void saveFireAlarms(items);
+    setStatusBanner('تم حفظ بيانات الإنذار بنجاح.');
+  };
+
+  const handleSaveTrainings = (items: TrainingSessionEntry[]) => {
+    setTrainings(items);
+    void saveTrainingSessions(items);
+    setStatusBanner('تم حفظ جلسات التدريب بنجاح.');
+  };
+
+  const handleSaveRisks = (items: RiskAssessmentEntry[]) => {
+    setRisks(items);
+    void saveRiskAssessments(items);
+    setStatusBanner('تم حفظ تقييمات المخاطر بنجاح.');
+  };
+
+  const navItems: { key: ExtendedMenuKey | 'evacuation_plan'; label: string; icon: any }[] = [
+  { key: 'safety_risk', label: isAr ? 'سجل المخاطر والتفتيش' : 'Safety Risk & Inspection', icon: ShieldAlert },
+  { key: 'clinic_emergency', label: isAr ? 'العيادة والطوارئ' : 'Clinic & Emergency', icon: Siren },
+  { key: 'evacuation_plan', label: isAr ? 'خطة الإخلاء والطوارئ' : 'Evacuation Plan', icon: BellRing },
+  { key: 'permits_equipment', label: isAr ? 'التصاريح والمعدات' : 'Permits & Equipment', icon: Flame },
+  { key: 'training_awareness', label: isAr ? 'التدريب والتوعية' : 'Training & Awareness', icon: GraduationCap },
+  { key: 'risk_analysis', label: isAr ? 'تحليل المخاطر' : 'Risk Analysis', icon: BarChart3 },
+  { key: 'ready_forms', label: isAr ? 'النماذج الجاهزة' : 'Ready Forms', icon: FileCheck },
+  { key: 'settings_zones', label: isAr ? 'الإعدادات والمناطق' : 'Settings & Zones', icon: Settings },
+];
+
+  const activeNavLabel = navItems.find((n) => n.key === activeTab)?.label ?? '';
+
+  return (
+    <main dir={isAr ? 'rtl' : 'ltr'} className="min-h-screen bg-[#cfe8f3] p-4 text-cyan-950 md:p-6">
+      <div className="mx-auto max-w-7xl space-y-5">
+        <header className="rounded-2xl border border-cyan-200 bg-white p-4 shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-cyan-100 pb-4">
+            <div className="flex items-center gap-3">
+              <div className="rounded-xl p-1">
+                <BrandLogo />
+              </div>
+              <div>
+                <h1 className="text-xl font-bold text-cyan-950">
+                  {isAr ? 'منصة السلامة والصحة المهنية' : 'Safety & HSE Platform'}
+                </h1>
+                <p className="text-xs text-cyan-700">
+                  {isAr
+                    ? 'تنسيق سماوي متوازن موحّد — متابعة المخاطر والعيادة والتصاريح والتدريب'
+                    : 'Unified light-cyan HSE workspace'}
+                </p>
+              </div>
+            </div>
+            {workspaces.length > 0 && (
+              <select
+                value={activeWorkspaceId ?? ''}
+                onChange={(e) => setActiveWorkspaceId(e.target.value || null)}
+                className="rounded-xl border border-cyan-300 bg-cyan-50 px-3 py-2 text-xs font-medium text-cyan-950"
+              >
+                <option value="">كل المساحات / محلي</option>
+                {workspaces.map((ws) => (
+                  <option key={ws.id} value={ws.id}>
+                    {ws.name}
+                  </option>
+                ))}
+              </select>
+            )}
+          </div>
+
+          <nav className="mt-3 flex flex-wrap gap-2">
+            {navItems.map((item) => {
+              const selected = activeTab === item.key;
+              return (
+                <button
+                  key={item.key}
+                  type="button"
+                  onClick={() => setActiveTab(item.key)}
+                  className={`rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
+                    selected
+                      ? 'bg-[#0369a1] text-white shadow-sm shadow-cyan-200'
+                      : 'border border-[#6ba8c2] bg-[#d6ebf5] text-[#0b2e3d] hover:bg-[#bfe0ef]'
+                  }`}
+                >
+                  {(() => { const IconComp = (item as any).icon; return IconComp ? <IconComp className="w-5 h-5 shrink-0" /> : null; })()}<span>{item.label}</span>
+                </button>
+              );
+            })}
+          </nav>
+        </header>
+
+        {statusBanner && (
+          <div className="flex items-center justify-between rounded-xl border border-[#6ba8c2] bg-[#d6ebf5] px-4 py-2.5 text-xs font-medium text-cyan-950">
+            <span>{statusBanner}</span>
+            <button
+              type="button"
+              onClick={() => setStatusBanner('')}
+              className="text-cyan-700 hover:text-cyan-950"
+            >
+              ✕
+            </button>
+          </div>
+        )}
+
+        <section className="rounded-2xl border border-cyan-200 bg-white p-4 shadow-sm md:p-6">
+          <TabErrorBoundary tabName={activeNavLabel}>
+            {activeTab === 'safety_risk' && (
+              <SafetyRecordsTab
+                {...({
+                  records: safetyRecords,
+                  workspaceId: resolvedWorkspaceId,
+                  onAddRecord: handleAddSafety,
+                  onUpdateStatus: handleChangeSafetyStatus,
+                  onDeleteRecord: handleDeleteSafety,
+                  onRefresh: () => refreshRecords(resolvedWorkspaceId),
+                  isLoading: isLoadingRecords,
+                } as Record<string, unknown>)}
+              />
+            )}
+            {activeTab === 'clinic_emergency' && (
+              <ClinicEmergencyTab
+                logs={clinicLogs}
+                onAddLog={handleAddClinic}
+                onUpdateStatus={handleChangeClinicStatus}
+                onDeleteLog={handleDeleteClinic}
+              />
+            )}
+            {activeTab === 'permits_equipment' && (
+              <PermitsEquipmentTab
+                departments={departments}
+                zones={zones}
+                vehicles={vehicles}
+                onSaveVehicles={handleSaveVehicles}
+                permits={permits}
+                onSavePermits={handleSavePermits}
+                alarms={alarms}
+                onSaveAlarms={handleSaveAlarms}
+              />
+            )}
+            {activeTab === 'training_awareness' && (
+              <TrainingAwarenessTab
+                departments={departments}
+                zones={zones}
+                sessions={trainings}
+                onSaveSessions={handleSaveTrainings}
+              />
+            )}
+            {activeTab === 'risk_analysis' && (
+              <RiskAnalysisTab
+                departments={departments}
+                zones={zones}
+                assessments={risks}
+                onSaveAssessments={handleSaveRisks}
+              />
+            )}
+            {activeTab === 'ready_forms' && <ReadyFormsHubTab />}
+          {activeTab === 'evacuation_plan' && <EvacuationPlanTab />}
+            {activeTab === 'settings_zones' && (
+              <SettingsZonesTab
+                departments={departments}
+                onSaveDepartments={handleSaveDepartments}
+                zones={zones}
+                onSaveZones={handleSaveZones}
+              />
+            )}
+          </TabErrorBoundary>
+        </section>
+      </div>
+    </main>
+  );
+}
+
+
+
