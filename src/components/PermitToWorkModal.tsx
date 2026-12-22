@@ -751,6 +751,7 @@ export default function PermitToWorkModal({
                           <span>{permit.approvedBy}</span>
                           {permit.approvedAt ? ` • (${permit.approvedAt})` : ''}
                         </div>
+                          {/* eslint-disable-next-line @next/next/no-img-element -- Digital signature data URL */}
                         <img
                           src={permit.signatureDataUrl}
                           alt="Digital Signature"

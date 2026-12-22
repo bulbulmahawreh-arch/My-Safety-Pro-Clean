@@ -1,6 +1,7 @@
-﻿'use client';
+/* eslint-disable @next/next/no-img-element */
+'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useState , useCallback } from 'react';
 import {
   Activity,
   AlertCircle,
@@ -110,11 +111,11 @@ export default function ClinicEmergencyTab({
 
   const todayStr = getTodayDateString();
 
-  const isNeedsFollowUp = (item: ClinicEmergencyEntry) => {
+  const isNeedsFollowUp = useCallback((item: ClinicEmergencyEntry) => {
     if (item.status === 'Follow-up' || item.status === 'Escalated') return true;
     if (item.followUpDate && item.followUpDate <= todayStr && item.status !== 'Resolved') return true;
     return false;
-  };
+  }, [todayStr]);
 
   const stats = useMemo(() => {
     return {
@@ -123,7 +124,7 @@ export default function ClinicEmergencyTab({
       followUp: logs.filter((l) => isNeedsFollowUp(l)).length,
       drills: logs.filter((l) => l.incidentType === 'Emergency Drill').length,
     };
-  }, [logs, todayStr]);
+  }, [logs, isNeedsFollowUp]);
 
   const filteredLogs = useMemo(() => {
     return logs.filter((item) => {
@@ -140,7 +141,7 @@ export default function ClinicEmergencyTab({
         (item.followUpDate || '').toLowerCase().includes(q);
       return matchesType && matchesStatus && matchesAction && matchesQuery;
     });
-  }, [logs, searchQuery, typeFilter, statusFilter, needsActionOnly, todayStr]);
+  }, [logs, searchQuery, typeFilter, statusFilter, needsActionOnly, isNeedsFollowUp]);
 
   const handleAttachmentChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     setAttachmentError('');
