@@ -114,7 +114,7 @@ export default function HomePage() {
   const resolvedWorkspaceId = activeWorkspaceId?.trim() || 'default';
   const supabaseReady = isSupabaseConfigured();
 
-  const refreshRecords = async (wsId: string = resolvedWorkspaceId) => {
+  const refreshRecords = useCallback(async (wsId: string = resolvedWorkspaceId) => {
     setIsLoadingRecords(true);
     try {
       const [safetyRes, clinicRes] = await Promise.all([
@@ -132,7 +132,7 @@ export default function HomePage() {
     } finally {
       setIsLoadingRecords(false);
     }
-  };
+  }, [resolvedWorkspaceId]);
 
   useEffect(() => {
     let active = true;
@@ -170,7 +170,7 @@ export default function HomePage() {
     return () => {
       active = false;
     };
-  }, [activeWorkspaceId, resolvedWorkspaceId, supabaseReady]);
+  }, [activeWorkspaceId, resolvedWorkspaceId, supabaseReady, refreshRecords]);
 
   const handleAddSafety = async (record: Record<string, unknown>) => {
     const result = await addSafetyRecord({
