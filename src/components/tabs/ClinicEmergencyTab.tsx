@@ -26,6 +26,7 @@ import {
 } from '../../types/safety';
 import { generateReferenceCode, sanitizeText } from '../../lib/safety-engine';
 import { exportClinicLogsToCsv, exportPrintablePdfReport } from '../../lib/export-reports';
+import { useFeatureFlags } from '@/core/hooks/useFeatureFlags';
 
 interface ClinicEmergencyTabProps {
   logs: ClinicEmergencyEntry[];
@@ -93,6 +94,7 @@ export default function ClinicEmergencyTab({
   onDeleteLog,
   piUsername,
 }: ClinicEmergencyTabProps) {
+  const { flags: featureFlags, isLoaded: flagsLoaded } = useFeatureFlags();
   const [incidentType, setIncidentType] = useState<ClinicCaseType>('First Aid');
   const [locationZone, setLocationZone] = useState('');
   const [summary, setSummary] = useState('');
