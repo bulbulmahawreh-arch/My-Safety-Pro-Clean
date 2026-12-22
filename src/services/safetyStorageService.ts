@@ -95,7 +95,11 @@ function sanitizePayload(
       ALLOWED_SAFETY_RECORD_KEYS.has(key as keyof SafetyRecordInsertPayload) &&
       value !== undefined
   );
-  return Object.fromEntries(entries) as unknown as SafetyRecordInsertPayload;
+  const payload: Partial<SafetyRecordInsertPayload> = {};
+  for (const [key, value] of entries) {
+    Reflect.set(payload, key, value);
+  }
+  return payload as SafetyRecordInsertPayload;
 }
 
 export function toSafetyRecordPayload(

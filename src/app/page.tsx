@@ -52,7 +52,7 @@ import type {
   TrainingSessionEntry,
   RiskAssessmentEntry,
 } from '../types/safety';
-import { asArray, extractClinicLogs, normalizeWorkspaceSnapshotRows } from "@/core/workspaceNormalizers";
+import { asArray, extractClinicLogs, extractSafetyRecords, normalizeWorkspaceSnapshotRows } from "@/core/workspaceNormalizers";
 
 type ExtendedMenuKey = MainMenuKey | 'ready_forms';
 
@@ -187,10 +187,7 @@ export default function HomePage() {
       ...record,
       workspace_id: activeWorkspaceId ?? resolvedWorkspaceId,
     } as Parameters<typeof addSafetyRecord>[0]);
-    const safeResult = Array.isArray(result)
-      ? result
-      : ((result as { records?: unknown[] } | null | undefined)?.records ?? []);
-    setSafetyRecords(safeResult as unknown as SafetyRecord[]);
+    setSafetyRecords(asArray<SafetyRecord>(extractSafetyRecords(result)));
     setStatusBanner(t.common?.savedSuccess || 'تم حفظ السجل بنجاح.');
   };
 
@@ -203,10 +200,7 @@ export default function HomePage() {
 
   const handleDeleteSafety = useCallback(async (id: string) => {
     const result = await deleteSafetyRecord(id, activeWorkspaceId ?? resolvedWorkspaceId);
-    const safeResult = Array.isArray(result)
-      ? result
-      : ((result as { records?: unknown[] } | null | undefined)?.records ?? []);
-    setSafetyRecords(safeResult as unknown as SafetyRecord[]);
+    setSafetyRecords(asArray<SafetyRecord>(extractSafetyRecords(result)));
     setStatusBanner(t.common?.deletedSuccess || 'تم حذف السجل.');
   }, [activeWorkspaceId, resolvedWorkspaceId, t]);
 

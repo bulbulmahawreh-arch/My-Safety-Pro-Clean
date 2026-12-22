@@ -51,3 +51,11 @@ export function extractClinicLogs(result: unknown): unknown[] {
   }
   return [];
 }
+export function extractSafetyRecords(result: unknown): unknown[] {
+  if (Array.isArray(result)) return result;
+  if (result && typeof result === 'object' && 'records' in result) {
+    const records = (result as { records?: unknown }).records;
+    return Array.isArray(records) ? records : [];
+  }
+  return [];
+}
