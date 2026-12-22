@@ -52,6 +52,7 @@ import type {
   TrainingSessionEntry,
   RiskAssessmentEntry,
 } from '../types/safety';
+import { asArray, normalizeWorkspaceSnapshotRows } from "@/core/workspaceNormalizers";
 
 type ExtendedMenuKey = MainMenuKey | 'ready_forms';
 
@@ -127,8 +128,8 @@ export default function HomePage() {
       const safeLogs = Array.isArray(clinicRes)
         ? clinicRes
         : ((clinicRes as { logs?: unknown[] } | null | undefined)?.logs ?? []);
-      setSafetyRecords(safeRecords as unknown as SafetyRecord[]);
-      setClinicLogs(safeLogs as unknown as ClinicEmergencyEntry[]);
+      setSafetyRecords(asArray<SafetyRecord>(safeRecords));
+      setClinicLogs(asArray<ClinicEmergencyEntry>(safeLogs));
     } finally {
       setIsLoadingRecords(false);
     }
@@ -149,17 +150,26 @@ export default function HomePage() {
             loadRiskAssessments(activeWorkspaceId),
           ]);
         if (!active) return;
-        setDepartments(deptRows as unknown as DepartmentItem[]);
-        setZones(zoneRows as unknown as ZoneItem[]);
-        setVehicles(vehicleRows as unknown as VehicleInspectionEntry[]);
-        setPermits(permitRows as unknown as WorkPermitEntry[]);
-        setAlarms(alarmRows as unknown as FireAlarmEntry[]);
-        setTrainings(trainingRows as unknown as TrainingSessionEntry[]);
-        setRisks(riskRows as unknown as RiskAssessmentEntry[]);
+        const snapshot = normalizeWorkspaceSnapshotRows({
+          deptRows,
+          zoneRows,
+          vehicleRows,
+          permitRows,
+          alarmRows,
+          trainingRows,
+          riskRows,
+        });
+        setDepartments(snapshot.departments as DepartmentItem[]);
+        setZones(snapshot.zones as ZoneItem[]);
+        setVehicles(snapshot.vehicles as VehicleInspectionEntry[]);
+        setPermits(snapshot.permits as WorkPermitEntry[]);
+        setAlarms(snapshot.alarms as FireAlarmEntry[]);
+        setTrainings(snapshot.trainings as TrainingSessionEntry[]);
+        setRisks(snapshot.risks as RiskAssessmentEntry[]);
 
         const remoteWorkspaces = await loadUserWorkspaces().catch(() => []);
         if (active && Array.isArray(remoteWorkspaces)) {
-          setWorkspaces(remoteWorkspaces as WorkspaceItem[]);
+          setWorkspaces(asArray<WorkspaceItem>(remoteWorkspaces));
         }
         await refreshRecords(resolvedWorkspaceId);
       } catch {
@@ -224,7 +234,7 @@ export default function HomePage() {
     const safeLogs = Array.isArray(result)
       ? result
       : ((result as { logs?: unknown[] } | null | undefined)?.logs ?? []);
-    setClinicLogs(safeLogs as unknown as ClinicEmergencyEntry[]);
+    setClinicLogs(asArray<ClinicEmergencyEntry>(safeLogs));
     setStatusBanner(t.common?.savedSuccess || 'تم حفظ بلاغ العيادة.');
   };
 
@@ -237,7 +247,7 @@ export default function HomePage() {
     const safeLogs = Array.isArray(result)
       ? result
       : ((result as { logs?: unknown[] } | null | undefined)?.logs ?? []);
-    setClinicLogs(safeLogs as unknown as ClinicEmergencyEntry[]);
+    setClinicLogs(asArray<ClinicEmergencyEntry>(safeLogs));
         try { await logAudit({ action: 'upsert', entityType: 'safety_record', entityId: id }); } catch {}
     setStatusBanner(t.common?.updatedSuccess || 'تم تحديث حالة البلاغ.');
   };
@@ -247,7 +257,7 @@ export default function HomePage() {
     const safeLogs = Array.isArray(result)
       ? result
       : ((result as { logs?: unknown[] } | null | undefined)?.logs ?? []);
-    setClinicLogs(safeLogs as unknown as ClinicEmergencyEntry[]);
+    setClinicLogs(asArray<ClinicEmergencyEntry>(safeLogs));
     setStatusBanner(t.common?.deletedSuccess || 'تم حذف البلاغ.');
   };
 
