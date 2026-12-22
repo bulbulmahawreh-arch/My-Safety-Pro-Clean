@@ -253,43 +253,43 @@ export default function HomePage() {
   const handleSaveDepartments = (items: DepartmentItem[]) => {
     setDepartments(items);
     void saveDepartments(items);
-    setStatusBanner('تم حفظ الأقسام بنجاح.');
+    setStatusBanner('ت م   ح ف ظ   ا ل أ ق س ا م   ب ن ج ا ح .');
   };
 
   const handleSaveZones = (items: ZoneItem[]) => {
     setZones(items);
     void saveZones(items);
-    setStatusBanner('تم حفظ المناطق بنجاح.');
+    setStatusBanner('ت م   ح ف ظ   ا ل م ن ا ط ق   ب ن ج ا ح .');
   };
 
   const handleSaveVehicles = (items: VehicleInspectionEntry[]) => {
     setVehicles(items);
     void saveVehicleInspections(items);
-    setStatusBanner('تم حفظ فحوصات المركبات بنجاح.');
+    setStatusBanner('ت م   ح ف ظ   ف ح و ص ا ت   ا ل م ر ك ب ا ت   ب ن ج ا ح .');
   };
 
   const handleSavePermits = (items: WorkPermitEntry[]) => {
     setPermits(items);
     void saveWorkPermits(items);
-    setStatusBanner('تم حفظ تصاريح العمل بنجاح.');
+    setStatusBanner('ت م   ح ف ظ   ت ص ا ر ي ح   ا ل ع م ل   ب ن ج ا ح .');
   };
 
   const handleSaveAlarms = (items: FireAlarmEntry[]) => {
     setAlarms(items);
     void saveFireAlarms(items);
-    setStatusBanner('تم حفظ بيانات الإنذار المبكر بنجاح.');
+    setStatusBanner('ت م   ح ف ظ   ب ي ا ن ا ت   ا ل إ ن ذ ا ر   ا ل م ب ك ر   ب ن ج ا ح .');
   };
 
   const handleSaveTrainings = (items: TrainingSessionEntry[]) => {
     setTrainings(items);
     void saveTrainingSessions(items);
-    setStatusBanner('تم حفظ الجلسات التدريبية بنجاح.');
+    setStatusBanner('ت م   ح ف ظ   ا ل ج ل س ا ت   ا ل ت د ر ي ب ي ة   ب ن ج ا ح .');
   };
 
   const handleSaveRisks = (items: RiskAssessmentEntry[]) => {
     setRisks(items);
     void saveRiskAssessments(items);
-    setStatusBanner('تم حفظ تقييمات المخاطر بنجاح.');
+    setStatusBanner('ت م   ح ف ظ   ت ق ي ي م ا ت   ا ل م خ ا ط ر   ب ن ج ا ح .');
   };
 
   const navItems: { key: ExtendedMenuKey | 'evacuation_plan'; label: string; icon: any }[] = [
