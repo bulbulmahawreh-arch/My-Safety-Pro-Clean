@@ -95,6 +95,7 @@ export default function ClinicEmergencyTab({
   piUsername,
 }: ClinicEmergencyTabProps) {
   const { flags: featureFlags, isLoaded: flagsLoaded } = useFeatureFlags();
+  const isPiIntegrationEnabled = flagsLoaded && featureFlags.piIntegration;
   const [incidentType, setIncidentType] = useState<ClinicCaseType>('First Aid');
   const [locationZone, setLocationZone] = useState('');
   const [summary, setSummary] = useState('');
@@ -184,7 +185,7 @@ export default function ClinicEmergencyTab({
         summary: sanitizeText(summary),
         firstAidGiven: sanitizeText(firstAidGiven),
         status,
-        piAuthRef: piUsername,
+        piAuthRef: isPiIntegrationEnabled ? piUsername : undefined,
         attachment,
       };
       await onAddLog(entry);
