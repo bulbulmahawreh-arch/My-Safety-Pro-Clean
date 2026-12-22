@@ -188,20 +188,20 @@ export default function HomePage() {
       workspace_id: activeWorkspaceId ?? resolvedWorkspaceId,
     } as Parameters<typeof addSafetyRecord>[0]);
     setSafetyRecords(asArray<SafetyRecord>(extractSafetyRecords(result)));
-    setStatusBanner(t.common?.savedSuccess || 'تم حفظ السجل بنجاح.');
+    setStatusBanner(t.common?.savedSuccess || 'تم الحفظ بنجاح.');
   };
 
   const handleChangeSafetyStatus = useCallback(async (id: string, status: SafetyRecord['status']) => {
     const result = await updateSafetyStatus(id, status, activeWorkspaceId ?? resolvedWorkspaceId);
     setSafetyRecords(Array.isArray(result) ? result : (result?.records ?? []));
         try { await logAudit({ action: 'upsert', entityType: 'safety_record', entityId: id }); } catch {}
-    setStatusBanner(t.common?.updatedSuccess || 'تم تحديث الحالة.');
+    setStatusBanner(t.common?.updatedSuccess || 'تم التحديث بنجاح.');
   }, [activeWorkspaceId, resolvedWorkspaceId, t]);
 
   const handleDeleteSafety = useCallback(async (id: string) => {
     const result = await deleteSafetyRecord(id, activeWorkspaceId ?? resolvedWorkspaceId);
     setSafetyRecords(asArray<SafetyRecord>(extractSafetyRecords(result)));
-    setStatusBanner(t.common?.deletedSuccess || 'تم حذف السجل.');
+    setStatusBanner(t.common?.deletedSuccess || 'تم الحذف بنجاح.');
   }, [activeWorkspaceId, resolvedWorkspaceId, t]);
 
   useEffect(() => {
@@ -227,7 +227,7 @@ export default function HomePage() {
     const result = await addClinicLog(entry, activeWorkspaceId ?? resolvedWorkspaceId);
     setClinicLogs(asArray<ClinicEmergencyEntry>(extractClinicLogs(result)));
 
-    setStatusBanner(t.common?.savedSuccess || 'تم حفظ بلاغ العيادة.');
+    setStatusBanner(t.common?.savedSuccess || 'تم الحفظ بنجاح.');
   };
 
   const handleChangeClinicStatus = async (id: string, status: ClinicEmergencyEntry['status']) => {
@@ -239,14 +239,14 @@ export default function HomePage() {
     setClinicLogs(asArray<ClinicEmergencyEntry>(extractClinicLogs(result)));
 
         try { await logAudit({ action: 'upsert', entityType: 'safety_record', entityId: id }); } catch {}
-    setStatusBanner(t.common?.updatedSuccess || 'تم تحديث حالة البلاغ.');
+    setStatusBanner(t.common?.updatedSuccess || 'تم التحديث بنجاح.');
   };
 
   const handleDeleteClinic = async (id: string) => {
     const result = await deleteClinicLog(id, activeWorkspaceId ?? resolvedWorkspaceId);
     setClinicLogs(asArray<ClinicEmergencyEntry>(extractClinicLogs(result)));
 
-    setStatusBanner(t.common?.deletedSuccess || 'تم حذف البلاغ.');
+    setStatusBanner(t.common?.deletedSuccess || 'تم الحذف بنجاح.');
   };
 
   // معالجات الحفظ للتبويبات الأربعة
@@ -277,13 +277,13 @@ export default function HomePage() {
   const handleSaveAlarms = (items: FireAlarmEntry[]) => {
     setAlarms(items);
     void saveFireAlarms(items);
-    setStatusBanner('تم حفظ بيانات الإنذار بنجاح.');
+    setStatusBanner('تم حفظ بيانات الإنذار المبكر بنجاح.');
   };
 
   const handleSaveTrainings = (items: TrainingSessionEntry[]) => {
     setTrainings(items);
     void saveTrainingSessions(items);
-    setStatusBanner('تم حفظ جلسات التدريب بنجاح.');
+    setStatusBanner('تم حفظ الجلسات التدريبية بنجاح.');
   };
 
   const handleSaveRisks = (items: RiskAssessmentEntry[]) => {
