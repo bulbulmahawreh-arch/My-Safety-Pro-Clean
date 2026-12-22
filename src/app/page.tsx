@@ -52,7 +52,7 @@ import type {
   TrainingSessionEntry,
   RiskAssessmentEntry,
 } from '../types/safety';
-import { asArray, normalizeWorkspaceSnapshotRows } from "@/core/workspaceNormalizers";
+import { asArray, extractClinicLogs, normalizeWorkspaceSnapshotRows } from "@/core/workspaceNormalizers";
 
 type ExtendedMenuKey = MainMenuKey | 'ready_forms';
 
@@ -231,33 +231,27 @@ export default function HomePage() {
 
   const handleAddClinic = async (entry: ClinicEmergencyEntry) => {
     const result = await addClinicLog(entry, activeWorkspaceId ?? resolvedWorkspaceId);
-    const safeLogs = Array.isArray(result)
-      ? result
-      : ((result as { logs?: unknown[] } | null | undefined)?.logs ?? []);
-    setClinicLogs(asArray<ClinicEmergencyEntry>(safeLogs));
+    setClinicLogs(asArray<ClinicEmergencyEntry>(extractClinicLogs(result)));
+
     setStatusBanner(t.common?.savedSuccess || 'تم حفظ بلاغ العيادة.');
   };
 
   const handleChangeClinicStatus = async (id: string, status: ClinicEmergencyEntry['status']) => {
     const result = await updateClinicStatus(
       id,
-      status as unknown as Parameters<typeof updateClinicStatus>[1],
+      status as Parameters<typeof updateClinicStatus>[1],
       activeWorkspaceId ?? resolvedWorkspaceId
     );
-    const safeLogs = Array.isArray(result)
-      ? result
-      : ((result as { logs?: unknown[] } | null | undefined)?.logs ?? []);
-    setClinicLogs(asArray<ClinicEmergencyEntry>(safeLogs));
+    setClinicLogs(asArray<ClinicEmergencyEntry>(extractClinicLogs(result)));
+
         try { await logAudit({ action: 'upsert', entityType: 'safety_record', entityId: id }); } catch {}
     setStatusBanner(t.common?.updatedSuccess || 'تم تحديث حالة البلاغ.');
   };
 
   const handleDeleteClinic = async (id: string) => {
     const result = await deleteClinicLog(id, activeWorkspaceId ?? resolvedWorkspaceId);
-    const safeLogs = Array.isArray(result)
-      ? result
-      : ((result as { logs?: unknown[] } | null | undefined)?.logs ?? []);
-    setClinicLogs(asArray<ClinicEmergencyEntry>(safeLogs));
+    setClinicLogs(asArray<ClinicEmergencyEntry>(extractClinicLogs(result)));
+
     setStatusBanner(t.common?.deletedSuccess || 'تم حذف البلاغ.');
   };
 

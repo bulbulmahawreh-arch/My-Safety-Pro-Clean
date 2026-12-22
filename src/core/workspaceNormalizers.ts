@@ -43,3 +43,11 @@ export function normalizeWorkspaceSnapshotRows(input: {
     risks: asArray(input.riskRows),
   };
 }
+export function extractClinicLogs(result: unknown): unknown[] {
+  if (Array.isArray(result)) return result;
+  if (result && typeof result === 'object' && 'logs' in result) {
+    const logs = (result as { logs?: unknown }).logs;
+    return Array.isArray(logs) ? logs : [];
+  }
+  return [];
+}
