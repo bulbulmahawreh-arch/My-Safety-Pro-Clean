@@ -1,8 +1,8 @@
-﻿'use client';
+'use client';
 import { ShieldAlert, Siren, BellRing, Flame, GraduationCap, BarChart3, FileCheck, Settings } from 'lucide-react';
 import { logAudit } from '../lib/safetySync';
 
-import React, { Component, type ErrorInfo, type ReactNode, useEffect, useState } from 'react';
+import React, { Component, type ErrorInfo, type ReactNode, useEffect, useState , useCallback} from 'react';
 import BrandLogo from '../components/BrandLogo';
 import { useLanguage } from '../i18n/LanguageContext';
 import SafetyRecordsTab from '../components/tabs/SafetyRecordsTab';
@@ -184,21 +184,21 @@ export default function HomePage() {
     setStatusBanner(t.common?.savedSuccess || 'تم حفظ السجل بنجاح.');
   };
 
-  const handleChangeSafetyStatus = async (id: string, status: SafetyRecord['status']) => {
+  const handleChangeSafetyStatus = useCallback(async (id: string, status: SafetyRecord['status']) => {
     const result = await updateSafetyStatus(id, status, activeWorkspaceId ?? resolvedWorkspaceId);
     setSafetyRecords(Array.isArray(result) ? result : (result?.records ?? []));
         try { await logAudit({ action: 'upsert', entityType: 'safety_record', entityId: id }); } catch {}
     setStatusBanner(t.common?.updatedSuccess || 'تم تحديث الحالة.');
-  };
+  }, [activeWorkspaceId, resolvedWorkspaceId, t]);
 
-  const handleDeleteSafety = async (id: string) => {
+  const handleDeleteSafety = useCallback(async (id: string) => {
     const result = await deleteSafetyRecord(id, activeWorkspaceId ?? resolvedWorkspaceId);
     const safeResult = Array.isArray(result)
       ? result
       : ((result as { records?: unknown[] } | null | undefined)?.records ?? []);
     setSafetyRecords(safeResult as unknown as SafetyRecord[]);
     setStatusBanner(t.common?.deletedSuccess || 'تم حذف السجل.');
-  };
+  }, [activeWorkspaceId, resolvedWorkspaceId, t]);
 
   useEffect(() => {
     const onDeleteRecordEvent = (event: Event) => {
