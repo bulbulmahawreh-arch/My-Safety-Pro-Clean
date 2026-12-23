@@ -382,7 +382,7 @@ export default function HomePage() {
             <MobileFieldHome
   openCount={(Array.isArray(safetyRecords) ? safetyRecords.filter((r: any) => r?.status === 'open' || r?.status === 'Open' || r?.status === '\u0645\u0641\u062a\u0648\u062d').length : 0)}
   permitsCount={(Array.isArray(permits) ? permits.length : 0)}
-  onSelectTab={(tab) => setActiveTab(tab as any)}
+  onSelectTab={(tab: string) => setActiveTab(tab as any)}
   onQuickHazard={() => setActiveTab('safety_risk' as any)}
   onQuickEmergency={() => setActiveTab('clinic_emergency' as any)}
 />
@@ -452,6 +452,7 @@ export default function HomePage() {
     </main>
   );
 }
+
 
 
 
