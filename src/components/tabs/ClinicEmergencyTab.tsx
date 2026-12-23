@@ -334,7 +334,7 @@ export default function ClinicEmergencyTab({
             <label className="block text-xs font-bold text-slate-700 mb-1.5">نوع الحالة / البلاغ</label>
             <select
               value={incidentType}
-              onChange={(e) => setIncidentType(e.target.value as ClinicCaseType)}
+              onChange={(e) = id="field_2" name="field_2"> setIncidentType(e.target.value as ClinicCaseType)}
               className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm bg-white focus:border-rose-500 focus:outline-none"
             >
               <option value="First Aid">إسعاف أولي (First Aid)</option>
@@ -350,7 +350,7 @@ export default function ClinicEmergencyTab({
               type="text"
               required
               value={locationZone}
-              onChange={(e) => setLocationZone(e.target.value)}
+              onChange={(e) = id="field_3" name="field_3"> setLocationZone(e.target.value)}
               placeholder="مثال: العيادة الرئيسية / نقطة التجمع"
               className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-rose-500 focus:outline-none"
             />
@@ -360,7 +360,7 @@ export default function ClinicEmergencyTab({
             <label className="block text-xs font-bold text-slate-700 mb-1.5">حالة المتابعة</label>
             <select
               value={status}
-              onChange={(e) => setStatus(e.target.value as ClinicStatus)}
+              onChange={(e) = id="field_4" name="field_4"> setStatus(e.target.value as ClinicStatus)}
               className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm bg-white focus:border-rose-500 focus:outline-none"
             >
               <option value="Resolved">تم التعامل (Resolved)</option>
@@ -375,7 +375,7 @@ export default function ClinicEmergencyTab({
               type="text"
               required
               value={summary}
-              onChange={(e) => setSummary(e.target.value)}
+              onChange={(e) = id="field_5" name="field_5"> setSummary(e.target.value)}
               placeholder="وصف مختصر للحالة أو الفحص أو تمرين الإخلاء"
               className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-rose-500 focus:outline-none"
             />
@@ -387,7 +387,7 @@ export default function ClinicEmergencyTab({
               dir="ltr"
               type="date"
               value={followUpDate}
-              onChange={(e) => setFollowUpDate(e.target.value)}
+              onChange={(e) = id="field_6" name="field_6"> setFollowUpDate(e.target.value)}
               className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm bg-white focus:border-rose-500 focus:outline-none"
             />
                 {followUpDate && (
@@ -402,7 +402,7 @@ export default function ClinicEmergencyTab({
             <input
               type="text"
               value={firstAidGiven}
-              onChange={(e) => setFirstAidGiven(e.target.value)}
+              onChange={(e) = id="field_7" name="field_7"> setFirstAidGiven(e.target.value)}
               placeholder="مثال: تعقيم وضماد / فحص حقيبة الطوارئ"
               className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-rose-500 focus:outline-none"
             />
@@ -433,7 +433,7 @@ export default function ClinicEmergencyTab({
               accept="image/*,video/*"
               onChange={handleAttachmentChange}
               className="block w-full text-xs text-slate-600 file:ml-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-rose-50 file:text-rose-700 hover:file:bg-rose-100 border border-slate-300 rounded-xl p-1.5 bg-white"
-            />
+             id="field_8" name="field_8" />
 
             {attachmentError && (
               <p className="text-xs font-semibold text-rose-600">{attachmentError}</p>
@@ -484,7 +484,7 @@ export default function ClinicEmergencyTab({
           <input
             type="text"
             value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
+            onChange={(e) = id="field_9" name="field_9"> setSearchQuery(e.target.value)}
             placeholder="بحث في سجلات العيادة (الرمز، الموقع، الملخص، التاريخ)..."
             className="w-full rounded-xl border border-slate-300 pr-10 pl-3.5 py-2 text-sm focus:border-rose-500 focus:outline-none"
           />
@@ -492,7 +492,7 @@ export default function ClinicEmergencyTab({
 
         <select
           value={typeFilter}
-          onChange={(e) => setTypeFilter(e.target.value as 'ALL' | ClinicCaseType)}
+          onChange={(e) = id="field_10" name="field_10"> setTypeFilter(e.target.value as 'ALL' | ClinicCaseType)}
           className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm bg-white focus:border-rose-500 focus:outline-none"
         >
           <option value="ALL">فلترة النوع: كل الأنواع</option>
@@ -504,7 +504,7 @@ export default function ClinicEmergencyTab({
 
         <select
           value={statusFilter}
-          onChange={(e) => setStatusFilter(e.target.value as 'ALL' | ClinicStatus)}
+          onChange={(e) = id="field_11" name="field_11"> setStatusFilter(e.target.value as 'ALL' | ClinicStatus)}
           className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm bg-white focus:border-rose-500 focus:outline-none"
         >
           <option value="ALL">فلترة الحالة: كل الحالات</option>
@@ -618,7 +618,7 @@ export default function ClinicEmergencyTab({
                     <td className="py-3 px-4 whitespace-nowrap">
                       <select
                         value={item.status}
-                        onChange={(e) => onUpdateStatus(item.id, e.target.value as ClinicStatus)}
+                        onChange={(e) = id="field_12" name="field_12"> onUpdateStatus(item.id, e.target.value as ClinicStatus)}
                         className={`rounded-lg border px-2.5 py-1 text-xs font-bold ${STATUS_BADGES[item.status]}`}
                       >
                         <option value="Resolved">Resolved</option>

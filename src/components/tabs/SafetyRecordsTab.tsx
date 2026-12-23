@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useMemo, useState, useEffect } from 'react';
 import { fetchOrgUnits, type OrgUnitRecord } from '../../lib/safetySync';
@@ -49,28 +49,28 @@ function getCreatedAt(r: SafetyRecordItem): string {
 }
 
 const SEVERITY_TO_CHIP: Record<string, string> = {
-  Low: 'منخفض',
-  Medium: 'متوسط',
-  High: 'عالي',
-  Critical: 'عالي',
+  Low: '?????',
+  Medium: '?????',
+  High: '????',
+  Critical: '????',
 };
 
 const CHIP_TO_SEVERITY: Record<string, SafetySeverity> = {
-  منخفض: 'Low',
-  متوسط: 'Medium',
-  عالي: 'High',
+  ?????: 'Low',
+  ?????: 'Medium',
+  ????: 'High',
 };
 
 const STATUS_TO_CHIP: Record<string, string> = {
-  Open: 'مفتوح',
-  'In Progress': 'قيد المعالجة',
-  Closed: 'مغلق',
+  Open: '?????',
+  'In Progress': '??? ????????',
+  Closed: '????',
 };
 
 const CHIP_TO_STATUS: Record<string, SafetyStatus> = {
-  مفتوح: 'Open',
-  'قيد المعالجة': 'In Progress',
-  مغلق: 'Closed',
+  ?????: 'Open',
+  '??? ????????': 'In Progress',
+  ????: 'Closed',
 };
 
 const fieldClass =
@@ -157,7 +157,7 @@ export function SafetyRecordsTab({
     setFeedback(null);
     const cleanHazard = hazardTitle.trim();
     if (!cleanHazard) {
-      setFeedback({ type: 'error', text: 'يرجى إدخال عنوان المخاطرة.' });
+      setFeedback({ type: 'error', text: '???? ????? ????? ????????.' });
       return;
     }
 
@@ -174,7 +174,7 @@ export function SafetyRecordsTab({
 
     const submitHandler = onAddRecord ?? onSaveRecord;
     if (!submitHandler) {
-      setFeedback({ type: 'error', text: 'لم يتم ربط معالج حفظ السجل.' });
+      setFeedback({ type: 'error', text: '?? ??? ??? ????? ??? ?????.' });
       return;
     }
 
@@ -187,10 +187,10 @@ export function SafetyRecordsTab({
       setSeverity('Medium');
       setStatus('Open');
       setCorrectiveAction('');
-      setFeedback({ type: 'success', text: 'تم حفظ سجل السلامة بنجاح.' });
+      setFeedback({ type: 'success', text: '?? ??? ??? ??????? ?????.' });
       if (onRefresh) await onRefresh();
     } catch (err) {
-      setFeedback({ type: 'error', text: err instanceof Error ? err.message : 'تعذر حفظ السجل.' });
+      setFeedback({ type: 'error', text: err instanceof Error ? err.message : '???? ??? ?????.' });
     } finally {
       setSubmitting(false);
     }
@@ -200,19 +200,19 @@ export function SafetyRecordsTab({
     <div className="space-y-6 text-cyan-950" dir="rtl">
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         <div className="rounded-xl border border-cyan-200 bg-cyan-50 p-4">
-          <div className="text-xs font-medium text-cyan-800">الإجمالي</div>
+          <div className="text-xs font-medium text-cyan-800">????????</div>
           <div className="mt-1 text-2xl font-bold text-cyan-950">{stats.total}</div>
         </div>
         <div className="rounded-xl border border-amber-200 bg-amber-50 p-4">
-          <div className="text-xs font-medium text-amber-800">مفتوح</div>
+          <div className="text-xs font-medium text-amber-800">?????</div>
           <div className="mt-1 text-2xl font-bold text-amber-900">{stats.open}</div>
         </div>
         <div className="rounded-xl border border-teal-200 bg-teal-50 p-4">
-          <div className="text-xs font-medium text-teal-800">قيد المعالجة</div>
+          <div className="text-xs font-medium text-teal-800">??? ????????</div>
           <div className="mt-1 text-2xl font-bold text-teal-900">{stats.inProgress}</div>
         </div>
         <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4">
-          <div className="text-xs font-medium text-emerald-800">مغلق</div>
+          <div className="text-xs font-medium text-emerald-800">????</div>
           <div className="mt-1 text-2xl font-bold text-emerald-900">{stats.closed}</div>
         </div>
       </div>
@@ -222,7 +222,7 @@ export function SafetyRecordsTab({
         className="space-y-4 rounded-xl border border-cyan-200 bg-[#f4fdff] p-4"
       >
         <div className="flex items-center justify-between">
-          <h3 className="font-bold text-cyan-950">إضافة سجل سلامة جديد</h3>
+          <h3 className="font-bold text-cyan-950">????? ??? ????? ????</h3>
           {onRefresh && (
             <button
               type="button"
@@ -230,38 +230,38 @@ export function SafetyRecordsTab({
               disabled={isLoading || submitting}
               className="rounded-xl border border-cyan-300 bg-white px-3 py-1.5 text-xs font-semibold text-cyan-900 hover:bg-cyan-100 disabled:opacity-50"
             >
-              تحديث
+              ?????
             </button>
           )}
         </div>
 
         <QuickChips
-          severity={SEVERITY_TO_CHIP[severity] ?? 'متوسط'}
+          severity={SEVERITY_TO_CHIP[severity] ?? '?????'}
           onChangeSeverity={(val) => setSeverity(CHIP_TO_SEVERITY[val] ?? 'Medium')}
-          status={STATUS_TO_CHIP[status] ?? 'مفتوح'}
+          status={STATUS_TO_CHIP[status] ?? '?????'}
           onChangeStatus={(val) => setStatus(CHIP_TO_STATUS[val] ?? 'Open')}
         />
 
         <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
           <input
             type="text"
-            placeholder="الرمز المرجعي (اختياري)"
+            placeholder="????? ??????? (???????)"
             value={referenceCode}
-            onChange={(e) => setReferenceCode(e.target.value)}
+            onChange={(e) = id="field_74" name="field_74"> setReferenceCode(e.target.value)}
             className={fieldClass}
           />
           <input
             type="text"
-            placeholder="المنطقة / القسم"
+            placeholder="??????? / ?????"
             value={zoneName}
-            onChange={(e) => setZoneName(e.target.value)}
+            onChange={(e) = id="field_75" name="field_75"> setZoneName(e.target.value)}
             className={fieldClass}
           />
           <input
             type="text"
-            placeholder="عنوان المخاطرة *"
+            placeholder="????? ???????? *"
             value={hazardTitle}
-            onChange={(e) => setHazardTitle(e.target.value)}
+            onChange={(e) = id="field_76" name="field_76"> setHazardTitle(e.target.value)}
             className={fieldClass}
             required
           />
@@ -270,30 +270,30 @@ export function SafetyRecordsTab({
         <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
           <select
             value={severity}
-            onChange={(e) => setSeverity(e.target.value as SafetySeverity)}
+            onChange={(e) = id="field_77" name="field_77"> setSeverity(e.target.value as SafetySeverity)}
             className={fieldClass}
           >
-            <option value="Low">{isAr ? 'منخفض' : 'Low'}</option>
-            <option value="Medium">{isAr ? 'متوسط' : 'Medium'}</option>
-            <option value="High">{isAr ? 'مرتفع' : 'High'}</option>
-            <option value="Critical">{isAr ? 'حرج' : 'Critical'}</option>
+            <option value="Low">{isAr ? '?????' : 'Low'}</option>
+            <option value="Medium">{isAr ? '?????' : 'Medium'}</option>
+            <option value="High">{isAr ? '?????' : 'High'}</option>
+            <option value="Critical">{isAr ? '???' : 'Critical'}</option>
           </select>
 
           <select
             value={status}
-            onChange={(e) => setStatus(e.target.value as SafetyStatus)}
+            onChange={(e) = id="field_78" name="field_78"> setStatus(e.target.value as SafetyStatus)}
             className={fieldClass}
           >
-            <option value="Open">{isAr ? 'مفتوح' : 'Open'}</option>
-            <option value="In Progress">{isAr ? 'قيد المعالجة' : 'In Progress'}</option>
-            <option value="Closed">{isAr ? 'مغلق' : 'Closed'}</option>
+            <option value="Open">{isAr ? '?????' : 'Open'}</option>
+            <option value="In Progress">{isAr ? '??? ????????' : 'In Progress'}</option>
+            <option value="Closed">{isAr ? '????' : 'Closed'}</option>
           </select>
 
           <input
             type="text"
-            placeholder="الإجراء التصحيحي"
+            placeholder="??????? ????????"
             value={correctiveAction}
-            onChange={(e) => setCorrectiveAction(e.target.value)}
+            onChange={(e) = id="field_79" name="field_79"> setCorrectiveAction(e.target.value)}
             className={fieldClass}
           />
         </div>
@@ -315,38 +315,38 @@ export function SafetyRecordsTab({
           disabled={submitting}
           className="min-h-[44px] w-full rounded-xl bg-cyan-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#15803d] disabled:opacity-50 md:w-auto"
         >
-          {submitting ? (isAr ? 'جاري الحفظ...' : 'Saving...') : isAr ? 'حفظ السجل' : 'Save Record'}
+          {submitting ? (isAr ? '???? ?????...' : 'Saving...') : isAr ? '??? ?????' : 'Save Record'}
         </button>
       </form>
 
       <div className="flex flex-wrap gap-3">
         <input
           type="text"
-          placeholder="بحث بالرمز أو المنطقة أو المخاطرة..."
+          placeholder="??? ?????? ?? ??????? ?? ????????..."
           value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
+          onChange={(e) = id="field_80" name="field_80"> setSearchTerm(e.target.value)}
           className={`min-w-[220px] flex-1 ${fieldClass}`}
         />
         <select
           value={statusFilter}
-          onChange={(e) => setStatusFilter(e.target.value)}
+          onChange={(e) = id="field_81" name="field_81"> setStatusFilter(e.target.value)}
           className={fieldClass}
         >
-          <option value="ALL">كل الحالات</option>
-          <option value="Open">{isAr ? 'مفتوح' : 'Open'}</option>
-          <option value="In Progress">{isAr ? 'قيد المعالجة' : 'In Progress'}</option>
-          <option value="Closed">{isAr ? 'مغلق' : 'Closed'}</option>
+          <option value="ALL">?? ???????</option>
+          <option value="Open">{isAr ? '?????' : 'Open'}</option>
+          <option value="In Progress">{isAr ? '??? ????????' : 'In Progress'}</option>
+          <option value="Closed">{isAr ? '????' : 'Closed'}</option>
         </select>
         <select
           value={severityFilter}
-          onChange={(e) => setSeverityFilter(e.target.value)}
+          onChange={(e) = id="field_82" name="field_82"> setSeverityFilter(e.target.value)}
           className={fieldClass}
         >
-          <option value="ALL">كل الدرجات</option>
-          <option value="Low">{isAr ? 'منخفض' : 'Low'}</option>
-          <option value="Medium">{isAr ? 'متوسط' : 'Medium'}</option>
-          <option value="High">{isAr ? 'مرتفع' : 'High'}</option>
-          <option value="Critical">{isAr ? 'حرج' : 'Critical'}</option>
+          <option value="ALL">?? ???????</option>
+          <option value="Low">{isAr ? '?????' : 'Low'}</option>
+          <option value="Medium">{isAr ? '?????' : 'Medium'}</option>
+          <option value="High">{isAr ? '?????' : 'High'}</option>
+          <option value="Critical">{isAr ? '???' : 'Critical'}</option>
         </select>
       </div>
 
@@ -354,15 +354,15 @@ export function SafetyRecordsTab({
         <table className="w-full text-right text-sm text-cyan-950">
           <thead className="border-b border-cyan-200 bg-cyan-100 text-cyan-950">
             <tr>
-              <th className="p-3.5 font-semibold">الرمز</th>
-              <th className="p-3.5 font-semibold">المنطقة</th>
-              <th className="p-3.5 font-semibold">المخاطرة</th>
-              <th className="p-3.5 font-semibold">الخطورة</th>
-              <th className="p-3.5 font-semibold">الحالة</th>
-              <th className="p-3.5 font-semibold">الإجراء التصحيحي</th>
-              <th className="p-3.5 font-semibold">التاريخ</th>
+              <th className="p-3.5 font-semibold">?????</th>
+              <th className="p-3.5 font-semibold">???????</th>
+              <th className="p-3.5 font-semibold">????????</th>
+              <th className="p-3.5 font-semibold">???????</th>
+              <th className="p-3.5 font-semibold">??????</th>
+              <th className="p-3.5 font-semibold">??????? ????????</th>
+              <th className="p-3.5 font-semibold">???????</th>
               <th data-col="actions" className="px-3 py-2.5 text-right font-semibold">
-                إجراءات
+                ???????
               </th>
             </tr>
           </thead>
@@ -370,13 +370,13 @@ export function SafetyRecordsTab({
             {isLoading ? (
               <tr>
                 <td colSpan={8} className="p-5 text-center text-cyan-700">
-                  جاري تحميل السجلات...
+                  ???? ????? ???????...
                 </td>
               </tr>
             ) : filteredRecords.length === 0 ? (
               <tr>
                 <td colSpan={8} className="p-5 text-center text-cyan-700">
-                  لا توجد سجلات مطابقة.
+                  ?? ???? ????? ??????.
                 </td>
               </tr>
             ) : (
@@ -400,7 +400,7 @@ export function SafetyRecordsTab({
                     <div className="flex items-center gap-2">
                       <select
                         value={String((record as { status?: string }).status ?? 'Open')}
-                        onChange={(e) => {
+                        onChange={(e) = id="field_83" name="field_83"> {
                           const nextStatus = e.target.value;
                           const recId = String((record as { id?: string }).id ?? '');
                           if (!recId || typeof window === 'undefined') return;
@@ -412,9 +412,9 @@ export function SafetyRecordsTab({
                         }}
                         className="rounded-lg border border-[#6ba8c2] bg-[#f4fafd] px-2 py-1 text-xs text-[#0b2e3d]"
                       >
-                        <option value="Open">{isAr ? 'مفتوح' : 'Open'}</option>
-                        <option value="In Progress">{isAr ? 'قيد المعالجة' : 'In Progress'}</option>
-                        <option value="Closed">{isAr ? 'مغلق' : 'Closed'}</option>
+                        <option value="Open">{isAr ? '?????' : 'Open'}</option>
+                        <option value="In Progress">{isAr ? '??? ????????' : 'In Progress'}</option>
+                        <option value="Closed">{isAr ? '????' : 'Closed'}</option>
                       </select>
                       <button
                         type="button"
@@ -429,7 +429,7 @@ export function SafetyRecordsTab({
                         }}
                         className="rounded-lg border border-rose-300 bg-rose-50 px-2.5 py-1 text-xs font-semibold text-rose-700 hover:bg-rose-100"
                       >
-                        حذف
+                        ???
                       </button>
                     </div>
                   </td>

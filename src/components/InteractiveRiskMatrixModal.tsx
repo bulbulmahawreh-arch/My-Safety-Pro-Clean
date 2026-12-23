@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { downloadCsvFile } from '../lib/export-reports';
 import React, { useEffect, useMemo, useState } from 'react';
@@ -51,36 +51,36 @@ function getRiskLevel(score: number): {
   if (score >= 15) {
     return {
       level: 'Critical',
-      labelAr: 'حرج (Critical)',
+      labelAr: '??? (Critical)',
       badgeClass: 'bg-rose-500/20 text-rose-300 border border-rose-500/40',
       cellClass: 'bg-rose-600/80 hover:bg-rose-500 text-white border-rose-400/50',
-      actionHint: 'إيقاف العمل فوراً حتى تخفيف المخاطر واعتماد خطة علاج.',
+      actionHint: '????? ????? ????? ??? ????? ??????? ??????? ??? ????.',
     };
   }
   if (score >= 10) {
     return {
       level: 'High',
-      labelAr: 'مرتفع (High)',
+      labelAr: '????? (High)',
       badgeClass: 'bg-orange-500/20 text-orange-300 border border-orange-500/40',
       cellClass: 'bg-orange-500/80 hover:bg-orange-400 text-slate-950 font-bold border-orange-300/60',
-      actionHint: 'يتطلب موافقة مشرف الموقع وتنفيذ ضوابط عاجلة قبل العمل.',
+      actionHint: '????? ?????? ???? ?????? ?????? ????? ????? ??? ?????.',
     };
   }
   if (score >= 5) {
     return {
       level: 'Medium',
-      labelAr: 'متوسط (Medium)',
+      labelAr: '????? (Medium)',
       badgeClass: 'bg-amber-500/20 text-amber-300 border border-amber-500/40',
       cellClass: 'bg-amber-400/85 hover:bg-amber-300 text-slate-950 font-semibold border-amber-200/60',
-      actionHint: 'يتطلب إجراءات تحكم وضوابط إضافية.',
+      actionHint: '????? ??????? ???? ?????? ??????.',
     };
   }
   return {
     level: 'Low',
-    labelAr: 'منخفض (Low)',
+    labelAr: '????? (Low)',
     badgeClass: 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40',
     cellClass: 'bg-emerald-500/75 hover:bg-emerald-400 text-slate-950 font-semibold border-emerald-300/50',
-    actionHint: 'مقبول مع متابعة روتينية.',
+    actionHint: '????? ?? ?????? ???????.',
   };
 }
 
@@ -122,19 +122,19 @@ function writeStoredRisks(workspaceId: string | null | undefined, items: RiskIte
 }
 
 const LIKELIHOOD_LABELS: Record<number, string> = {
-  1: '1 - نادر',
-  2: '2 - غير محتمل',
-  3: '3 - محتمل',
-  4: '4 - مرجح',
-  5: '5 - شبه مؤكد',
+  1: '1 - ????',
+  2: '2 - ??? ?????',
+  3: '3 - ?????',
+  4: '4 - ????',
+  5: '5 - ??? ????',
 };
 
 const SEVERITY_LABELS: Record<number, string> = {
-  1: '1 - طفيف',
-  2: '2 - بسيط',
-  3: '3 - متوسط',
-  4: '4 - كبير',
-  5: '5 - كارثي',
+  1: '1 - ????',
+  2: '2 - ????',
+  3: '3 - ?????',
+  4: '4 - ????',
+  5: '5 - ?????',
 };
 
 /**
@@ -201,7 +201,7 @@ export default function InteractiveRiskMatrixModal({
     e.preventDefault();
     const cleanTitle = hazardTitle.trim();
     if (!cleanTitle) {
-      setFeedbackMessage('يرجى إدخال وصف الخطر أولاً.');
+      setFeedbackMessage('???? ????? ??? ????? ?????.');
       return;
     }
 
@@ -211,8 +211,8 @@ export default function InteractiveRiskMatrixModal({
         id: 'risk-' + Date.now(),
         workspaceId: effectiveWs,
         hazardTitle: cleanTitle,
-        zoneOrArea: zoneOrArea.trim() || 'عام / غير محدد',
-        controls: controls.trim() || 'تطبيق ضوابط السلامة القياسية ومعدات الحماية الشخصية.',
+        zoneOrArea: zoneOrArea.trim() || '??? / ??? ????',
+        controls: controls.trim() || '????? ????? ??????? ???????? ?????? ??????? ???????.',
         likelihood,
         severity,
         createdAt: new Date().toISOString(),
@@ -226,10 +226,10 @@ export default function InteractiveRiskMatrixModal({
       setZoneOrArea('');
       setControls('');
       setFeedbackMessage(
-        `تم حفظ الخطر بدرجة (${likelihood * severity}) وتصنيف ${currentRiskMeta.labelAr}.`
+        `?? ??? ????? ????? (${likelihood * severity}) ?????? ${currentRiskMeta.labelAr}.`
       );
     } catch {
-      setFeedbackMessage('حدث خطأ أثناء حفظ سجل الخطر.');
+      setFeedbackMessage('??? ??? ????? ??? ??? ?????.');
     }
   };
 
@@ -238,9 +238,9 @@ export default function InteractiveRiskMatrixModal({
       const nextList = risks.filter((item) => item.id !== riskId);
       setRisks(nextList);
       writeStoredRisks(workspaceId, nextList);
-      setFeedbackMessage('تم حذف سجل الخطر.');
+      setFeedbackMessage('?? ??? ??? ?????.');
     } catch {
-      setFeedbackMessage('تعذر حذف سجل الخطر.');
+      setFeedbackMessage('???? ??? ??? ?????.');
     }
   };
 
@@ -251,7 +251,7 @@ export default function InteractiveRiskMatrixModal({
   const handleExportRisksCsv = () => {
     try {
       if (risks.length === 0) {
-        setFeedbackMessage('لا توجد مخاطر مسجلة لتصديرها إلى ملف CSV.');
+        setFeedbackMessage('?? ???? ????? ????? ???????? ??? ??? CSV.');
         return;
       }
 
@@ -323,10 +323,10 @@ const handleConvertToTask = (risk: RiskItem) => {
       const updated = Array.isArray(existing) ? [newTask, ...existing] : [newTask];
       window.localStorage.setItem(tasksKey, JSON.stringify(updated));
       setFeedbackMessage(
-        `تم تحويل الخطر إلى مهمة سلامة بأولوية (${priority}) داخل لوحة المهام.`
+        `?? ????? ????? ??? ???? ????? ??????? (${priority}) ???? ???? ??????.`
       );
     } catch {
-      setFeedbackMessage('تعذر تحويل الخطر إلى مهمة في التخزين المحلي.');
+      setFeedbackMessage('???? ????? ????? ??? ???? ?? ??????? ??????.');
     }
   };
 
@@ -348,11 +348,11 @@ const handleConvertToTask = (risk: RiskItem) => {
             </div>
             <div>
               <h2 className="text-base font-bold text-white">
-                مصفوفة تقييم المخاطر التفاعلية (5 × 5)
+                ?????? ????? ??????? ????????? (5 � 5)
               </h2>
               <p className="text-xs text-slate-400">
-                مساحة العمل: {workspaceName || (workspaceId ? workspaceId : 'Local / All')} • درجة
-                الخطورة = الاحتمالية × الشدة (1 إلى 25)
+                ????? ?????: {workspaceName || (workspaceId ? workspaceId : 'Local / All')} � ????
+                ??????? = ?????????? � ????? (1 ??? 25)
               </p>
             </div>
           </div>
@@ -361,7 +361,7 @@ const handleConvertToTask = (risk: RiskItem) => {
             type="button"
             onClick={onClose}
             className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white"
-            aria-label="إغلاق مصفوفة المخاطر"
+            aria-label="????? ?????? ???????"
           >
             <X className="h-5 w-5" />
           </button>
@@ -370,23 +370,23 @@ const handleConvertToTask = (risk: RiskItem) => {
         {/* Summary Counters */}
         <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-5">
           <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-2.5">
-            <div className="text-[11px] text-slate-400">إجمالي المخاطر</div>
+            <div className="text-[11px] text-slate-400">?????? ???????</div>
             <div className="mt-1 text-xl font-bold text-white">{summaryCounts.total}</div>
           </div>
           <div className="rounded-xl border border-rose-900/50 bg-rose-950/20 p-2.5">
-            <div className="text-[11px] text-rose-300">حرج (15–25)</div>
+            <div className="text-[11px] text-rose-300">??? (15�25)</div>
             <div className="mt-1 text-xl font-bold text-rose-400">{summaryCounts.critical}</div>
           </div>
           <div className="rounded-xl border border-orange-900/50 bg-orange-950/20 p-2.5">
-            <div className="text-[11px] text-orange-300">مرتفع (10–14)</div>
+            <div className="text-[11px] text-orange-300">????? (10�14)</div>
             <div className="mt-1 text-xl font-bold text-orange-400">{summaryCounts.high}</div>
           </div>
           <div className="rounded-xl border border-amber-900/50 bg-amber-950/20 p-2.5">
-            <div className="text-[11px] text-amber-300">متوسط (5–9)</div>
+            <div className="text-[11px] text-amber-300">????? (5�9)</div>
             <div className="mt-1 text-xl font-bold text-amber-300">{summaryCounts.medium}</div>
           </div>
           <div className="rounded-xl border border-emerald-900/50 bg-emerald-950/20 p-2.5">
-            <div className="text-[11px] text-emerald-300">منخفض (1–4)</div>
+            <div className="text-[11px] text-emerald-300">????? (1�4)</div>
             <div className="mt-1 text-xl font-bold text-emerald-400">{summaryCounts.low}</div>
           </div>
         </div>
@@ -398,14 +398,14 @@ const handleConvertToTask = (risk: RiskItem) => {
             <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2 text-xs font-bold text-white">
                 <ShieldAlert className="h-4 w-4 text-amber-400" />
-                <span>انقر على أي خلية لتحديد (الاحتمالية × الشدة)</span>
+                <span>???? ??? ?? ???? ?????? (?????????? � ?????)</span>
               </div>
               <div className="flex items-center gap-2 text-xs">
-                <span className="text-slate-400">الاختيار الحالي:</span>
+                <span className="text-slate-400">???????? ??????:</span>
                 <span
                   className={`rounded-lg px-2.5 py-0.5 font-bold ${currentRiskMeta.badgeClass}`}
                 >
-                  {currentScore} — {currentRiskMeta.labelAr}
+                  {currentScore} � {currentRiskMeta.labelAr}
                 </span>
               </div>
             </div>
@@ -415,7 +415,7 @@ const handleConvertToTask = (risk: RiskItem) => {
                 {/* Matrix Header Row: Likelihood 1..5 */}
                 <div className="grid grid-cols-6 gap-1.5 text-center text-[11px]">
                   <div className="flex items-center justify-center rounded-lg bg-slate-900 p-1.5 font-semibold text-slate-300">
-                    الشدة \ الاحتمالية
+                    ????? \ ??????????
                   </div>
                   {likelihoodCols.map((lCol) => (
                     <div
@@ -476,7 +476,7 @@ const handleConvertToTask = (risk: RiskItem) => {
             </div>
 
             <div className="mt-3 rounded-xl border border-slate-800 bg-slate-900/80 p-2.5 text-xs text-slate-300">
-              <span className="font-semibold text-amber-300">الإجراء الموصى به: </span>
+              <span className="font-semibold text-amber-300">??????? ?????? ??: </span>
               <span>{currentRiskMeta.actionHint}</span>
             </div>
           </div>
@@ -488,20 +488,20 @@ const handleConvertToTask = (risk: RiskItem) => {
               className="space-y-2.5 rounded-2xl border border-slate-800 bg-slate-950/60 p-3.5"
             >
               <div className="flex items-center justify-between">
-                <h3 className="text-xs font-bold text-white">إضافة عنصر خطر جديد</h3>
+                <h3 className="text-xs font-bold text-white">????? ???? ??? ????</h3>
                 <span
                   className={`rounded-md px-2 py-0.5 text-[11px] font-bold ${currentRiskMeta.badgeClass}`}
                 >
-                  النتيجة: {currentScore}
+                  ???????: {currentScore}
                 </span>
               </div>
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="mb-1 block text-[11px] text-slate-400">الاحتمالية (1–5)</label>
+                  <label className="mb-1 block text-[11px] text-slate-400">?????????? (1�5)</label>
                   <select
                     value={likelihood}
-                    onChange={(e) => setLikelihood(Number(e.target.value))}
+                    onChange={(e) = id="field_115" name="field_115"> setLikelihood(Number(e.target.value))}
                     className="w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs text-white focus:border-emerald-500 focus:outline-none"
                   >
                     {likelihoodCols.map((n) => (
@@ -513,10 +513,10 @@ const handleConvertToTask = (risk: RiskItem) => {
                 </div>
 
                 <div>
-                  <label className="mb-1 block text-[11px] text-slate-400">الشدة / الأثر (1–5)</label>
+                  <label className="mb-1 block text-[11px] text-slate-400">????? / ????? (1�5)</label>
                   <select
                     value={severity}
-                    onChange={(e) => setSeverity(Number(e.target.value))}
+                    onChange={(e) = id="field_116" name="field_116"> setSeverity(Number(e.target.value))}
                     className="w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs text-white focus:border-emerald-500 focus:outline-none"
                   >
                     {[1, 2, 3, 4, 5].map((n) => (
@@ -529,36 +529,36 @@ const handleConvertToTask = (risk: RiskItem) => {
               </div>
 
               <div>
-                <label className="mb-1 block text-[11px] text-slate-400">وصف الخطر / النشاط</label>
+                <label className="mb-1 block text-[11px] text-slate-400">??? ????? / ??????</label>
                 <input
                   type="text"
                   value={hazardTitle}
-                  onChange={(e) => setHazardTitle(e.target.value)}
-                  placeholder="مثال: العمل على ارتفاع بدون حواجز حماية"
+                  onChange={(e) = id="field_117" name="field_117"> setHazardTitle(e.target.value)}
+                  placeholder="????: ????? ??? ?????? ???? ????? ?????"
                   className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-white placeholder:text-slate-500 focus:border-emerald-500 focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="mb-1 block text-[11px] text-slate-400">المنطقة أو القسم</label>
+                <label className="mb-1 block text-[11px] text-slate-400">??????? ?? ?????</label>
                 <input
                   type="text"
                   value={zoneOrArea}
-                  onChange={(e) => setZoneOrArea(e.target.value)}
-                  placeholder="مثال: المستودع الرئيسي / السطح"
+                  onChange={(e) = id="field_118" name="field_118"> setZoneOrArea(e.target.value)}
+                  placeholder="????: ???????? ??????? / ?????"
                   className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-white placeholder:text-slate-500 focus:border-emerald-500 focus:outline-none"
                 />
               </div>
 
               <div>
                 <label className="mb-1 block text-[11px] text-slate-400">
-                  الضوابط الوقائية المقترحة
+                  ??????? ???????? ????????
                 </label>
                 <input
                   type="text"
                   value={controls}
-                  onChange={(e) => setControls(e.target.value)}
-                  placeholder="مثال: حزام أمان مزدوج، تصريح عمل، منطقة عزل"
+                  onChange={(e) = id="field_119" name="field_119"> setControls(e.target.value)}
+                  placeholder="????: ???? ???? ?????? ????? ???? ????? ???"
                   className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-white placeholder:text-slate-500 focus:border-emerald-500 focus:outline-none"
                 />
               </div>
@@ -568,7 +568,7 @@ const handleConvertToTask = (risk: RiskItem) => {
                 className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-2 text-xs font-semibold text-white hover:bg-emerald-500"
               >
                 <Plus className="h-4 w-4" />
-                <span>حفظ الخطر في المصفوفة</span>
+                <span>??? ????? ?? ????????</span>
               </button>
             </form>
 
@@ -583,7 +583,7 @@ const handleConvertToTask = (risk: RiskItem) => {
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-1.5 text-xs font-bold text-slate-200">
                   <AlertTriangle className="h-3.5 w-3.5 text-amber-400" />
-                  <span>المخاطر المسجلة ({risks.length})</span>
+                  <span>??????? ??????? ({risks.length})</span>
                 </div>
 
                 <button
@@ -592,13 +592,13 @@ const handleConvertToTask = (risk: RiskItem) => {
                   className="inline-flex items-center gap-1 rounded-lg border border-emerald-700/60 bg-emerald-950/40 px-2.5 py-1 text-[11px] font-semibold text-emerald-300 hover:bg-emerald-900/50"
                 >
                   <Download className="h-3.5 w-3.5" />
-                  <span>تصدير CSV</span>
+                  <span>????? CSV</span>
                 </button>
               </div>
 
               {risks.length === 0 ? (
                 <div className="py-6 text-center text-xs text-slate-400">
-                  لم يتم تسجيل مخاطر بعد. اختر الخلية المناسبة وأضف أول عنصر خطر.
+                  ?? ??? ????? ????? ???. ???? ?????? ???????? ???? ??? ???? ???.
                 </div>
               ) : (
                 <div className="max-h-56 space-y-2 overflow-y-auto pr-0.5">
@@ -614,19 +614,19 @@ const handleConvertToTask = (risk: RiskItem) => {
                           <div>
                             <div className="font-bold text-white">{item.hazardTitle}</div>
                             <div className="mt-0.5 text-[11px] text-slate-400">
-                              المنطقة: <span className="text-sky-300">{item.zoneOrArea}</span> •
-                              الاحتمالية {item.likelihood} × الشدة {item.severity}
+                              ???????: <span className="text-sky-300">{item.zoneOrArea}</span> �
+                              ?????????? {item.likelihood} � ????? {item.severity}
                             </div>
                           </div>
                           <span
                             className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold ${meta.badgeClass}`}
                           >
-                            {score} • {meta.level}
+                            {score} � {meta.level}
                           </span>
                         </div>
 
                         <div className="mt-1.5 text-[11px] text-emerald-300/90">
-                          الضوابط: {item.controls}
+                          ???????: {item.controls}
                         </div>
 
                         <div className="mt-2 flex items-center justify-between gap-2 border-t border-slate-800/80 pt-1.5">
@@ -636,7 +636,7 @@ const handleConvertToTask = (risk: RiskItem) => {
                             className="flex items-center gap-1 rounded-lg bg-sky-600/20 px-2.5 py-1 text-[11px] font-semibold text-sky-300 hover:bg-sky-600/30"
                           >
                             <ArrowRightCircle className="h-3.5 w-3.5" />
-                            <span>تحويل إلى مهمة</span>
+                            <span>????? ??? ????</span>
                           </button>
 
                           <button
@@ -645,7 +645,7 @@ const handleConvertToTask = (risk: RiskItem) => {
                             className="flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] text-rose-300 hover:bg-rose-950/50"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
-                            <span>حذف</span>
+                            <span>???</span>
                           </button>
                         </div>
                       </div>

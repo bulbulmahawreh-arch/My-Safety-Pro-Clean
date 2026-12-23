@@ -65,14 +65,14 @@ export default function SettingsZonesTab({
             type="text"
             required
             value={deptName}
-            onChange={(e) => setDeptName(e.target.value)}
+            onChange={(e) = id="field_84" name="field_84"> setDeptName(e.target.value)}
             placeholder="اسم القسم (مثال: الجودة والمختبرات)"
             className="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm"
           />
           <input
             type="text"
             value={deptCode}
-            onChange={(e) => setDeptCode(e.target.value)}
+            onChange={(e) = id="field_85" name="field_85"> setDeptCode(e.target.value)}
             placeholder="الرمز (QAL)"
             className="w-full sm:w-28 rounded-xl border border-slate-300 px-3 py-2 text-sm"
           />
@@ -109,7 +109,7 @@ export default function SettingsZonesTab({
         <form onSubmit={handleAddZone} className="flex flex-col sm:flex-row gap-2">
           <select
             value={selectedDeptId}
-            onChange={(e) => setSelectedDeptId(e.target.value)}
+            onChange={(e) = id="field_86" name="field_86"> setSelectedDeptId(e.target.value)}
             className="rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white"
           >
             {departments.map((d) => (
@@ -120,7 +120,7 @@ export default function SettingsZonesTab({
             type="text"
             required
             value={zoneName}
-            onChange={(e) => setZoneName(e.target.value)}
+            onChange={(e) = id="field_87" name="field_87"> setZoneName(e.target.value)}
             placeholder="اسم الموقع / النقطة..."
             className="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm"
           />
