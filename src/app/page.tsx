@@ -317,14 +317,8 @@ export default function HomePage() {
                   <BrandLogo compact />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <h1 className="truncate text-lg font-bold text-cyan-950 sm:text-xl">
-                    {isAr ? '???? ??????? ?????? ???????' : 'Safety & HSE Platform'}
-                  </h1>
-                  <p className="truncate text-xs text-cyan-700">
-                    {isAr
-                      ? '????? ????? ?????? ???? ? ?????? ??????? ???????? ????????? ????????'
-                      : 'Unified light-cyan HSE workspace'}
-                  </p>
+                  <h1 className="truncate text-lg font-bold text-cyan-950 sm:text-xl">{isAr ? '\u0646\u0638\u0627\u0645 \u0627\u0644\u0633\u0644\u0627\u0645\u0629 \u0648\u0627\u0644\u0635\u062d\u0629 \u0627\u0644\u0645\u0647\u0646\u064a\u0629' : 'Safety & HSE Platform'}</h1>
+                  <p className="truncate text-xs text-cyan-700">{isAr ? '\u0645\u0646\u0635\u0629 \u0645\u0648\u062d\u062f\u0629 \u0644\u0625\u062f\u0627\u0631\u0629 \u0627\u0644\u0633\u0644\u0627\u0645\u0629 \u0648\u0627\u0644\u0645\u0648\u0642\u0639' : 'Unified light-cyan HSE workspace'}</p>
                 </div>
               </div>
 
@@ -334,7 +328,7 @@ export default function HomePage() {
                   onChange={(e) => setActiveWorkspaceId(e.target.value || null)}
                   className="max-w-full shrink-0 rounded-xl border border-cyan-300 bg-cyan-50 px-3 py-2 text-xs font-medium text-cyan-950"
                 >
-                  <option value="">{isAr ? '???? / ??? ????' : 'All / Unassigned'}</option>
+                  <option value="">{isAr ? '\u0627\u0644\u0643\u0644 / \u063a\u064a\u0631 \u0645\u062d\u062f\u062f' : 'All / Unassigned'}</option>
                   {workspaces.map((ws) => (
                     <option key={ws.id} value={ws.id}>
                       {ws.name}
