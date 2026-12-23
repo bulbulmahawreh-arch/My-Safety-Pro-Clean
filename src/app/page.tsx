@@ -307,7 +307,7 @@ export default function HomePage() {
   const activeNavLabel = navItems.find((n) => n.key === activeTab)?.label ?? '';
 
   return (
-    <main dir={isAr ? 'rtl' : 'ltr'} className="min-h-screen bg-[#cfe8f3] p-4 text-cyan-950 md:p-6">
+    <main dir={isAr ? 'rtl' : 'ltr'} className="min-h-screen bg-[#cfe8f3] p-4 pb-24 text-cyan-950 md:p-6">
       <div className="mx-auto max-w-7xl space-y-5">
         <header className="rounded-2xl border border-cyan-200 bg-white p-4 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-cyan-100 pb-4">
@@ -444,6 +444,7 @@ export default function HomePage() {
     </main>
   );
 }
+
 
 
 
