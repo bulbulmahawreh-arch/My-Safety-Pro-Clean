@@ -9,7 +9,7 @@ interface BrandLogoProps {
 }
 
 export default function BrandLogo({
-  subtitle = 'منصة السلامة والصحة المهنية',
+  subtitle = '\u0645\u0646\u0635\u0629 \u0627\u0644\u0633\u0644\u0627\u0645\u0629 \u0648\u0627\u0644\u0635\u062d\u0629 \u0627\u0644\u0645\u0647\u0646\u064a\u0629',
   compact = false,
 }: BrandLogoProps) {
   return (
