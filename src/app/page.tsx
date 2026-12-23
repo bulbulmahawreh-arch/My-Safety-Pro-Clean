@@ -1,4 +1,5 @@
-'use client';
+﻿'use client';
+import { OneHandSafetyBar } from "../components/OneHandSafetyBar";
 import { ShieldAlert, Siren, BellRing, Flame, GraduationCap, BarChart3, FileCheck, Settings } from 'lucide-react';
 import { logAudit } from '../lib/safetySync';
 
@@ -439,9 +440,12 @@ export default function HomePage() {
           </TabErrorBoundary>
         </section>
       </div>
+      <OneHandSafetyBar activeTab={activeTab as any} onSelectTab={(t: string) => setActiveTab(t as any)} openCount={typeof safetyRecords !== 'undefined' && Array.isArray(safetyRecords) ? safetyRecords.filter((r: any) => r?.status === 'open' || r?.status === '\u0645\u0641\u062a\u0648\u062d').length : 0} />
     </main>
   );
 }
+
+
 
 
 
