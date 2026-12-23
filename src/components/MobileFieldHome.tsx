@@ -59,7 +59,7 @@ export function MobileFieldHome({
           <input
             type="text"
             value={query}
-            onChange={(e) = id="field_120" name="field_120"> { setQuery(e.target.value); onSearch?.(e.target.value); }}
+            onChange={(e) => { setQuery(e.target.value); onSearch?.(e.target.value); }}
             placeholder="ابحث عن تصريح، فني، بلاغ، أو مادة..."
             className="w-full rounded-2xl border border-slate-200 bg-slate-50 py-2.5 pr-10 pl-3 text-sm text-slate-800 placeholder:text-slate-400 focus:border-slate-400 focus:bg-white focus:outline-none"
           />

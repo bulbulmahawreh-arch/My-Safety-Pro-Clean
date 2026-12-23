@@ -65,7 +65,7 @@ export default function TrainingAwarenessTab({
             <label className="block text-xs font-bold text-slate-700 mb-1">نوع النشاط</label>
             <select
               value={sessionType}
-              onChange={(e) = id="field_88" name="field_88"> setSessionType(e.target.value as TrainingSessionEntry['sessionType'])}
+              onChange={(e) => setSessionType(e.target.value as TrainingSessionEntry['sessionType'])}
               className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white"
             >
               <option value="awareness">محاضرة توعوية</option>
@@ -80,7 +80,7 @@ export default function TrainingAwarenessTab({
               type="text"
               required
               value={topicTitle}
-              onChange={(e) = id="field_89" name="field_89"> setTopicTitle(e.target.value)}
+              onChange={(e) => setTopicTitle(e.target.value)}
               placeholder="مثال: الاستخدام الآمن لطفايات الحريق والإخلاء السريع"
               className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
             />
@@ -90,7 +90,7 @@ export default function TrainingAwarenessTab({
             <label className="block text-xs font-bold text-slate-700 mb-1">القسم المستهدف</label>
             <select
               value={departmentName}
-              onChange={(e) = id="field_90" name="field_90"> setDepartmentName(e.target.value)}
+              onChange={(e) => setDepartmentName(e.target.value)}
               className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white"
             >
               {departments.map((d) => (
@@ -103,7 +103,7 @@ export default function TrainingAwarenessTab({
             <label className="block text-xs font-bold text-slate-700 mb-1">موقع التنفيذ</label>
             <select
               value={zoneName}
-              onChange={(e) = id="field_91" name="field_91"> setZoneName(e.target.value)}
+              onChange={(e) => setZoneName(e.target.value)}
               className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white"
             >
               {zones.map((z) => (
@@ -117,7 +117,7 @@ export default function TrainingAwarenessTab({
             <input
               type="text"
               value={targetGroup}
-              onChange={(e) = id="field_92" name="field_92"> setTargetGroup(e.target.value)}
+              onChange={(e) => setTargetGroup(e.target.value)}
               className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
             />
           </div>
@@ -128,7 +128,7 @@ export default function TrainingAwarenessTab({
               type="number"
               min={1}
               value={attendeesCount}
-              onChange={(e) = id="field_93" name="field_93"> setAttendeesCount(Number(e.target.value))}
+              onChange={(e) => setAttendeesCount(Number(e.target.value))}
               className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
             />
           </div>
@@ -139,7 +139,7 @@ export default function TrainingAwarenessTab({
               type="number"
               min={5}
               value={durationMinutes}
-              onChange={(e) = id="field_94" name="field_94"> setDurationMinutes(Number(e.target.value))}
+              onChange={(e) => setDurationMinutes(Number(e.target.value))}
               className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
             />
           </div>
@@ -149,7 +149,7 @@ export default function TrainingAwarenessTab({
             <div className="flex gap-2">
               <select
                 value={providerType}
-                onChange={(e) = id="field_95" name="field_95"> setProviderType(e.target.value as 'internal' | 'external')}
+                onChange={(e) => setProviderType(e.target.value as 'internal' | 'external')}
                 className="rounded-xl border border-slate-300 px-2.5 py-2 text-xs bg-white"
               >
                 <option value="internal">داخلية</option>
@@ -158,7 +158,7 @@ export default function TrainingAwarenessTab({
               <input
                 type="text"
                 value={providerDescription}
-                onChange={(e) = id="field_96" name="field_96"> setProviderDescription(e.target.value)}
+                onChange={(e) => setProviderDescription(e.target.value)}
                 className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
               />
             </div>

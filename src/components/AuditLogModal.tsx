@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useMemo, useState } from "react";
 import { AuditAction, readAuditLog } from "../lib/auditLog";
@@ -50,7 +50,7 @@ export function AuditLogModal({ open, onClose }: AuditLogModalProps) {
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-3 px-5 py-3 border-b border-slate-100">
-          <select value={filter} onChange={(e) = id="field_97" name="field_97"> setFilter(e.target.value as "ALL" | AuditAction)} className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-700">
+          <select value={filter} onChange={(e) => setFilter(e.target.value as "ALL" | AuditAction)} className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-700">
             <option value="ALL">?? ????????</option>
             <option value="SWA_ESCALATE">????? SWA</option>
             <option value="EXPORT_CSV">????? CSV</option>
@@ -58,7 +58,7 @@ export function AuditLogModal({ open, onClose }: AuditLogModalProps) {
             <option value="CREATE">?????</option>
             <option value="UPDATE">?????</option>
           </select>
-          <input type="text" value={query} onChange={(e) = id="field_98" name="field_98"> setQuery(e.target.value)} placeholder="??? ???????? ?? ??????? ?? ??????..." className="flex-1 min-w-[200px] rounded-lg border border-slate-300 px-3 py-1.5 text-xs text-slate-800" />
+          <input type="text" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="??? ???????? ?? ??????? ?? ??????..." className="flex-1 min-w-[200px] rounded-lg border border-slate-300 px-3 py-1.5 text-xs text-slate-800" />
         </div>
         <div className="max-h-[60vh] overflow-y-auto divide-y divide-slate-100">
           {entries.length === 0 ? (

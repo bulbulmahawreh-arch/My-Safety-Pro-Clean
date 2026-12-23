@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useEffect, useState } from 'react';
 import {
@@ -60,11 +60,11 @@ export default function CommandStrip({ workspaceId,
     setLtiFreeDays(workspaceId, safeVal);
     appendAuditLog({
       workspaceId,
-        moduleName: '???? ?????? ??????',
+        moduleName: 'عداد الأيام الآمنة',
       action: 'UPDATE_LTI_DAYS',
       actorName: 'Safety Officer',
       actorRole: 'Safety Officer',
-        details: `?? ??? ???? ?????? ?????? ??? ${safeVal}`,
+        details: `تم ضبط عداد الأيام الآمنة على ${safeVal}`,
     });
     refreshAudit();
   };
@@ -98,7 +98,7 @@ export default function CommandStrip({ workspaceId,
 
     if (onCreateCapaTask) {
       onCreateCapaTask(
-        `????? ??? ??? ??? (SWA)`,
+        `إيقاف عمل غير آمن (SWA)`,
         record.hazardSummary,
         'Stop Work Authority'
       );
@@ -130,7 +130,7 @@ export default function CommandStrip({ workspaceId,
       action: 'STOP_WORK_RESOLVED',
       actorName: 'Safety Manager',
       actorRole: 'Admin',
-        details: `?? ?????? ????? ????? ${id}`,
+        details: `تم معالجة إيقاف العمل ${id}`,
     });
     refreshAudit();
   };
@@ -146,14 +146,14 @@ export default function CommandStrip({ workspaceId,
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-3">
           <div className="rounded-lg bg-emerald-700 px-3.5 py-2 text-white">
-        <div className="text-xs opacity-90">{isAr ? '???? ???? ???????' : 'Consecutive Safe Days'} (LTI-Free)</div>
+        <div className="text-xs opacity-90">{isAr ? 'أيام آمنة متتالية' : 'Consecutive Safe Days'} (LTI-Free)</div>
             <div className="mt-0.5 flex items-center gap-2 text-lg font-bold">
-          <span>{ltiDays} {isAr ? '???' : 'days'}</span>
+          <span>{ltiDays} {isAr ? 'يوم' : 'days'}</span>
               <button
                 type="button"
                 onClick={() => handleUpdateLti(ltiDays + 1)}
                 className="rounded bg-white/20 px-2 py-0.5 text-xs hover:bg-white/30"
-                title={isAr ? '????? ???? ????' : 'Add safe days'}
+                title={isAr ? 'إضافة أيام آمنة' : 'Add safe days'}
               >
                 +1
               </button>
@@ -161,7 +161,7 @@ export default function CommandStrip({ workspaceId,
                 type="button"
                 onClick={() => handleUpdateLti(0)}
                 className="rounded bg-black/20 px-2 py-0.5 text-xs hover:bg-black/30"
-                title={isAr ? '????? ??????' : 'Reset counter'}
+                title={isAr ? 'تصفير العداد' : 'Reset counter'}
               >
                 0
               </button>
@@ -170,11 +170,11 @@ export default function CommandStrip({ workspaceId,
 
           <div className="rounded-lg border bg-white px-3.5 py-2">
             <label className="block text-xs text-slate-500">
-              {isAr ? '??? ??????' : 'Sector Profile'}
+              {isAr ? 'نوع القطاع' : 'Sector Profile'}
             </label>
             <select
               value={sector}
-              onChange={(e) = id="field_102" name="field_102"> handleSectorChange(e.target.value as SectorType)}
+              onChange={(e) => handleSectorChange(e.target.value as SectorType)}
               className="mt-0.5 rounded border border-slate-300 px-2.5 py-1 text-sm font-semibold text-slate-800"
             >
               {Object.values(SECTOR_PROFILES).map((prof) => (
@@ -192,8 +192,8 @@ export default function CommandStrip({ workspaceId,
             onClick={() => setSwaFormOpen((prev) => !prev)}
             className="rounded-lg bg-red-700 px-4 py-2 text-sm font-bold text-white hover:bg-red-800"
           >
-              ????? ??? ??? ??? (SWA)
-              {activeSwaList.length > 0 ? `[${activeSwaList.length}] ${isAr ? '???' : 'Active'}` : ''}
+              إيقاف عمل غير آمن (SWA)
+              {activeSwaList.length > 0 ? `[${activeSwaList.length}] ${isAr ? 'نشط' : 'Active'}` : ''}
           </button>
 
           <button
@@ -204,7 +204,7 @@ export default function CommandStrip({ workspaceId,
             }}
             className="rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100"
           >
-              {isAr ? '??? ???????' : 'Audit Log'} ({auditLogs.length})
+              {isAr ? 'سجل التدقيق' : 'Audit Log'} ({auditLogs.length})
           </button>
 
           {onOpenSuiteModal && (
@@ -213,13 +213,13 @@ export default function CommandStrip({ workspaceId,
               onClick={onOpenSuiteModal}
               className="rounded-lg bg-blue-700 px-4 py-2 text-sm font-bold text-white hover:bg-blue-800"
             >
-            {isAr ? '??????? ???????? ????????' : 'Shared Units & Audit'}
+            {isAr ? 'الوحدات المشتركة والتدقيق' : 'Shared Units & Audit'}
             </button>
           )}
         </div>
       </div>
 
-      <p className="mt-2 text-xs text-slate-600">{isAr ? '???? ??? ??????? ??????? ??????? ??????? ???????? ??????? ????????? ??? ??????? ? ??? ??????? 180' : 'Combines evacuation readiness, fire preparedness, live hazards, and cross-site compliance. Evacuation target: 180 seconds.'}</p>
+      <p className="mt-2 text-xs text-slate-600">{isAr ? 'يجمع بين أساسيات الإخلاء وجاهزية الإطفاء والمخاطر السائلة والامتثال عبر المواقع ؛ هدف الإخلاء 180' : 'Combines evacuation readiness, fire preparedness, live hazards, and cross-site compliance. Evacuation target: 180 seconds.'}</p>
 
       {swaFormOpen && (
         <form
@@ -228,21 +228,21 @@ export default function CommandStrip({ workspaceId,
         >
           <input
             className="min-w-[180px] flex-1 rounded border bg-white px-2.5 py-1.5 field-control"
-            placeholder={isAr ? '??? ????? ??? ?????' : 'New workspace name'}
+            placeholder={isAr ? 'اسم مساحة عمل جديدة' : 'New workspace name'}
             value={swaZone}
-            onChange={(e) = id="field_103" name="field_103"> setSwaZone(e.target.value)}
+            onChange={(e) => setSwaZone(e.target.value)}
           />
           <input
             className="min-w-[220px] flex-[2] rounded border bg-white px-2.5 py-1.5 field-control"
-            placeholder={isAr ? '?????? ?? ??? ???????' : 'Update note or reason'}
+            placeholder={isAr ? 'ملاحظة أو سبب التحديث' : 'Update note or reason'}
             value={swaHazard}
-            onChange={(e) = id="field_104" name="field_104"> setSwaHazard(e.target.value)}
+            onChange={(e) => setSwaHazard(e.target.value)}
           />
           <button
             type="submit"
             className="rounded bg-red-700 px-4 py-1.5 font-semibold text-white hover:bg-red-800"
           >
-              {isAr ? '?????' : 'Add'}
+              {isAr ? 'إضافة' : 'Add'}
           </button>
         </form>
       )}
@@ -255,7 +255,7 @@ export default function CommandStrip({ workspaceId,
               className="flex flex-wrap items-center justify-between gap-2 rounded border border-red-300 bg-white px-3 py-2"
             >
               <span>
-                <strong className="text-red-700">?????: {s.locationOrZone}</strong> �{' '}
+                <strong className="text-red-700">موقوف: {s.locationOrZone}</strong> —{' '}
                 {s.hazardSummary}
               </span>
               <button
@@ -263,7 +263,7 @@ export default function CommandStrip({ workspaceId,
                 onClick={() => handleResolveSwa(s.id)}
                 className="rounded bg-emerald-700 px-2.5 py-1 font-semibold text-white hover:bg-emerald-800"
               >
-              {isAr ? '????? ??????' : 'Update Status'}
+              {isAr ? 'تحديث الحالة' : 'Update Status'}
               </button>
             </div>
           ))}
@@ -273,10 +273,10 @@ export default function CommandStrip({ workspaceId,
       {auditOpen && (
         <div className="mt-3 max-h-48 overflow-y-auto rounded-lg border bg-white p-3 text-xs">
           <div className="mb-2 font-bold text-slate-800">
-            {isAr ? '??? ???????' : 'Audit Trail'}
+            {isAr ? 'سجل التدقيق' : 'Audit Trail'}
           </div>
           {auditLogs.length === 0 ? (
-            <div className="text-slate-500">?? ???? ????? ????? ???.</div>
+            <div className="text-slate-500">لا توجد حركات مسجلة بعد.</div>
           ) : (
             <div className="space-y-1.5">
               {auditLogs.slice(0, 15).map((log) => (
@@ -285,10 +285,10 @@ export default function CommandStrip({ workspaceId,
                   className="flex flex-wrap items-center justify-between gap-2 border-b pb-1 last:border-b-0"
                 >
                   <span>
-                    <strong>[{log.moduleName}]</strong> {log.action} � {log.details || ''}
+                    <strong>[{log.moduleName}]</strong> {log.action} — {log.details || ''}
                   </span>
                   <span className="text-slate-500">
-                    {log.actorName} ({log.actorRole}) �{' '}
+                    {log.actorName} ({log.actorRole}) •{' '}
                     {new Date(log.timestampIso).toLocaleString('ar-JO')}
                   </span>
                 </div>

@@ -1,4 +1,4 @@
-import { appendAuditLog, buildExportHeaderLines } from "../lib/auditLog";
+﻿import { appendAuditLog, buildExportHeaderLines } from "../lib/auditLog";
 'use client';
 
 import React, { useEffect, useState } from 'react';
@@ -775,12 +775,12 @@ const loadRemoteTasks = async () => {
               <CheckSquare className="h-5 w-5" />
             </div>
             <div>
-              <h2 className="text-lg font-bold text-white">{isAr ? "???? ???? ???????" : "Safety Tasks Board"}</h2>
+              <h2 className="text-lg font-bold text-white">{isAr ? "لوحة مهام السلامة" : "Safety Tasks Board"}</h2>
               <p className="text-xs text-slate-400">
-                {isAr ? '????? ?????:' : 'Workspace:'} <span className="font-medium text-slate-200">{workspaceName || effectiveWsId}</span>
-                {loading ? ' � ??? ????????...' : ` � {isAr ? ${tasks.length} ???? : ${tasks.length} task(s)}`}
-                {overdueCount > 0 ? ` � ${overdueCount} overdue` : ''}
-                {dueSoonCount > 0 ? ` � ${dueSoonCount} due soon` : ''}
+                {isAr ? 'مساحة العمل:' : 'Workspace:'} <span className="font-medium text-slate-200">{workspaceName || effectiveWsId}</span>
+                {loading ? ' • جار المزامنة...' : ` • {isAr ? ${tasks.length} مهمة : ${tasks.length} task(s)}`}
+                {overdueCount > 0 ? ` • ${overdueCount} overdue` : ''}
+                {dueSoonCount > 0 ? ` • ${dueSoonCount} due soon` : ''}
               </p>
             </div>
           </div>
@@ -790,17 +790,17 @@ const loadRemoteTasks = async () => {
               type="button"
               onClick={handleExportTasksCsv}
               className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-3 py-1.5 text-xs font-medium text-emerald-300 transition hover:bg-emerald-500/20"
-              title={isAr ? "????? ?????? ????? CSV ??????? ?? Excel" : "Export tasks to Excel-compatible CSV"}
+              title={isAr ? "تصدير المهام بصيغة CSV متوافقة مع Excel" : "Export tasks to Excel-compatible CSV"}
             >
               <Download className="h-3.5 w-3.5" />
-              <span>{isAr ? "????? CSV" : "Export CSV"}</span>
+              <span>{isAr ? "تصدير CSV" : "Export CSV"}</span>
             </button>
 
             <button
               type="button"
               onClick={onClose}
               className="rounded-lg p-2 text-slate-400 transition hover:bg-slate-800 hover:text-white"
-              aria-label={isAr ? '????? ???? ??????' : 'Close tasks board'}
+              aria-label={isAr ? 'إغلاق لوحة المهام' : 'Close tasks board'}
             >
               <X className="h-5 w-5" />
             </button>
@@ -821,25 +821,25 @@ const loadRemoteTasks = async () => {
             className="space-y-3 rounded-xl border border-slate-800 bg-slate-950/60 p-4"
           >
             <div className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-              {isAr ? '????? ???? ????? ?????' : 'Assign New Safety Task'}
+              {isAr ? 'إسناد مهمة سلامة جديدة' : 'Assign New Safety Task'}
             </div>
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <input
                 type="text"
                 value={title}
-                onChange={(e) = id="field_139" name="field_139"> setTitle(e.target.value)}
-                placeholder={isAr ? "????? ?????? (????: ??? ?????? ??????)" : "Task title (e.g., Inspect fire extinguishers)"}
+                onChange={(e) => setTitle(e.target.value)}
+                placeholder={isAr ? "عنوان المهمة (مثال: فحص طفايات الحريق)" : "Task title (e.g., Inspect fire extinguishers)"}
                 className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none"
               />
 
               {members.length > 0 ? (
                 <select
                   value={assigneeEmail}
-                  onChange={(e) = id="field_140" name="field_140"> setAssigneeEmail(e.target.value)}
+                  onChange={(e) => setAssigneeEmail(e.target.value)}
                   className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none"
                 >
-                  <option value="">{isAr ? "??? ??????" : "Unassigned"}</option>
+                  <option value="">{isAr ? "غير مُعيّن" : "Unassigned"}</option>
                   {members.map((m) => (
                     <option key={m.email} value={m.email}>
                       {m.email} {m.role ? `(${m.role})` : ''}
@@ -850,8 +850,8 @@ const loadRemoteTasks = async () => {
                 <input
                   type="email"
                   value={assigneeEmail}
-                  onChange={(e) = id="field_141" name="field_141"> setAssigneeEmail(e.target.value)}
-                  placeholder={isAr ? "???? ??????? (???????)" : "Assignee email (optional)"}
+                  onChange={(e) => setAssigneeEmail(e.target.value)}
+                  placeholder={isAr ? "بريد المسؤول (اختياري)" : "Assignee email (optional)"}
                   className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none"
                 />
               )}
@@ -859,47 +859,47 @@ const loadRemoteTasks = async () => {
 
             <textarea
               value={description}
-              onChange={(e) = id="field_142" name="field_142"> setDescription(e.target.value)}
+              onChange={(e) => setDescription(e.target.value)}
               rows={2}
-              placeholder={isAr ? "?????? ???????? ??????? ?? ??????? ???????..." : "Action details, location, or safety instructions..."}
+              placeholder={isAr ? "تفاصيل الإجراء، الموقع، أو تعليمات السلامة..." : "Action details, location, or safety instructions..."}
               className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none"
             />
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-4">
               <select
                 value={priority}
-                onChange={(e) = id="field_143" name="field_143"> setPriority(e.target.value as TaskPriority)}
+                onChange={(e) => setPriority(e.target.value as TaskPriority)}
                 className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none"
               >
-                <option value="Low">{isAr ? "?????? ??????" : "Low Priority"}</option>
-                <option value="Medium">{isAr ? "?????? ??????" : "Medium Priority"}</option>
-                <option value="High">{isAr ? "?????? ?????" : "High Priority"}</option>
-                <option value="Critical">{isAr ? "?????? ????" : "Critical Priority"}</option>
+                <option value="Low">{isAr ? "أولوية منخفضة" : "Low Priority"}</option>
+                <option value="Medium">{isAr ? "أولوية متوسطة" : "Medium Priority"}</option>
+                <option value="High">{isAr ? "أولوية عالية" : "High Priority"}</option>
+                <option value="Critical">{isAr ? "أولوية حرجة" : "Critical Priority"}</option>
               </select>
 
               <input dir="ltr"
                 type="date"
                 value={dueDate}
-                onChange={(e) = id="field_144" name="field_144"> setDueDate(e.target.value)}
+                onChange={(e) => setDueDate(e.target.value)}
                 className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none"
               />
 
               <div className="flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5">
-                <span className="text-[11px] text-slate-400">{isAr ? "??" : "From"}</span>
+                <span className="text-[11px] text-slate-400">{isAr ? "من" : "From"}</span>
                 <input
                   type="time"
                   value={startTime}
-                  onChange={(e) = id="field_145" name="field_145"> setStartTime(e.target.value)}
+                  onChange={(e) => setStartTime(e.target.value)}
                   className="w-full bg-transparent text-xs text-white focus:outline-none"
                 />
               </div>
 
               <div className="flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5">
-                <span className="text-[11px] text-slate-400">{isAr ? "???" : "To"}</span>
+                <span className="text-[11px] text-slate-400">{isAr ? "إلى" : "To"}</span>
                 <input
                   type="time"
                   value={endTime}
-                  onChange={(e) = id="field_146" name="field_146"> setEndTime(e.target.value)}
+                  onChange={(e) => setEndTime(e.target.value)}
                   className="w-full bg-transparent text-xs text-white focus:border-emerald-500 focus:outline-none"
                 />
               </div>
@@ -909,21 +909,21 @@ const loadRemoteTasks = async () => {
             <div className="space-y-2 rounded-lg border border-slate-800 bg-slate-900/70 p-3">
               <div className="flex items-center gap-1.5 text-xs font-medium text-slate-300">
                 <ListChecks className="h-3.5 w-3.5 text-emerald-400" />
-                <span>{isAr ? `????? ?????? / ?????? ??????? (${draftSubTasks.length})` : `Checklist / Sub-tasks (${draftSubTasks.length})`}</span>
+                <span>{isAr ? `قائمة التحقق / المهام الفرعية (${draftSubTasks.length})` : `Checklist / Sub-tasks (${draftSubTasks.length})`}</span>
               </div>
 
               <div className="flex gap-2">
                 <input
                   type="text"
                   value={newSubTaskInput}
-                  onChange={(e) = id="field_147" name="field_147"> setNewSubTaskInput(e.target.value)}
+                  onChange={(e) => setNewSubTaskInput(e.target.value)}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter') {
                       e.preventDefault();
                       handleAddDraftSubTask();
                     }
                   }}
-                  placeholder={isAr ? "??? ???? ?????..." : "Add sub-task step..."}
+                  placeholder={isAr ? "أضف خطوة فرعية..." : "Add sub-task step..."}
                   className="flex-1 rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none"
                 />
                 <button
@@ -942,7 +942,7 @@ const loadRemoteTasks = async () => {
                       key={`${st}-${idx}`}
                       className="flex items-center justify-between rounded bg-slate-950/80 px-2.5 py-1 text-xs text-slate-300"
                     >
-                      <span>� {st}</span>
+                      <span>• {st}</span>
                       <button
                         type="button"
                         onClick={() => handleRemoveDraftSubTask(idx)}
@@ -959,8 +959,8 @@ const loadRemoteTasks = async () => {
             <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
               <label className="flex cursor-pointer items-center gap-2 text-xs text-slate-300 hover:text-white">
                 <Paperclip className="h-4 w-4 text-slate-400" />
-                <span>{attachment ? attachment.name : (isAr ? '????? ??? (???? ?????? 2 ????)' : 'Attach file (max 2MB)')}</span>
-                <input type="file" onChange={handleFileChange} className="hidden field-control"  id="field_148" name="field_148" />
+                <span>{attachment ? attachment.name : (isAr ? 'إرفاق ملف (الحد الأقصى 2 ميجا)' : 'Attach file (max 2MB)')}</span>
+                <input type="file" onChange={handleFileChange} className="hidden field-control" />
               </label>
 
               <button
@@ -969,7 +969,7 @@ const loadRemoteTasks = async () => {
                 className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-500 disabled:opacity-50"
               >
                 <Plus className="h-4 w-4" />
-                <span>{saving ? (isAr ? '???? ?????...' : 'Saving...') : (isAr ? '????? ????' : 'Add Task')}</span>
+                <span>{saving ? (isAr ? 'جاري الحفظ...' : 'Saving...') : (isAr ? 'إضافة مهمة' : 'Add Task')}</span>
               </button>
             </div>
 
@@ -985,7 +985,7 @@ const loadRemoteTasks = async () => {
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2 text-sm font-semibold text-emerald-300">
                   <CheckCircle2 className="h-4 w-4" />
-                  <span>{isAr ? "?????? ?? ????? ?????? / ???????" : "Task Completion Verification / Proof"}</span>
+                  <span>{isAr ? "التحقق من إنجاز المهمة / الإثبات" : "Task Completion Verification / Proof"}</span>
                 </div>
                 <button
                   type="button"
@@ -998,9 +998,9 @@ const loadRemoteTasks = async () => {
 
               <textarea
                 value={proofNoteInput}
-                onChange={(e) = id="field_149" name="field_149"> setProofNoteInput(e.target.value)}
+                onChange={(e) => setProofNoteInput(e.target.value)}
                 rows={2}
-                placeholder={isAr ? "?? ?? ?? ?????? ?? ?????? ??? ?? ??????..." : "Describe what was completed or verified on site..."}
+                placeholder={isAr ? "صف ما تم إنجازه أو التحقق منه في الموقع..." : "Describe what was completed or verified on site..."}
                 className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none"
               />
 
@@ -1012,14 +1012,14 @@ const loadRemoteTasks = async () => {
                       ? `Proof: ${proofAttachmentInput.name}`
                       : 'Attach completion photo/document (optional if note provided)'}
                   </span>
-                  <input type="file" onChange={handleProofFileChange} className="hidden field-control"  id="field_150" name="field_150" />
+                  <input type="file" onChange={handleProofFileChange} className="hidden field-control" />
                 </label>
 
                 <button
                   type="submit"
                   className="rounded-lg bg-emerald-600 px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-emerald-500"
                  disabled={!canEdit}>
-              {isAr ? '????? ???????' : 'Confirm Completed'}
+              {isAr ? 'تأكيد الإتمام' : 'Confirm Completed'}
                 </button>
               </div>
             </form>
@@ -1029,7 +1029,7 @@ const loadRemoteTasks = async () => {
           <div className="space-y-3">
             {tasks.length === 0 ? (
               <div className="rounded-xl border border-dashed border-slate-800 py-10 text-center text-sm text-slate-400">
-                {isAr ? '?? ???? ???? ?? ????? ????? ??? ???. ???? ????? ?? ??????.' : 'No tasks in this workspace yet. Create your first safety task above.'}
+                {isAr ? 'لا توجد مهام في مساحة العمل هذه بعد. أنشئ أولاً في الأعلى.' : 'No tasks in this workspace yet. Create your first safety task above.'}
               </div>
             ) : (
               tasks.map((task) => {
@@ -1110,7 +1110,7 @@ const loadRemoteTasks = async () => {
                                 <input
                                   type="checkbox"
                                   checked={Boolean(st.completed)}
-                                  onChange={() = id="field_151" name="field_151"> void handleToggleSubTask(task.id, st.id)}
+                                  onChange={() => void handleToggleSubTask(task.id, st.id)}
                                   className="h-3.5 w-3.5 rounded border-slate-600 bg-slate-900 text-emerald-500 focus:ring-emerald-500"
                                 />
                                 <span
@@ -1131,7 +1131,7 @@ const loadRemoteTasks = async () => {
                         <div className="space-y-1 rounded-lg border border-emerald-500/25 bg-emerald-950/20 p-2.5 text-xs text-emerald-200">
                           <div className="font-semibold text-emerald-300">
                             Completion Proof
-                            {task.completedByEmail ? ` � by ${task.completedByEmail}` : ''}
+                            {task.completedByEmail ? ` • by ${task.completedByEmail}` : ''}
                           </div>
                           {task.proofNote && <p className="text-emerald-100/90">{task.proofNote}</p>}
                           {task.proofAttachment && (
@@ -1141,19 +1141,19 @@ const loadRemoteTasks = async () => {
                               className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-300 underline hover:text-emerald-200"
                             >
                               <Paperclip className="h-3 w-3" />
-                              <span>{isAr ? "????? ???????:" : "Download Proof:"} {task.proofAttachment.name}</span>
+                              <span>{isAr ? "تحميل الإثبات:" : "Download Proof:"} {task.proofAttachment.name}</span>
                             </a>
                           )}
                         </div>
                       )}
 
                       <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-400">
-                        {task.assigneeEmail && <span>{isAr ? "???????:" : "Assignee:"} {task.assigneeEmail}</span>}
+                        {task.assigneeEmail && <span>{isAr ? "المسؤول:" : "Assignee:"} {task.assigneeEmail}</span>}
                         {(task.dueDate || task.startTime || task.endTime) && (
                           <span className="inline-flex items-center gap-1">
                             <Clock className="h-3 w-3" />
                             {task.dueDate || ''}
-                            {task.startTime ? ` � ${task.startTime}` : ''}
+                            {task.startTime ? ` • ${task.startTime}` : ''}
                             {task.endTime ? ` - ${task.endTime}` : ''}
                           </span>
                         )}
@@ -1173,19 +1173,19 @@ const loadRemoteTasks = async () => {
                     <div className="flex items-center gap-2 self-end sm:self-center">
                       <select
                         value={task.status}
-                        onChange={(e) = id="field_152" name="field_152"> void handleStatusChange(task.id, e.target.value as TaskStatus)}
+                        onChange={(e) => void handleStatusChange(task.id, e.target.value as TaskStatus)}
                         className="rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-white focus:border-emerald-500 focus:outline-none"
                       >
-                        <option value="Pending">{isAr ? "??? ????????" : "Pending"}</option>
-                        <option value="In Progress">{isAr ? "??? ???????" : "In Progress"}</option>
-                        <option value="Completed">{isAr ? "??????" : "Completed"}</option>
+                        <option value="Pending">{isAr ? "قيد الانتظار" : "Pending"}</option>
+                        <option value="In Progress">{isAr ? "قيد التنفيذ" : "In Progress"}</option>
+                        <option value="Completed">{isAr ? "مكتملة" : "Completed"}</option>
                       </select>
 
                       <button
                         type="button"
                         onClick={() => void handleDeleteTask(task.id)}
                         className="rounded-lg p-1.5 text-slate-400 transition hover:bg-rose-500/15 hover:text-rose-400"
-                        title={isAr ? "??? ??????" : "Delete task"}
+                        title={isAr ? "حذف المهمة" : "Delete task"}
                        disabled={!canEdit}>
                         <Trash2 className="h-4 w-4" />
                       </button>

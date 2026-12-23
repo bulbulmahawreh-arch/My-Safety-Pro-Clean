@@ -201,7 +201,7 @@ export default function WaterAndHandheldFireModule({
               <label className="block text-xs font-bold text-slate-700 mb-1">حالة المضخات</label>
               <select
                 value={sprinkler.pumpStatus}
-                onChange={(e) = id="field_156" name="field_156">
+                onChange={(e) =>
                   persistSprinkler({
                     ...sprinkler,
                     pumpStatus: e.target.value as SprinklerSystemConfig['pumpStatus'],
@@ -220,7 +220,7 @@ export default function WaterAndHandheldFireModule({
               <input
                 type="text"
                 value={sprinkler.jockeyPressureBar}
-                onChange={(e) = id="field_157" name="field_157">
+                onChange={(e) =>
                   persistSprinkler({ ...sprinkler, jockeyPressureBar: e.target.value })
                 }
                 placeholder="مثال: 8.0"
@@ -232,7 +232,7 @@ export default function WaterAndHandheldFireModule({
               <label className="block text-xs font-bold text-slate-700 mb-1">حالة المحبس الرئيسي</label>
               <select
                 value={sprinkler.mainValveStatus}
-                onChange={(e) = id="field_158" name="field_158">
+                onChange={(e) =>
                   persistSprinkler({
                     ...sprinkler,
                     mainValveStatus: e.target.value as SprinklerSystemConfig['mainValveStatus'],
@@ -251,7 +251,7 @@ export default function WaterAndHandheldFireModule({
               <input dir="ltr"
                 type="date"
                 value={sprinkler.lastFlushDate}
-                onChange={(e) = id="field_159" name="field_159">
+                onChange={(e) =>
                   persistSprinkler({ ...sprinkler, lastFlushDate: e.target.value })
                 }
                 className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white"
@@ -263,7 +263,7 @@ export default function WaterAndHandheldFireModule({
               <input
                 type="text"
                 value={sprinkler.notes}
-                onChange={(e) = id="field_160" name="field_160">
+                onChange={(e) =>
                   persistSprinkler({ ...sprinkler, notes: sanitizeText(e.target.value) })
                 }
                 className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
@@ -306,7 +306,7 @@ export default function WaterAndHandheldFireModule({
               type="text"
               required
               value={extNumber}
-              onChange={(e) = id="field_161" name="field_161"> setExtNumber(e.target.value)}
+              onChange={(e) => setExtNumber(e.target.value)}
               placeholder="مثال: EXT-101"
               className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
             />
@@ -316,7 +316,7 @@ export default function WaterAndHandheldFireModule({
             <label className="block text-xs font-bold text-slate-700 mb-1">النوع</label>
             <select
               value={extType}
-              onChange={(e) = id="field_162" name="field_162"> setExtType(e.target.value as HandheldExtinguisherItem['extType'])}
+              onChange={(e) => setExtType(e.target.value as HandheldExtinguisherItem['extType'])}
               className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white"
             >
               <option value="بودرة جافة (Dry Powder)">بودرة جافة (Dry Powder)</option>
@@ -331,7 +331,7 @@ export default function WaterAndHandheldFireModule({
             <input
               type="text"
               value={capacityKg}
-              onChange={(e) = id="field_163" name="field_163"> setCapacityKg(e.target.value)}
+              onChange={(e) => setCapacityKg(e.target.value)}
               placeholder="6 كغم / 12 كغم"
               className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
             />
@@ -341,7 +341,7 @@ export default function WaterAndHandheldFireModule({
             <label className="block text-xs font-bold text-slate-700 mb-1">حالة الفحص</label>
             <select
               value={extStatus}
-              onChange={(e) = id="field_164" name="field_164"> setExtStatus(e.target.value as HandheldExtinguisherItem['status'])}
+              onChange={(e) => setExtStatus(e.target.value as HandheldExtinguisherItem['status'])}
               className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white"
             >
               <option value="valid">صالحة وجاهزة</option>
@@ -354,7 +354,7 @@ export default function WaterAndHandheldFireModule({
             <label className="block text-xs font-bold text-slate-700 mb-1">القسم</label>
             <select
               value={departmentName}
-              onChange={(e) = id="field_165" name="field_165"> setDepartmentName(e.target.value)}
+              onChange={(e) => setDepartmentName(e.target.value)}
               className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white"
             >
               {departments.map((d) => (
@@ -369,7 +369,7 @@ export default function WaterAndHandheldFireModule({
             <label className="block text-xs font-bold text-slate-700 mb-1">الموقع</label>
             <select
               value={locationZone}
-              onChange={(e) = id="field_166" name="field_166"> setLocationZone(e.target.value)}
+              onChange={(e) => setLocationZone(e.target.value)}
               className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white"
             >
               {zones.map((z) => (
@@ -385,7 +385,7 @@ export default function WaterAndHandheldFireModule({
             <input dir="ltr"
               type="date"
               value={lastInspectionDate}
-              onChange={(e) = id="field_167" name="field_167"> setLastInspectionDate(e.target.value)}
+              onChange={(e) => setLastInspectionDate(e.target.value)}
               className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white"
             />
           </div>
@@ -395,7 +395,7 @@ export default function WaterAndHandheldFireModule({
             <input dir="ltr"
               type="date"
               value={nextInspectionDate}
-              onChange={(e) = id="field_168" name="field_168"> setNextInspectionDate(e.target.value)}
+              onChange={(e) => setNextInspectionDate(e.target.value)}
               className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white"
             />
           </div>
@@ -405,7 +405,7 @@ export default function WaterAndHandheldFireModule({
             <input
               type="text"
               value={extNotes}
-              onChange={(e) = id="field_169" name="field_169"> setExtNotes(e.target.value)}
+              onChange={(e) => setExtNotes(e.target.value)}
               placeholder="مثال: مؤشر الضغط ضمن الأخضر، الأختام سليمة..."
               className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
             />

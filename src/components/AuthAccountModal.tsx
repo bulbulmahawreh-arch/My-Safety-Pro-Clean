@@ -1,4 +1,4 @@
-'use client';
+ï»¿'use client';
 
 import React, { useState } from 'react';
 import { X, LogIn, UserPlus, LogOut, ShieldCheck } from 'lucide-react';
@@ -193,16 +193,16 @@ export default function AuthAccountModal({ isOpen, onClose, currentUser, onUserC
               {mode === 'signup' && (
                 <div>
                   <label className="mb-1 block text-xs text-slate-300">Full Name</label>
-                  <input type="text" value={fullName} onChange={(e) = id="field_99" name="field_99"> setFullName(e.target.value)} placeholder="e.g. Ahmad Safety Officer" className="w-full rounded-xl border border-slate-700 bg-slate-800 px-3 py-2 text-sm text-white placeholder-slate-400 focus:border-emerald-500 focus:outline-none" />
+                  <input type="text" value={fullName} onChange={(e) => setFullName(e.target.value)} placeholder="e.g. Ahmad Safety Officer" className="w-full rounded-xl border border-slate-700 bg-slate-800 px-3 py-2 text-sm text-white placeholder-slate-400 focus:border-emerald-500 focus:outline-none" />
                 </div>
               )}
               <div>
                 <label className="mb-1 block text-xs text-slate-300">Email</label>
-                <input type="email" required value={email} onChange={(e) = id="field_100" name="field_100"> setEmail(e.target.value)} placeholder="name@company.com" className="w-full rounded-xl border border-slate-700 bg-slate-800 px-3 py-2 text-sm text-white placeholder-slate-400 focus:border-emerald-500 focus:outline-none" />
+                <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="name@company.com" className="w-full rounded-xl border border-slate-700 bg-slate-800 px-3 py-2 text-sm text-white placeholder-slate-400 focus:border-emerald-500 focus:outline-none" />
               </div>
               <div>
                 <label className="mb-1 block text-xs text-slate-300">Password</label>
-                <input type="password" required value={password} onChange={(e) = id="field_101" name="field_101"> setPassword(e.target.value)} placeholder="••••••••" className="w-full rounded-xl border border-slate-700 bg-slate-800 px-3 py-2 text-sm text-white placeholder-slate-400 focus:border-emerald-500 focus:outline-none" />
+                <input type="password" required value={password} onChange={(e) => setPassword(e.target.value)} placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" className="w-full rounded-xl border border-slate-700 bg-slate-800 px-3 py-2 text-sm text-white placeholder-slate-400 focus:border-emerald-500 focus:outline-none" />
               </div>
               {errorMsg && <div className="rounded-xl border border-rose-700/60 bg-rose-950/40 px-3 py-2 text-xs text-rose-200">{errorMsg}</div>}
               {message && <div className="rounded-xl border border-emerald-700/60 bg-emerald-950/40 px-3 py-2 text-xs text-emerald-200">{message}</div>}

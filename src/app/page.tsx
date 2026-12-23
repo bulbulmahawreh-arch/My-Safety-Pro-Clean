@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 import { OneHandSafetyBar } from "../components/OneHandSafetyBar";
 import { MobileFieldHome } from '../components/MobileFieldHome';
 import { ShieldAlert, Siren, BellRing, Flame, GraduationCap, BarChart3, FileCheck, Settings } from 'lucide-react';
@@ -68,7 +68,7 @@ class TabErrorBoundary extends Component<
   }
 
   static getDerivedStateFromError(error: Error) {
-    return { hasError: true, message: error?.message || '??? ??? ????? ????? ???????.' };
+    return { hasError: true, message: error?.message || 'حدث خطأ أثناء تحميل التبويب.' };
   }
 
   componentDidCatch(error: Error, info: ErrorInfo) {
@@ -79,14 +79,14 @@ class TabErrorBoundary extends Component<
     if (this.state.hasError) {
       return (
         <div className="space-y-2 rounded-xl border border-cyan-300 bg-cyan-50 p-5 text-cyan-950">
-          <div className="font-bold">???? ????? ?????: {this.props.tabName}</div>
+          <div className="font-bold">تعذر تشغيل تبويب: {this.props.tabName}</div>
           <p className="text-sm text-cyan-800">{this.state.message}</p>
           <button
             type="button"
             onClick={() => this.setState({ hasError: false, message: '' })}
             className="rounded-xl bg-cyan-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#075985]"
           >
-            ????? ?????? ???????
+            إعادة محاولة التبويب
           </button>
         </div>
       );
@@ -190,20 +190,20 @@ export default function HomePage() {
       workspace_id: activeWorkspaceId ?? resolvedWorkspaceId,
     } as Parameters<typeof addSafetyRecord>[0]);
     setSafetyRecords(asArray<SafetyRecord>(extractSafetyRecords(result)));
-    setStatusBanner(t.common?.savedSuccess || '? ?   ? ? ? ? ?   ? ? ? ? ? .');
+    setStatusBanner(t.common?.savedSuccess || 'ت م   ا ل ح ف ظ   ب ن ج ا ح .');
   };
 
   const handleChangeSafetyStatus = useCallback(async (id: string, status: SafetyRecord['status']) => {
     const result = await updateSafetyStatus(id, status, activeWorkspaceId ?? resolvedWorkspaceId);
     setSafetyRecords(Array.isArray(result) ? result : (result?.records ?? []));
         try { await logAudit({ action: 'upsert', entityType: 'safety_record', entityId: id }); } catch {}
-    setStatusBanner(t.common?.updatedSuccess || '? ?   ? ? ? ? ? ? ?   ? ? ? ? ? .');
+    setStatusBanner(t.common?.updatedSuccess || 'ت م   ا ل ت ح د ي ث   ب ن ج ا ح .');
   }, [activeWorkspaceId, resolvedWorkspaceId, t]);
 
   const handleDeleteSafety = useCallback(async (id: string) => {
     const result = await deleteSafetyRecord(id, activeWorkspaceId ?? resolvedWorkspaceId);
     setSafetyRecords(asArray<SafetyRecord>(extractSafetyRecords(result)));
-    setStatusBanner(t.common?.deletedSuccess || '? ?   ? ? ? ? ?   ? ? ? ? ? .');
+    setStatusBanner(t.common?.deletedSuccess || 'ت م   ا ل ح ذ ف   ب ن ج ا ح .');
   }, [activeWorkspaceId, resolvedWorkspaceId, t]);
 
   useEffect(() => {
@@ -229,7 +229,7 @@ export default function HomePage() {
     const result = await addClinicLog(entry, activeWorkspaceId ?? resolvedWorkspaceId);
     setClinicLogs(asArray<ClinicEmergencyEntry>(extractClinicLogs(result)));
 
-    setStatusBanner(t.common?.savedSuccess || '? ?   ? ? ? ? ?   ? ? ? ? ? .');
+    setStatusBanner(t.common?.savedSuccess || 'ت م   ا ل ح ف ظ   ب ن ج ا ح .');
   };
 
   const handleChangeClinicStatus = async (id: string, status: ClinicEmergencyEntry['status']) => {
@@ -241,68 +241,68 @@ export default function HomePage() {
     setClinicLogs(asArray<ClinicEmergencyEntry>(extractClinicLogs(result)));
 
         try { await logAudit({ action: 'upsert', entityType: 'safety_record', entityId: id }); } catch {}
-    setStatusBanner(t.common?.updatedSuccess || '? ?   ? ? ? ? ? ? ?   ? ? ? ? ? .');
+    setStatusBanner(t.common?.updatedSuccess || 'ت م   ا ل ت ح د ي ث   ب ن ج ا ح .');
   };
 
   const handleDeleteClinic = async (id: string) => {
     const result = await deleteClinicLog(id, activeWorkspaceId ?? resolvedWorkspaceId);
     setClinicLogs(asArray<ClinicEmergencyEntry>(extractClinicLogs(result)));
 
-    setStatusBanner(t.common?.deletedSuccess || '? ?   ? ? ? ? ?   ? ? ? ? ? .');
+    setStatusBanner(t.common?.deletedSuccess || 'ت م   ا ل ح ذ ف   ب ن ج ا ح .');
   };
 
-  // ??????? ????? ????????? ???????
+  // معالجات الحفظ للتبويبات الأربعة
   const handleSaveDepartments = (items: DepartmentItem[]) => {
     setDepartments(items);
     void saveDepartments(items);
-    setStatusBanner('? ?   ? ? ?   ? ? ? ? ? ? ?   ? ? ? ? ? .');
+    setStatusBanner('ت م   ح ف ظ   ا ل أ ق س ا م   ب ن ج ا ح .');
   };
 
   const handleSaveZones = (items: ZoneItem[]) => {
     setZones(items);
     void saveZones(items);
-    setStatusBanner('? ?   ? ? ?   ? ? ? ? ? ? ?   ? ? ? ? ? .');
+    setStatusBanner('ت م   ح ف ظ   ا ل م ن ا ط ق   ب ن ج ا ح .');
   };
 
   const handleSaveVehicles = (items: VehicleInspectionEntry[]) => {
     setVehicles(items);
     void saveVehicleInspections(items);
-    setStatusBanner('? ?   ? ? ?   ? ? ? ? ? ?   ? ? ? ? ? ? ? ?   ? ? ? ? ? .');
+    setStatusBanner('ت م   ح ف ظ   ف ح و ص ا ت   ا ل م ر ك ب ا ت   ب ن ج ا ح .');
   };
 
   const handleSavePermits = (items: WorkPermitEntry[]) => {
     setPermits(items);
     void saveWorkPermits(items);
-    setStatusBanner('? ?   ? ? ?   ? ? ? ? ? ?   ? ? ? ? ?   ? ? ? ? ? .');
+    setStatusBanner('ت م   ح ف ظ   ت ص ا ر ي ح   ا ل ع م ل   ب ن ج ا ح .');
   };
 
   const handleSaveAlarms = (items: FireAlarmEntry[]) => {
     setAlarms(items);
     void saveFireAlarms(items);
-    setStatusBanner('? ?   ? ? ?   ? ? ? ? ? ?   ? ? ? ? ? ? ?   ? ? ? ? ? ?   ? ? ? ? ? .');
+    setStatusBanner('ت م   ح ف ظ   ب ي ا ن ا ت   ا ل إ ن ذ ا ر   ا ل م ب ك ر   ب ن ج ا ح .');
   };
 
   const handleSaveTrainings = (items: TrainingSessionEntry[]) => {
     setTrainings(items);
     void saveTrainingSessions(items);
-    setStatusBanner('? ?   ? ? ?   ? ? ? ? ? ? ?   ? ? ? ? ? ? ? ? ?   ? ? ? ? ? .');
+    setStatusBanner('ت م   ح ف ظ   ا ل ج ل س ا ت   ا ل ت د ر ي ب ي ة   ب ن ج ا ح .');
   };
 
   const handleSaveRisks = (items: RiskAssessmentEntry[]) => {
     setRisks(items);
     void saveRiskAssessments(items);
-    setStatusBanner('? ?   ? ? ?   ? ? ? ? ? ? ?   ? ? ? ? ? ? ?   ? ? ? ? ? .');
+    setStatusBanner('ت م   ح ف ظ   ت ق ي ي م ا ت   ا ل م خ ا ط ر   ب ن ج ا ح .');
   };
 
   const navItems: { key: ExtendedMenuKey | 'evacuation_plan'; label: string; icon: any }[] = [
-  { key: 'safety_risk', label: isAr ? '??? ??????? ????????' : 'Safety Risk & Inspection', icon: ShieldAlert },
-  { key: 'clinic_emergency', label: isAr ? '??????? ????????' : 'Clinic & Emergency', icon: Siren },
-  { key: 'evacuation_plan', label: isAr ? '??? ??????? ????????' : 'Evacuation Plan', icon: BellRing },
-  { key: 'permits_equipment', label: isAr ? '???????? ????????' : 'Permits & Equipment', icon: Flame },
-  { key: 'training_awareness', label: isAr ? '??????? ????????' : 'Training & Awareness', icon: GraduationCap },
-  { key: 'risk_analysis', label: isAr ? '????? ???????' : 'Risk Analysis', icon: BarChart3 },
-  { key: 'ready_forms', label: isAr ? '??????? ???????' : 'Ready Forms', icon: FileCheck },
-  { key: 'settings_zones', label: isAr ? '????????? ????????' : 'Settings & Zones', icon: Settings },
+  { key: 'safety_risk', label: isAr ? 'سجل المخاطر والتفتيش' : 'Safety Risk & Inspection', icon: ShieldAlert },
+  { key: 'clinic_emergency', label: isAr ? 'العيادة والطوارئ' : 'Clinic & Emergency', icon: Siren },
+  { key: 'evacuation_plan', label: isAr ? 'خطة الإخلاء والطوارئ' : 'Evacuation Plan', icon: BellRing },
+  { key: 'permits_equipment', label: isAr ? 'التصاريح والمعدات' : 'Permits & Equipment', icon: Flame },
+  { key: 'training_awareness', label: isAr ? 'التدريب والتوعية' : 'Training & Awareness', icon: GraduationCap },
+  { key: 'risk_analysis', label: isAr ? 'تحليل المخاطر' : 'Risk Analysis', icon: BarChart3 },
+  { key: 'ready_forms', label: isAr ? 'النماذج الجاهزة' : 'Ready Forms', icon: FileCheck },
+  { key: 'settings_zones', label: isAr ? 'الإعدادات والمناطق' : 'Settings & Zones', icon: Settings },
 ];
 
   const activeNavLabel = navItems.find((n) => n.key === activeTab)?.label ?? '';
@@ -318,11 +318,11 @@ export default function HomePage() {
               </div>
               <div>
                 <h1 className="text-xl font-bold text-cyan-950">
-                  {isAr ? '???? ??????? ?????? ???????' : 'Safety & HSE Platform'}
+                  {isAr ? 'منصة السلامة والصحة المهنية' : 'Safety & HSE Platform'}
                 </h1>
                 <p className="text-xs text-cyan-700">
                   {isAr
-                    ? '????? ????? ?????? ????? � ?????? ??????? ???????? ????????? ????????'
+                    ? 'تنسيق سماوي متوازن موحّد — متابعة المخاطر والعيادة والتصاريح والتدريب'
                     : 'Unified light-cyan HSE workspace'}
                 </p>
               </div>
@@ -330,10 +330,10 @@ export default function HomePage() {
             {workspaces.length > 0 && (
               <select
                 value={activeWorkspaceId ?? ''}
-                onChange={(e) = id="field_1" name="field_1"> setActiveWorkspaceId(e.target.value || null)}
+                onChange={(e) => setActiveWorkspaceId(e.target.value || null)}
                 className="rounded-xl border border-cyan-300 bg-cyan-50 px-3 py-2 text-xs font-medium text-cyan-950"
               >
-                <option value="">?? ???????? / ????</option>
+                <option value="">كل المساحات / محلي</option>
                 {workspaces.map((ws) => (
                   <option key={ws.id} value={ws.id}>
                     {ws.name}
@@ -372,7 +372,7 @@ export default function HomePage() {
               onClick={() => setStatusBanner('')}
               className="text-cyan-700 hover:text-cyan-950"
             >
-              ?
+              ✕
             </button>
           </div>
         )}

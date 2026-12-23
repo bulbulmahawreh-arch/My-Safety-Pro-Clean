@@ -552,7 +552,7 @@ export default function PermitToWorkModal({
               <label className="mb-1 block text-[11px] text-slate-400">نوع التصريح</label>
               <select
                 value={category}
-                onChange={(e) = id="field_121" name="field_121"> setCategory(e.target.value as PermitCategory)}
+                onChange={(e) => setCategory(e.target.value as PermitCategory)}
                 className="w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs text-white focus:border-emerald-500 focus:outline-none"
               >
                 {PERMIT_CATEGORIES.map((c) => (
@@ -568,7 +568,7 @@ export default function PermitToWorkModal({
               <input
                 type="text"
                 value={title}
-                onChange={(e) = id="field_122" name="field_122"> setTitle(e.target.value)}
+                onChange={(e) => setTitle(e.target.value)}
                 placeholder="مثال: لحام أنابيب في خط الإنتاج رقم 2"
                 className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-white placeholder:text-slate-500 focus:border-emerald-500 focus:outline-none"
               />
@@ -580,7 +580,7 @@ export default function PermitToWorkModal({
                 <input
                   type="text"
                   value={location}
-                  onChange={(e) = id="field_123" name="field_123"> setLocation(e.target.value)}
+                  onChange={(e) => setLocation(e.target.value)}
                   placeholder="مثال: غرفة الغلايات"
                   className="w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs text-white placeholder:text-slate-500 focus:border-emerald-500 focus:outline-none"
                 />
@@ -591,7 +591,7 @@ export default function PermitToWorkModal({
                 <input
                   type="text"
                   value={contractorOrAssignee}
-                  onChange={(e) = id="field_124" name="field_124"> setContractorOrAssignee(e.target.value)}
+                  onChange={(e) => setContractorOrAssignee(e.target.value)}
                   placeholder="بريد أو اسم المسؤول"
                   className="w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs text-white placeholder:text-slate-500 focus:border-emerald-500 focus:outline-none"
                 />
@@ -604,7 +604,7 @@ export default function PermitToWorkModal({
                 <input
                   type="datetime-local"
                   value={validFrom}
-                  onChange={(e) = id="field_125" name="field_125"> setValidFrom(e.target.value)}
+                  onChange={(e) => setValidFrom(e.target.value)}
                   className="w-full rounded-lg border border-slate-700 bg-slate-900 px-2 py-1.5 text-xs text-white focus:border-emerald-500 focus:outline-none"
                 />
               </div>
@@ -614,7 +614,7 @@ export default function PermitToWorkModal({
                 <input
                   type="datetime-local"
                   value={validTo}
-                  onChange={(e) = id="field_126" name="field_126"> setValidTo(e.target.value)}
+                  onChange={(e) => setValidTo(e.target.value)}
                   className="w-full rounded-lg border border-slate-700 bg-slate-900 px-2 py-1.5 text-xs text-white focus:border-emerald-500 focus:outline-none"
                 />
               </div>
@@ -627,7 +627,7 @@ export default function PermitToWorkModal({
               <input
                 type="text"
                 value={precautions}
-                onChange={(e) = id="field_127" name="field_127"> setPrecautions(e.target.value)}
+                onChange={(e) => setPrecautions(e.target.value)}
                 placeholder="مثال: عزل الطاقة، مراقب حريق، تهوية ميكانيكية"
                 className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-white placeholder:text-slate-500 focus:border-emerald-500 focus:outline-none"
               />
@@ -662,7 +662,7 @@ export default function PermitToWorkModal({
 
                 <select
                   value={statusFilter}
-                  onChange={(e) = id="field_128" name="field_128"> setStatusFilter(e.target.value as 'ALL' | PermitWorkflowStatus)}
+                  onChange={(e) => setStatusFilter(e.target.value as 'ALL' | PermitWorkflowStatus)}
                   className="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-xs text-slate-200 focus:border-emerald-500 focus:outline-none"
                 >
                   <option value="ALL">جميع الحالات ({permits.length})</option>
@@ -778,7 +778,7 @@ export default function PermitToWorkModal({
                         <input
                           type="text"
                           value={approverName}
-                          onChange={(e) = id="field_129" name="field_129"> setApproverName(e.target.value)}
+                          onChange={(e) => setApproverName(e.target.value)}
                           placeholder="اسم أو بريد مسؤول الاعتماد"
                           className="w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-xs text-white focus:border-emerald-500 focus:outline-none"
                         />
@@ -819,7 +819,7 @@ export default function PermitToWorkModal({
                         <select
                           aria-label={`تغيير حالة التصريح ${permit.permitNumber}`}
                           value={permit.status}
-                          onChange={(e) = id="field_130" name="field_130">
+                          onChange={(e) =>
                             handleStatusChange(permit.id, e.target.value as PermitWorkflowStatus)
                           }
                           className="rounded-lg border border-slate-700 bg-slate-800 px-2 py-1 text-[11px] text-slate-100 focus:outline-none"

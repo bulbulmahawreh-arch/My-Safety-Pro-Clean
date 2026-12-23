@@ -332,7 +332,7 @@ export default function PermitsEquipmentTab({
                   type="text"
                   required
                   value={vehId}
-                  onChange={(e) = id="field_22" name="field_22"> setVehId(e.target.value)}
+                  onChange={(e) => setVehId(e.target.value)}
                   placeholder="مثال: 60-12345"
                   className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
                 />
@@ -342,7 +342,7 @@ export default function PermitsEquipmentTab({
                 <label className="block text-xs font-bold text-slate-700 mb-1">فئة المركبة</label>
                 <select
                   value={vehCat}
-                  onChange={(e) = id="field_23" name="field_23"> setVehCat(e.target.value as VehicleCategory)}
+                  onChange={(e) => setVehCat(e.target.value as VehicleCategory)}
                   className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white"
                 >
                   <option value="freight_distribution">نقل وتوزيع</option>
@@ -356,7 +356,7 @@ export default function PermitsEquipmentTab({
                 <input
                   type="text"
                   value={odometerKm}
-                  onChange={(e) = id="field_24" name="field_24"> setOdometerKm(e.target.value)}
+                  onChange={(e) => setOdometerKm(e.target.value)}
                   placeholder="مثال: 142500"
                   className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
                 />
@@ -366,7 +366,7 @@ export default function PermitsEquipmentTab({
                 <label className="block text-xs font-bold text-slate-700 mb-1">القسم</label>
                 <select
                   value={vehDept}
-                  onChange={(e) = id="field_25" name="field_25"> setVehDept(e.target.value)}
+                  onChange={(e) => setVehDept(e.target.value)}
                   className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white"
                 >
                   {departments.map((d) => (
@@ -381,7 +381,7 @@ export default function PermitsEquipmentTab({
                 <label className="block text-xs font-bold text-slate-700 mb-1">موقع الفحص</label>
                 <select
                   value={vehZone}
-                  onChange={(e) = id="field_26" name="field_26"> setVehZone(e.target.value)}
+                  onChange={(e) => setVehZone(e.target.value)}
                   className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white"
                 >
                   {zones.map((z) => (
@@ -397,7 +397,7 @@ export default function PermitsEquipmentTab({
                 <input
                   type="text"
                   value={inspectorCode}
-                  onChange={(e) = id="field_27" name="field_27"> setInspectorCode(e.target.value)}
+                  onChange={(e) => setInspectorCode(e.target.value)}
                   placeholder="INSP-01"
                   className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
                 />
@@ -408,25 +408,25 @@ export default function PermitsEquipmentTab({
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
                 <h3 className="text-xs font-extrabold text-slate-900">أولاً: الهيكل الخارجي والسلامة العامة</h3>
                 <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-                  <input type="checkbox" checked={exteriorBodyOk} onChange={(e) = id="field_28" name="field_28"> setExteriorBodyOk(e.target.checked)} />
+                  <input type="checkbox" checked={exteriorBodyOk} onChange={(e) => setExteriorBodyOk(e.target.checked)} />
                   سلامة الهيكل الخارجي وخلوه من الضربات الجديدة
                 </label>
                 <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-                  <input type="checkbox" checked={lightingIndicatorsOk} onChange={(e) = id="field_29" name="field_29"> setLightingIndicatorsOk(e.target.checked)} />
+                  <input type="checkbox" checked={lightingIndicatorsOk} onChange={(e) => setLightingIndicatorsOk(e.target.checked)} />
                   الإنارة والمؤشرات (الغمازات والفرامل)
                 </label>
                 <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-                  <input type="checkbox" checked={glassMirrorsOk} onChange={(e) = id="field_30" name="field_30"> setGlassMirrorsOk(e.target.checked)} />
+                  <input type="checkbox" checked={glassMirrorsOk} onChange={(e) => setGlassMirrorsOk(e.target.checked)} />
                   الزجاج الأمامي والمرايا الجانبية
                 </label>
                 <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-                  <input type="checkbox" checked={wipersWasherOk} onChange={(e) = id="field_31" name="field_31"> setWipersWasherOk(e.target.checked)} />
+                  <input type="checkbox" checked={wipersWasherOk} onChange={(e) => setWipersWasherOk(e.target.checked)} />
                   المساحات ورشاش الماء
                 </label>
                 <input
                   type="text"
                   value={newDamageNotes}
-                  onChange={(e) = id="field_32" name="field_32"> setNewDamageNotes(e.target.value)}
+                  onChange={(e) => setNewDamageNotes(e.target.value)}
                   placeholder="توثيق أي أضرار أو ضربات جديدة في الهيكل..."
                   className="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-xs bg-white"
                 />
@@ -435,19 +435,19 @@ export default function PermitsEquipmentTab({
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
                 <h3 className="text-xs font-extrabold text-slate-900">ثانياً: السلامة المرورية وأجهزة التنبيه</h3>
                 <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-                  <input type="checkbox" checked={hornOk} onChange={(e) = id="field_33" name="field_33"> setHornOk(e.target.checked)} />
+                  <input type="checkbox" checked={hornOk} onChange={(e) => setHornOk(e.target.checked)} />
                   منبه الصوت (بوق المركبة)
                 </label>
                 <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-                  <input type="checkbox" checked={serviceHandBrakeOk} onChange={(e) = id="field_34" name="field_34"> setServiceHandBrakeOk(e.target.checked)} />
+                  <input type="checkbox" checked={serviceHandBrakeOk} onChange={(e) => setServiceHandBrakeOk(e.target.checked)} />
                   فرامل الخدمة وفرامل اليد
                 </label>
                 <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-                  <input type="checkbox" checked={seatbeltsAirbagsOk} onChange={(e) = id="field_35" name="field_35"> setSeatbeltsAirbagsOk(e.target.checked)} />
+                  <input type="checkbox" checked={seatbeltsAirbagsOk} onChange={(e) => setSeatbeltsAirbagsOk(e.target.checked)} />
                   أحزمة الأمان والوسائد الهوائية
                 </label>
                 <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-                  <input type="checkbox" checked={reverseAlarmOk} onChange={(e) = id="field_36" name="field_36"> setReverseAlarmOk(e.target.checked)} />
+                  <input type="checkbox" checked={reverseAlarmOk} onChange={(e) => setReverseAlarmOk(e.target.checked)} />
                   منبه التراجع الخلفي
                 </label>
               </div>
@@ -455,22 +455,22 @@ export default function PermitsEquipmentTab({
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
                 <h3 className="text-xs font-extrabold text-slate-900">ثالثاً: الإطارات والحمولة</h3>
                 <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-                  <input type="checkbox" checked={tiresPressureOk} onChange={(e) = id="field_37" name="field_37"> setTiresPressureOk(e.target.checked)} />
+                  <input type="checkbox" checked={tiresPressureOk} onChange={(e) => setTiresPressureOk(e.target.checked)} />
                   حالة وضغط الإطارات
                 </label>
                 <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-                  <input type="checkbox" checked={spareTireOk} onChange={(e) = id="field_38" name="field_38"> setSpareTireOk(e.target.checked)} />
+                  <input type="checkbox" checked={spareTireOk} onChange={(e) => setSpareTireOk(e.target.checked)} />
                   الإطار الاحتياطي (سبير)
                 </label>
                 <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-                  <input type="checkbox" checked={tireRepairKitOk} onChange={(e) = id="field_39" name="field_39"> setTireRepairKitOk(e.target.checked)} />
+                  <input type="checkbox" checked={tireRepairKitOk} onChange={(e) => setTireRepairKitOk(e.target.checked)} />
                   عُدّة تغيير الإطارات والبنشر
                 </label>
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">حالة الحمولة</label>
                   <select
                     value={loadStatus}
-                    onChange={(e) = id="field_40" name="field_40"> setLoadStatus(e.target.value as LoadStatus)}
+                    onChange={(e) => setLoadStatus(e.target.value as LoadStatus)}
                     className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white"
                   >
                     <option value="normal">حمولة نظامية وآمنة</option>
@@ -484,23 +484,23 @@ export default function PermitsEquipmentTab({
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
                 <h3 className="text-xs font-extrabold text-slate-900">رابعاً: تجهيزات الطوارئ والسلامة البيئية</h3>
                 <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-                  <input type="checkbox" checked={fireExtinguisherOk} onChange={(e) = id="field_41" name="field_41"> setFireExtinguisherOk(e.target.checked)} />
+                  <input type="checkbox" checked={fireExtinguisherOk} onChange={(e) => setFireExtinguisherOk(e.target.checked)} />
                   طفاية الحريق (صالحة ومثبتة)
                 </label>
                 <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-                  <input type="checkbox" checked={firstAidKitOk} onChange={(e) = id="field_42" name="field_42"> setFirstAidKitOk(e.target.checked)} />
+                  <input type="checkbox" checked={firstAidKitOk} onChange={(e) => setFirstAidKitOk(e.target.checked)} />
                   حقيبة الإسعافات الأولية
                 </label>
                 <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-                  <input type="checkbox" checked={warningTriangleOk} onChange={(e) = id="field_43" name="field_43"> setWarningTriangleOk(e.target.checked)} />
+                  <input type="checkbox" checked={warningTriangleOk} onChange={(e) => setWarningTriangleOk(e.target.checked)} />
                   مثلث الطوارئ العاكس
                 </label>
                 <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-                  <input type="checkbox" checked={noFluidLeaksOk} onChange={(e) = id="field_44" name="field_44"> setNoFluidLeaksOk(e.target.checked)} />
+                  <input type="checkbox" checked={noFluidLeaksOk} onChange={(e) => setNoFluidLeaksOk(e.target.checked)} />
                   عدم وجود تسريب سوائل / زيوت
                 </label>
                 <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-                  <input type="checkbox" checked={exhaustEmissionsOk} onChange={(e) = id="field_45" name="field_45"> setExhaustEmissionsOk(e.target.checked)} />
+                  <input type="checkbox" checked={exhaustEmissionsOk} onChange={(e) => setExhaustEmissionsOk(e.target.checked)} />
                   سلامة انبعاثات العادم والبيئة
                 </label>
               </div>
@@ -511,7 +511,7 @@ export default function PermitsEquipmentTab({
                 <label className="block text-xs font-extrabold text-slate-900 mb-1">خامساً: النتيجة والقرار الفني</label>
                 <select
                   value={roadWorthiness}
-                  onChange={(e) = id="field_46" name="field_46"> setRoadWorthiness(e.target.value as RoadWorthiness)}
+                  onChange={(e) => setRoadWorthiness(e.target.value as RoadWorthiness)}
                   className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold bg-white"
                 >
                   <option value="fit">صالحة للاستخدام (Fit)</option>
@@ -525,7 +525,7 @@ export default function PermitsEquipmentTab({
                 <input
                   type="text"
                   value={correctiveNotes}
-                  onChange={(e) = id="field_47" name="field_47"> setCorrectiveNotes(e.target.value)}
+                  onChange={(e) => setCorrectiveNotes(e.target.value)}
                   placeholder="أدخل الملاحظات أو الإجراء المطلوب..."
                   className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white"
                 />
@@ -607,7 +607,7 @@ export default function PermitsEquipmentTab({
                 <input
                   type="text"
                   value={permitType}
-                  onChange={(e) = id="field_48" name="field_48"> setPermitType(e.target.value)}
+                  onChange={(e) => setPermitType(e.target.value)}
                   className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
                 />
               </div>
@@ -615,7 +615,7 @@ export default function PermitsEquipmentTab({
                 <label className="block text-xs font-bold text-slate-700 mb-1">الجهة المنفذة</label>
                 <select
                   value={executorType}
-                  onChange={(e) = id="field_49" name="field_49"> setExecutorType(e.target.value as 'internal' | 'external')}
+                  onChange={(e) => setExecutorType(e.target.value as 'internal' | 'external')}
                   className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white"
                 >
                   <option value="internal">فريق داخلي</option>
@@ -628,7 +628,7 @@ export default function PermitsEquipmentTab({
                   type="text"
                   required
                   value={executorName}
-                  onChange={(e) = id="field_50" name="field_50"> setExecutorName(e.target.value)}
+                  onChange={(e) => setExecutorName(e.target.value)}
                   placeholder="مثال: فريق الصيانة الكهربائية / مقاول التكييف"
                   className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
                 />
@@ -637,7 +637,7 @@ export default function PermitsEquipmentTab({
                 <label className="block text-xs font-bold text-slate-700 mb-1">القسم</label>
                 <select
                   value={permitDept}
-                  onChange={(e) = id="field_51" name="field_51"> setPermitDept(e.target.value)}
+                  onChange={(e) => setPermitDept(e.target.value)}
                   className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white"
                 >
                   {departments.map((d) => (
@@ -649,7 +649,7 @@ export default function PermitsEquipmentTab({
                 <label className="block text-xs font-bold text-slate-700 mb-1">الموقع</label>
                 <select
                   value={permitZone}
-                  onChange={(e) = id="field_52" name="field_52"> setPermitZone(e.target.value)}
+                  onChange={(e) => setPermitZone(e.target.value)}
                   className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white"
                 >
                   {zones.map((z) => (
@@ -662,7 +662,7 @@ export default function PermitsEquipmentTab({
                 <input
                   type="text"
                   value={safetyPrecautions}
-                  onChange={(e) = id="field_53" name="field_53"> setSafetyPrecautions(e.target.value)}
+                  onChange={(e) => setSafetyPrecautions(e.target.value)}
                   placeholder="طفاية حريق، عزل الطاقة، معدات وقاية..."
                   className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
                 />
@@ -730,7 +730,7 @@ export default function PermitsEquipmentTab({
                   type="text"
                   required
                   value={panelName}
-                  onChange={(e) = id="field_54" name="field_54"> setPanelName(e.target.value)}
+                  onChange={(e) => setPanelName(e.target.value)}
                   placeholder="اللوحة الرئيسية / اللوحة الفرعية"
                   className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
                 />
@@ -739,7 +739,7 @@ export default function PermitsEquipmentTab({
                 <label className="block text-xs font-bold text-slate-700 mb-1">تصنيف اللوحة</label>
                 <select
                   value={isMainPanel ? 'main' : 'sub'}
-                  onChange={(e) = id="field_55" name="field_55"> setIsMainPanel(e.target.value === 'main')}
+                  onChange={(e) => setIsMainPanel(e.target.value === 'main')}
                   className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white"
                 >
                   <option value="main">لوحة رئيسية</option>
@@ -751,7 +751,7 @@ export default function PermitsEquipmentTab({
                 <input
                   type="text"
                   value={pointAddress}
-                  onChange={(e) = id="field_56" name="field_56"> setPointAddress(e.target.value)}
+                  onChange={(e) => setPointAddress(e.target.value)}
                   placeholder="مثال: Z01-D014"
                   className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
                 />
@@ -761,7 +761,7 @@ export default function PermitsEquipmentTab({
                 <input
                   type="text"
                   value={loopNumber}
-                  onChange={(e) = id="field_57" name="field_57"> setLoopNumber(e.target.value)}
+                  onChange={(e) => setLoopNumber(e.target.value)}
                   placeholder="Loop 1"
                   className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
                 />
@@ -771,7 +771,7 @@ export default function PermitsEquipmentTab({
                 <input
                   type="text"
                   value={programmedLocation}
-                  onChange={(e) = id="field_58" name="field_58"> setProgrammedLocation(e.target.value)}
+                  onChange={(e) => setProgrammedLocation(e.target.value)}
                   placeholder="مثال: مستودع رقم 2 - المدخل الشرقي"
                   className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
                 />
@@ -780,7 +780,7 @@ export default function PermitsEquipmentTab({
                 <label className="block text-xs font-bold text-slate-700 mb-1">حالة القراءة</label>
                 <select
                   value={alarmStatus}
-                  onChange={(e) = id="field_59" name="field_59"> setAlarmStatus(e.target.value as FireAlarmEntry['status'])}
+                  onChange={(e) => setAlarmStatus(e.target.value as FireAlarmEntry['status'])}
                   className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white"
                 >
                   <option value="ok">سليمة (Normal / OK)</option>
@@ -794,7 +794,7 @@ export default function PermitsEquipmentTab({
                 <input
                   type="text"
                   value={issueDisplayed}
-                  onChange={(e) = id="field_60" name="field_60"> setIssueDisplayed(e.target.value)}
+                  onChange={(e) => setIssueDisplayed(e.target.value)}
                   placeholder="مثال: SYSTEM NORMAL أو TROUBLE LOOP 1 DETECTOR 14"
                   className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
                 />

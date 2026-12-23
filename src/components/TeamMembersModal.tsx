@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useEffect, useState } from 'react';
 import { X, Users, UserPlus, Trash2 } from 'lucide-react';
@@ -158,7 +158,7 @@ const mapped: WorkspaceMember[] = data.map((row: any) => ({
               <p className="text-xs text-slate-400">Workspace: {workspaceName || 'All / Local'}</p>
             </div>
           </div>
-          <button type="button" onClick={onClose} className="rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-white" aria-label="?????">
+          <button type="button" onClick={onClose} className="rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-white" aria-label="إغلاق">
             <X className="h-5 w-5" />
           </button>
         </div>
@@ -168,25 +168,25 @@ const mapped: WorkspaceMember[] = data.map((row: any) => ({
             type="email"
             required
             value={email}
-            onChange={(e) = id="field_153" name="field_153"> setEmail(e.target.value)}
+            onChange={(e) => setEmail(e.target.value)}
             placeholder="member@company.com"
             className="rounded-xl border border-slate-700 bg-slate-800 px-3 py-2 text-xs text-white placeholder-slate-400 focus:border-emerald-500 focus:outline-none sm:col-span-5"
           />
           <input
             type="text"
             value={fullName}
-            onChange={(e) = id="field_154" name="field_154"> setFullName(e.target.value)}
-            placeholder="????? (???????)"
+            onChange={(e) => setFullName(e.target.value)}
+            placeholder="الاسم (اختياري)"
             className="rounded-xl border border-slate-700 bg-slate-800 px-3 py-2 text-xs text-white placeholder-slate-400 focus:border-emerald-500 focus:outline-none sm:col-span-3"
           />
           <select
             value={role}
-            onChange={(e) = id="field_155" name="field_155"> setRole(e.target.value as MemberRole)}
+            onChange={(e) => setRole(e.target.value as MemberRole)}
             className="rounded-xl border border-slate-700 bg-slate-800 px-2 py-2 text-xs text-white focus:border-emerald-500 focus:outline-none sm:col-span-2"
           >
-            <option value="Admin">????? ????</option>
-            <option value="Safety Officer">????? ?????</option>
-            <option value="Member">???</option>
+            <option value="Admin">مسؤول نظام</option>
+            <option value="Safety Officer">مسؤول سلامة</option>
+            <option value="Member">عضو</option>
           </select>
           <button
             type="submit"
@@ -194,7 +194,7 @@ const mapped: WorkspaceMember[] = data.map((row: any) => ({
             className="flex items-center justify-center gap-1 rounded-xl bg-emerald-600 px-3 py-2 text-xs font-semibold text-white hover:bg-emerald-500 disabled:opacity-50 sm:col-span-2"
           >
             <UserPlus className="h-3.5 w-3.5" />
-            <span>?????</span>
+            <span>إضافة</span>
           </button>
         </form>
 
@@ -222,7 +222,7 @@ const mapped: WorkspaceMember[] = data.map((row: any) => ({
                   type="button"
                   onClick={() => handleRemoveMember(m.id)}
                   className="rounded-lg p-1.5 text-slate-400 hover:bg-rose-950/50 hover:text-rose-300"
-                  title="????? ?????"
+                  title="إزالة العضو"
                  disabled={!canEdit}>
                   <Trash2 className="h-4 w-4" />
                 </button>

@@ -102,7 +102,7 @@ export default function RiskAnalysisTab({
             <label className="block text-xs font-bold text-slate-700 mb-1">نطاق / قطاع التحليل</label>
             <select
               value={scope}
-              onChange={(e) = id="field_65" name="field_65"> setScope(e.target.value as RiskAssessmentEntry['assessmentScope'])}
+              onChange={(e) => setScope(e.target.value as RiskAssessmentEntry['assessmentScope'])}
               className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white"
             >
               <option value="general">تحليل المخاطر العام</option>
@@ -117,7 +117,7 @@ export default function RiskAnalysisTab({
             <label className="block text-xs font-bold text-slate-700 mb-1">القسم</label>
             <select
               value={departmentName}
-              onChange={(e) = id="field_66" name="field_66"> setDepartmentName(e.target.value)}
+              onChange={(e) => setDepartmentName(e.target.value)}
               className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white"
             >
               {departments.map((d) => (
@@ -130,7 +130,7 @@ export default function RiskAnalysisTab({
             <label className="block text-xs font-bold text-slate-700 mb-1">الموقع</label>
             <select
               value={zoneName}
-              onChange={(e) = id="field_67" name="field_67"> setZoneName(e.target.value)}
+              onChange={(e) => setZoneName(e.target.value)}
               className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white"
             >
               {zones.map((z) => (
@@ -145,7 +145,7 @@ export default function RiskAnalysisTab({
               type="text"
               required
               value={activityOrTask}
-              onChange={(e) = id="field_68" name="field_68"> setActivityOrTask(e.target.value)}
+              onChange={(e) => setActivityOrTask(e.target.value)}
               placeholder="مثال: تشغيل خط التعبئة الآلي / العمل على ارتفاع / أعمال مكتبية / رش زراعي"
               className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
             />
@@ -156,7 +156,7 @@ export default function RiskAnalysisTab({
             <input
               type="text"
               value={hazardType}
-              onChange={(e) = id="field_69" name="field_69"> setHazardType(e.target.value)}
+              onChange={(e) => setHazardType(e.target.value)}
               className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
             />
           </div>
@@ -168,7 +168,7 @@ export default function RiskAnalysisTab({
               min={1}
               max={5}
               value={likelihood}
-              onChange={(e) = id="field_70" name="field_70"> setLikelihood(Number(e.target.value))}
+              onChange={(e) => setLikelihood(Number(e.target.value))}
               className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
             />
           </div>
@@ -180,7 +180,7 @@ export default function RiskAnalysisTab({
               min={1}
               max={5}
               value={severity}
-              onChange={(e) = id="field_71" name="field_71"> setSeverity(Number(e.target.value))}
+              onChange={(e) => setSeverity(Number(e.target.value))}
               className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
             />
           </div>
@@ -191,7 +191,7 @@ export default function RiskAnalysisTab({
               type="text"
               required
               value={controlMeasures}
-              onChange={(e) = id="field_72" name="field_72"> setControlMeasures(e.target.value)}
+              onChange={(e) => setControlMeasures(e.target.value)}
               placeholder="حواجز حماية، قفل الطاقة LOTO، تدريب، معدات وقاية..."
               className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
             />
@@ -203,7 +203,7 @@ export default function RiskAnalysisTab({
               <input
                 type="text"
                 value={industrialDetails}
-                onChange={(e) = id="field_73" name="field_73"> setIndustrialDetails(e.target.value)}
+                onChange={(e) => setIndustrialDetails(e.target.value)}
                 placeholder="وصف فني لبيئة العمل أو المعدات أو الاشتراطات الخاصة بالقطاع (بدون ذكر أسماء أشخاص أو جهات)"
                 className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
               />
