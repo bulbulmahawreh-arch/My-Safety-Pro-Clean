@@ -9,19 +9,29 @@ interface BrandLogoProps {
 }
 
 export default function BrandLogo({
-  subtitle = 'نظام إدارة السلامة المهنية والوقاية المتكامل',
+  subtitle = 'منصة السلامة والصحة المهنية',
   compact = false,
 }: BrandLogoProps) {
   return (
-    <div className="flex items-center gap-3 select-none">
-      <div className="p-2.5 rounded-xl bg-slate-900 text-emerald-400 border border-slate-800 shadow-sm shrink-0">
-        <ShieldCheck className={compact ? 'w-5 h-5' : 'w-7 h-7'} />
+    <div className="flex min-w-0 items-center gap-3 select-none">
+      <div className="rounded-xl border border-slate-800 bg-slate-900 p-2.5 text-emerald-400 shadow-sm shrink-0">
+        <ShieldCheck className={compact ? 'h-5 w-5' : 'h-7 w-7'} />
       </div>
-      <div>
-        <div className={compact ? 'text-base font-extrabold text-slate-900' : 'text-2xl font-extrabold text-slate-900 tracking-tight'}>
+      <div className="min-w-0 flex-1">
+        <div
+          className={
+            compact
+              ? 'truncate whitespace-nowrap text-base font-extrabold text-slate-900'
+              : 'whitespace-nowrap text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl'
+          }
+        >
           My Safety Pro
         </div>
-        {!compact && <p className="text-xs sm:text-sm text-slate-600 mt-0.5">{subtitle}</p>}
+        {!compact && (
+          <p className="mt-0.5 truncate text-xs text-slate-600 sm:text-sm">
+            {subtitle}
+          </p>
+        )}
       </div>
     </div>
   );
