@@ -34,9 +34,9 @@ export function MobileFieldHome({
 
   return (
     <div className="space-y-3 px-3 pt-3 pb-24 md:hidden" dir="rtl">
-      <div className="rounded-3xl border border-slate-200 bg-white p-3.5 shadow-sm">
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2 min-w-0">
+      <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white p-3.5 shadow-sm">
+        <div className="flex min-w-0 items-center justify-between gap-2">
+          <div className="flex min-w-0 flex-1 items-center gap-2">
             <span className="shrink-0 rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
               متصل
             </span>
@@ -44,12 +44,12 @@ export function MobileFieldHome({
               الموقع الميداني • المنشأة
             </span>
           </div>
-          <div className="flex items-center gap-2 shrink-0">
-            <button type="button" aria-label="الإشعارات" className="relative flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-slate-700">
+          <div className="flex shrink-0 items-center gap-2">
+            <button type="button" aria-label="الإشعارات" className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-slate-700">
               <Bell className="h-4 w-4" />
               <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-600 px-1 text-[10px] font-bold text-white">1</span>
             </button>
-            <button type="button" aria-label="الملف الشخصي" className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-slate-700">
+            <button type="button" aria-label="الملف الشخصي" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-slate-700">
               <User className="h-4 w-4" />
             </button>
           </div>
@@ -57,6 +57,9 @@ export function MobileFieldHome({
         <div className="relative mt-3">
           <Search className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
           <input
+            id="field-home-search"
+            name="fieldHomeSearch"
+            aria-label="بحث في الموقع الميداني"
             type="text"
             value={query}
             onChange={(e) => { setQuery(e.target.value); onSearch?.(e.target.value); }}
@@ -104,4 +107,3 @@ export function MobileFieldHome({
   );
 }
 export default MobileFieldHome;
-

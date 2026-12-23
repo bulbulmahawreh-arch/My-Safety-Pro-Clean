@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useMemo, useState, useEffect } from 'react';
 import { fetchOrgUnits, type OrgUnitRecord } from '../../lib/safetySync';
@@ -244,6 +244,9 @@ export function SafetyRecordsTab({
 
         <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
           <input
+            id="record-reference"
+            name="recordReference"
+            aria-label="الرمز المرجعي"
             type="text"
             placeholder="الرمز المرجعي (اختياري)"
             value={referenceCode}
@@ -251,6 +254,9 @@ export function SafetyRecordsTab({
             className={fieldClass}
           />
           <input
+            id="record-zone"
+            name="recordZone"
+            aria-label="المنطقة أو القسم"
             type="text"
             placeholder="المنطقة / القسم"
             value={zoneName}
@@ -258,6 +264,9 @@ export function SafetyRecordsTab({
             className={fieldClass}
           />
           <input
+            id="record-hazard-title"
+            name="recordHazardTitle"
+            aria-label="عنوان المخاطرة"
             type="text"
             placeholder="عنوان المخاطرة *"
             value={hazardTitle}
@@ -269,6 +278,9 @@ export function SafetyRecordsTab({
 
         <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
           <select
+            id="record-severity"
+            name="recordSeverity"
+            aria-label="درجة الخطورة"
             value={severity}
             onChange={(e) => setSeverity(e.target.value as SafetySeverity)}
             className={fieldClass}
@@ -280,6 +292,9 @@ export function SafetyRecordsTab({
           </select>
 
           <select
+            id="record-status"
+            name="recordStatus"
+            aria-label="حالة السجل"
             value={status}
             onChange={(e) => setStatus(e.target.value as SafetyStatus)}
             className={fieldClass}
@@ -290,6 +305,9 @@ export function SafetyRecordsTab({
           </select>
 
           <input
+            id="record-corrective-action"
+            name="recordCorrectiveAction"
+            aria-label="الإجراء التصحيحي"
             type="text"
             placeholder="الإجراء التصحيحي"
             value={correctiveAction}
@@ -321,6 +339,9 @@ export function SafetyRecordsTab({
 
       <div className="flex flex-wrap gap-3">
         <input
+          id="records-search"
+          name="recordsSearch"
+          aria-label="بحث في سجلات السلامة"
           type="text"
           placeholder="بحث بالرمز أو المنطقة أو المخاطرة..."
           value={searchTerm}
@@ -328,6 +349,9 @@ export function SafetyRecordsTab({
           className={`min-w-[220px] flex-1 ${fieldClass}`}
         />
         <select
+          id="records-status-filter"
+          name="recordsStatusFilter"
+          aria-label="تصفية حسب الحالة"
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
           className={fieldClass}
@@ -338,6 +362,9 @@ export function SafetyRecordsTab({
           <option value="Closed">{isAr ? 'مغلق' : 'Closed'}</option>
         </select>
         <select
+          id="records-severity-filter"
+          name="recordsSeverityFilter"
+          aria-label="تصفية حسب درجة الخطورة"
           value={severityFilter}
           onChange={(e) => setSeverityFilter(e.target.value)}
           className={fieldClass}
@@ -399,6 +426,9 @@ export function SafetyRecordsTab({
                   <td data-cell="actions" className="whitespace-nowrap px-3 py-2.5">
                     <div className="flex items-center gap-2">
                       <select
+                        id={`record-row-status-${record.id ?? idx}`}
+                        name={`recordRowStatus_${record.id ?? idx}`}
+                        aria-label="تغيير حالة السجل"
                         value={String((record as { status?: string }).status ?? 'Open')}
                         onChange={(e) => {
                           const nextStatus = e.target.value;
