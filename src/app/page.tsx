@@ -312,13 +312,13 @@ export default function HomePage() {
       <div className="mx-auto max-w-7xl space-y-5">
         <header className="min-w-0 max-w-full overflow-hidden rounded-2xl border border-cyan-200 bg-white p-4 shadow-sm">
             <div className="flex flex-col gap-3 border-b border-cyan-100 pb-4 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex min-w-0 flex-1 items-center gap-3">
+              <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
                 <div className="shrink-0 rounded-xl p-1">
                   <BrandLogo compact />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <h1 className="truncate text-lg font-bold text-cyan-950 sm:text-xl">{isAr ? '\u0646\u0638\u0627\u0645 \u0627\u0644\u0633\u0644\u0627\u0645\u0629 \u0648\u0627\u0644\u0635\u062d\u0629 \u0627\u0644\u0645\u0647\u0646\u064a\u0629' : 'Safety & HSE Platform'}</h1>
-                  <p className="truncate text-xs text-cyan-700">{isAr ? '\u0645\u0646\u0635\u0629 \u0645\u0648\u062d\u062f\u0629 \u0644\u0625\u062f\u0627\u0631\u0629 \u0627\u0644\u0633\u0644\u0627\u0645\u0629 \u0648\u0627\u0644\u0645\u0648\u0642\u0639' : 'Unified light-cyan HSE workspace'}</p>
+                  <h1 className="line-clamp-2 text-base font-bold leading-snug text-cyan-950 sm:truncate sm:text-xl">{isAr ? '\u0646\u0638\u0627\u0645 \u0627\u0644\u0633\u0644\u0627\u0645\u0629 \u0648\u0627\u0644\u0635\u062d\u0629 \u0627\u0644\u0645\u0647\u0646\u064a\u0629' : 'Safety & HSE Platform'}</h1>
+                  <p className="line-clamp-2 text-[11px] leading-tight text-cyan-700 sm:truncate sm:text-xs">{isAr ? '\u0645\u0646\u0635\u0629 \u0645\u0648\u062d\u062f\u0629 \u0644\u0625\u062f\u0627\u0631\u0629 \u0627\u0644\u0633\u0644\u0627\u0645\u0629 \u0648\u0627\u0644\u0645\u0648\u0642\u0639' : 'Unified light-cyan HSE workspace'}</p>
                 </div>
               </div>
 
