@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useState } from 'react';
 import { Bell, User, Search, AlertTriangle, ShieldAlert, Plus } from 'lucide-react';
@@ -6,6 +6,11 @@ import { Bell, User, Search, AlertTriangle, ShieldAlert, Plus } from 'lucide-rea
 interface MobileFieldHomeProps {
   activePermitsCount?: number;
   openReportsCount?: number;
+  openCount?: number;
+  permitsCount?: number;
+  onQuickHazard?: () => void;
+  onQuickEmergency?: () => void;
+  onSelectTab?: (tab: string) => void;
   siteStatus?: 'آمن' | 'تحذير' | 'طوارئ';
   onNewPermit?: () => void;
   onEmergency?: () => void;
@@ -15,6 +20,11 @@ interface MobileFieldHomeProps {
 export function MobileFieldHome({
   activePermitsCount = 0,
   openReportsCount = 1,
+  openCount,
+  permitsCount,
+  onQuickHazard,
+  onQuickEmergency,
+  onSelectTab,
   siteStatus = 'آمن',
   onNewPermit,
   onEmergency,

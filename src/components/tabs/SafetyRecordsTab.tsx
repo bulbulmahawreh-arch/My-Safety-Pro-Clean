@@ -1,8 +1,9 @@
-'use client';
+﻿'use client';
 
-import React, {useMemo, useState, useEffect} from 'react';
-import { fetchOrgUnits, logAudit, type OrgUnitRecord } from '../../lib/safetySync';
+import React, { useMemo, useState, useEffect } from 'react';
+import { fetchOrgUnits, type OrgUnitRecord } from '../../lib/safetySync';
 import type { SafetySeverity, SafetyStatus } from '../../services/safetyStorageService';
+import { QuickChips } from '../QuickChips';
 
 export interface SafetyRecordItem {
   id?: string;
@@ -47,6 +48,31 @@ function getCreatedAt(r: SafetyRecordItem): string {
   return String(r.created_at ?? r.createdAt ?? '');
 }
 
+const SEVERITY_TO_CHIP: Record<string, string> = {
+  Low: 'منخفض',
+  Medium: 'متوسط',
+  High: 'عالي',
+  Critical: 'عالي',
+};
+
+const CHIP_TO_SEVERITY: Record<string, SafetySeverity> = {
+  منخفض: 'Low',
+  متوسط: 'Medium',
+  عالي: 'High',
+};
+
+const STATUS_TO_CHIP: Record<string, string> = {
+  Open: 'مفتوح',
+  'In Progress': 'قيد المعالجة',
+  Closed: 'مغلق',
+};
+
+const CHIP_TO_STATUS: Record<string, SafetyStatus> = {
+  مفتوح: 'Open',
+  'قيد المعالجة': 'In Progress',
+  مغلق: 'Closed',
+};
+
 const fieldClass =
   'rounded-xl border border-cyan-200 bg-[#f4fdff] px-3.5 py-2.5 text-sm text-cyan-950 placeholder:text-cyan-700/70 focus:border-cyan-600 focus:bg-white focus:outline-none';
 
@@ -77,9 +103,25 @@ export function SafetyRecordsTab({
 
   const [submitting, setSubmitting] = useState(false);
   const [feedback, setFeedback] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
-  const [orgUnits, setOrgUnits] = useState<OrgUnitRecord[]>(() => { try { return JSON.parse(localStorage.getItem('safety_org_units_cache_v1') || '[]'); } catch { return []; } });
-  const [selectedUnitId, setSelectedUnitId] = useState<string>('');
-  useEffect(() => { fetchOrgUnits().then((units) => { setOrgUnits(units); try { localStorage.setItem('safety_org_units_cache_v1', JSON.stringify(units)); } catch {} }).catch(() => {}); }, []);
+  const [, setOrgUnits] = useState<OrgUnitRecord[]>(() => {
+    try {
+      return JSON.parse(localStorage.getItem('safety_org_units_cache_v1') || '[]');
+    } catch {
+      return [];
+    }
+  });
+  const [selectedUnitId] = useState<string>('');
+
+  useEffect(() => {
+    fetchOrgUnits()
+      .then((units) => {
+        setOrgUnits(units);
+        try {
+          localStorage.setItem('safety_org_units_cache_v1', JSON.stringify(units));
+        } catch {}
+      })
+      .catch(() => {});
+  }, []);
 
   const stats = useMemo(() => {
     const total = safeRecords.length;
@@ -193,6 +235,13 @@ export function SafetyRecordsTab({
           )}
         </div>
 
+        <QuickChips
+          severity={SEVERITY_TO_CHIP[severity] ?? 'متوسط'}
+          onChangeSeverity={(val) => setSeverity(CHIP_TO_SEVERITY[val] ?? 'Medium')}
+          status={STATUS_TO_CHIP[status] ?? 'مفتوح'}
+          onChangeStatus={(val) => setStatus(CHIP_TO_STATUS[val] ?? 'Open')}
+        />
+
         <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
           <input
             type="text"
@@ -224,10 +273,10 @@ export function SafetyRecordsTab({
             onChange={(e) => setSeverity(e.target.value as SafetySeverity)}
             className={fieldClass}
           >
-            <option value="Low">{isAr ? "منخفض" : "Low"}</option>
-            <option value="Medium">{isAr ? "متوسط" : "Medium"}</option>
-            <option value="High">{isAr ? "مرتفع" : "High"}</option>
-            <option value="Critical">{isAr ? "حرج" : "Critical"}</option>
+            <option value="Low">{isAr ? 'منخفض' : 'Low'}</option>
+            <option value="Medium">{isAr ? 'متوسط' : 'Medium'}</option>
+            <option value="High">{isAr ? 'مرتفع' : 'High'}</option>
+            <option value="Critical">{isAr ? 'حرج' : 'Critical'}</option>
           </select>
 
           <select
@@ -235,9 +284,9 @@ export function SafetyRecordsTab({
             onChange={(e) => setStatus(e.target.value as SafetyStatus)}
             className={fieldClass}
           >
-            <option value="Open">{isAr ? "مفتوح" : "Open"}</option>
-            <option value="In Progress">{isAr ? "قيد المعالجة" : "In Progress"}</option>
-            <option value="Closed">{isAr ? "مغلق" : "Closed"}</option>
+            <option value="Open">{isAr ? 'مفتوح' : 'Open'}</option>
+            <option value="In Progress">{isAr ? 'قيد المعالجة' : 'In Progress'}</option>
+            <option value="Closed">{isAr ? 'مغلق' : 'Closed'}</option>
           </select>
 
           <input
@@ -264,9 +313,9 @@ export function SafetyRecordsTab({
         <button
           type="submit"
           disabled={submitting}
-          className="rounded-xl bg-cyan-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#15803d] hover:bg-[#166534] border-[#14532d] disabled:opacity-50"
+          className="min-h-[44px] w-full rounded-xl bg-cyan-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#15803d] disabled:opacity-50 md:w-auto"
         >
-          {submitting ? (isAr ? 'جاري الحفظ...' : 'Saving...') : (isAr ? 'حفظ السجل' : 'Save Record')}
+          {submitting ? (isAr ? 'جاري الحفظ...' : 'Saving...') : isAr ? 'حفظ السجل' : 'Save Record'}
         </button>
       </form>
 
@@ -284,9 +333,9 @@ export function SafetyRecordsTab({
           className={fieldClass}
         >
           <option value="ALL">كل الحالات</option>
-          <option value="Open">{isAr ? "مفتوح" : "Open"}</option>
-          <option value="In Progress">{isAr ? "قيد المعالجة" : "In Progress"}</option>
-          <option value="Closed">{isAr ? "مغلق" : "Closed"}</option>
+          <option value="Open">{isAr ? 'مفتوح' : 'Open'}</option>
+          <option value="In Progress">{isAr ? 'قيد المعالجة' : 'In Progress'}</option>
+          <option value="Closed">{isAr ? 'مغلق' : 'Closed'}</option>
         </select>
         <select
           value={severityFilter}
@@ -294,10 +343,10 @@ export function SafetyRecordsTab({
           className={fieldClass}
         >
           <option value="ALL">كل الدرجات</option>
-          <option value="Low">{isAr ? "منخفض" : "Low"}</option>
-          <option value="Medium">{isAr ? "متوسط" : "Medium"}</option>
-          <option value="High">{isAr ? "مرتفع" : "High"}</option>
-          <option value="Critical">{isAr ? "حرج" : "Critical"}</option>
+          <option value="Low">{isAr ? 'منخفض' : 'Low'}</option>
+          <option value="Medium">{isAr ? 'متوسط' : 'Medium'}</option>
+          <option value="High">{isAr ? 'مرتفع' : 'High'}</option>
+          <option value="Critical">{isAr ? 'حرج' : 'Critical'}</option>
         </select>
       </div>
 
@@ -312,19 +361,21 @@ export function SafetyRecordsTab({
               <th className="p-3.5 font-semibold">الحالة</th>
               <th className="p-3.5 font-semibold">الإجراء التصحيحي</th>
               <th className="p-3.5 font-semibold">التاريخ</th>
-                <th data-col="actions" className="px-3 py-2.5 text-right font-semibold">إجراءات</th>
+              <th data-col="actions" className="px-3 py-2.5 text-right font-semibold">
+                إجراءات
+              </th>
             </tr>
           </thead>
           <tbody>
             {isLoading ? (
               <tr>
-                <td colSpan={7} className="p-5 text-center text-cyan-700">
+                <td colSpan={8} className="p-5 text-center text-cyan-700">
                   جاري تحميل السجلات...
                 </td>
               </tr>
             ) : filteredRecords.length === 0 ? (
               <tr>
-                <td colSpan={7} className="p-5 text-center text-cyan-700">
+                <td colSpan={8} className="p-5 text-center text-cyan-700">
                   لا توجد سجلات مطابقة.
                 </td>
               </tr>
@@ -345,45 +396,44 @@ export function SafetyRecordsTab({
                       ? new Date(getCreatedAt(record)).toLocaleDateString('ar-JO')
                       : '-'}
                   </td>
-                
-                <td data-cell="actions" className="px-3 py-2.5 whitespace-nowrap">
-                  <div className="flex items-center gap-2">
-                    <select
-                      value={String((record as { status?: string }).status ?? 'Open')}
-                      onChange={(e) => {
-                        const nextStatus = e.target.value;
-                        const recId = String((record as { id?: string }).id ?? '');
-                        if (!recId || typeof window === 'undefined') return;
-                        window.dispatchEvent(
-                          new CustomEvent('safety-record-status-change', {
-                            detail: { id: recId, status: nextStatus },
-                          })
-                        );
-                      }}
-                      className="rounded-lg border border-[#6ba8c2] bg-[#f4fafd] px-2 py-1 text-xs text-[#0b2e3d]"
-                    >
-                      <option value="Open">{isAr ? "مفتوح" : "Open"}</option>
-                      <option value="In Progress">{isAr ? "قيد المعالجة" : "In Progress"}</option>
-                      <option value="Closed">{isAr ? "مغلق" : "Closed"}</option>
-                    </select>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        const recId = String((record as { id?: string }).id ?? '');
-                        if (!recId || typeof window === 'undefined') return;
-                        window.dispatchEvent(
-                          new CustomEvent('safety-record-delete', {
-                            detail: { id: recId },
-                          })
-                        );
-                      }}
-                      className="rounded-lg border border-rose-300 bg-rose-50 px-2.5 py-1 text-xs font-semibold text-rose-700 hover:bg-rose-100"
-                    >
-                      {'\u062d\u0630\u0641'}
-                    </button>
-                  </div>
-                </td>
-              </tr>
+                  <td data-cell="actions" className="whitespace-nowrap px-3 py-2.5">
+                    <div className="flex items-center gap-2">
+                      <select
+                        value={String((record as { status?: string }).status ?? 'Open')}
+                        onChange={(e) => {
+                          const nextStatus = e.target.value;
+                          const recId = String((record as { id?: string }).id ?? '');
+                          if (!recId || typeof window === 'undefined') return;
+                          window.dispatchEvent(
+                            new CustomEvent('safety-record-status-change', {
+                              detail: { id: recId, status: nextStatus },
+                            })
+                          );
+                        }}
+                        className="rounded-lg border border-[#6ba8c2] bg-[#f4fafd] px-2 py-1 text-xs text-[#0b2e3d]"
+                      >
+                        <option value="Open">{isAr ? 'مفتوح' : 'Open'}</option>
+                        <option value="In Progress">{isAr ? 'قيد المعالجة' : 'In Progress'}</option>
+                        <option value="Closed">{isAr ? 'مغلق' : 'Closed'}</option>
+                      </select>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const recId = String((record as { id?: string }).id ?? '');
+                          if (!recId || typeof window === 'undefined') return;
+                          window.dispatchEvent(
+                            new CustomEvent('safety-record-delete', {
+                              detail: { id: recId },
+                            })
+                          );
+                        }}
+                        className="rounded-lg border border-rose-300 bg-rose-50 px-2.5 py-1 text-xs font-semibold text-rose-700 hover:bg-rose-100"
+                      >
+                        حذف
+                      </button>
+                    </div>
+                  </td>
+                </tr>
               ))
             )}
           </tbody>
