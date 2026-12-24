@@ -51,7 +51,7 @@ export function OneHandSafetyBar({
                       : "bg-amber-100 text-amber-900"
                   }`}
                 >
-                  {item.badge} {"\u0645\u0641\u062a\u0648\u062d"}
+                  {item.badge} 
                 </span>
               )}
             </button>
