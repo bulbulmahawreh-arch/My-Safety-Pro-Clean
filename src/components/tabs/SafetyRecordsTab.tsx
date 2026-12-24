@@ -49,6 +49,38 @@ function getCreatedAt(r: SafetyRecordItem): string {
   return String(r.created_at ?? r.createdAt ?? '');
 }
 
+function formatSeverity(value: string | undefined, isAr: boolean): string {
+  const raw = String(value ?? '').trim();
+  if (!raw) return '-';
+  if (!isAr) return raw;
+  const key = raw.toLowerCase();
+  if (key === 'low' || raw === 'منخفض') return 'منخفض';
+  if (key === 'medium' || raw === 'متوسط') return 'متوسط';
+  if (key === 'high' || raw === 'عالي') return 'عالي';
+  if (key === 'critical' || raw === 'حرج') return 'حرج';
+  return raw;
+}
+
+function formatStatus(value: string | undefined, isAr: boolean): string {
+  const raw = String(value ?? '').trim();
+  if (!raw) return '-';
+  if (!isAr) return raw;
+  const key = raw.toLowerCase();
+  if (key === 'open' || raw === 'مفتوح') return 'مفتوح';
+  if (key === 'in_progress' || key === 'in progress' || raw === 'قيد المعالجة') {
+    return 'قيد المعالجة';
+  }
+  if (key === 'closed' || raw === 'مغلق') return 'مغلق';
+  return raw;
+}
+
+function formatZone(value: string | undefined, isAr: boolean): string {
+  const raw = String(value ?? '').trim();
+  if (!raw) return '-';
+  if (isAr && raw.toLowerCase() === 'general') return 'عام';
+  return raw;
+}
+
 const SEVERITY_TO_CHIP: Record<string, string> = {
   Low: 'منخفض',
   Medium: 'متوسط',
@@ -143,10 +175,13 @@ export function SafetyRecordsTab({
       const haystack = [
         getRefCode(r),
         getZoneName(r),
+        formatZone(getZoneName(r), true),
         getHazardTitle(r),
         getCorrectiveAction(r),
         String(r.status ?? ''),
+        formatStatus(String(r.status ?? ''), true),
         String(r.severity ?? ''),
+        formatSeverity(String(r.severity ?? ''), true),
       ]
         .join(' ')
         .toLowerCase();
@@ -245,7 +280,7 @@ export function SafetyRecordsTab({
         className="space-y-4 rounded-xl border border-cyan-200 bg-[#f4fdff] p-4"
       >
         <div className="flex items-center justify-between">
-          <h3 className="font-bold text-cyan-950">إضافة سجل سلامة جديد</h3>
+          <h3 className="font-bold text-cyan-950">{isAr ? 'إضافة سجل سلامة جديد' : 'Add Safety Record'}</h3>
           {onRefresh && (
             <button
               type="button"
@@ -253,7 +288,7 @@ export function SafetyRecordsTab({
               disabled={isLoading || submitting}
               className="rounded-xl border border-cyan-300 bg-white px-3 py-1.5 text-xs font-semibold text-cyan-900 hover:bg-cyan-100 disabled:opacity-50"
             >
-              تحديث
+              {isAr ? 'تحديث' : 'Refresh'}
             </button>
           )}
         </div>
@@ -271,7 +306,7 @@ export function SafetyRecordsTab({
             name="recordReference"
             aria-label="الرمز المرجعي"
             type="text"
-            placeholder="الرمز المرجعي (اختياري)"
+            placeholder={isAr ? 'الرمز المرجعي (اختياري)' : 'Reference Code (optional)'}
             value={referenceCode}
             onChange={(e) => setReferenceCode(e.target.value)}
             className={fieldClass}
@@ -281,7 +316,7 @@ export function SafetyRecordsTab({
             name="recordZone"
             aria-label="المنطقة أو القسم"
             type="text"
-            placeholder="المنطقة / القسم"
+            placeholder={isAr ? 'المنطقة / القسم' : 'Zone / Department'}
             value={zoneName}
             onChange={(e) => setZoneName(e.target.value)}
             className={fieldClass}
@@ -291,7 +326,7 @@ export function SafetyRecordsTab({
             name="recordHazardTitle"
             aria-label="عنوان المخاطرة"
             type="text"
-            placeholder="عنوان المخاطرة *"
+            placeholder={isAr ? 'عنوان المخاطرة *' : 'Hazard Title *'}
             value={hazardTitle}
             onChange={(e) => setHazardTitle(e.target.value)}
             className={fieldClass}
@@ -332,7 +367,7 @@ export function SafetyRecordsTab({
             name="recordCorrectiveAction"
             aria-label="الإجراء التصحيحي"
             type="text"
-            placeholder="الإجراء التصحيحي"
+            placeholder={isAr ? 'الإجراء التصحيحي' : 'Corrective Action'}
             value={correctiveAction}
             onChange={(e) => setCorrectiveAction(e.target.value)}
             className={fieldClass}
@@ -366,7 +401,7 @@ export function SafetyRecordsTab({
           name="recordsSearch"
           aria-label="بحث في سجلات السلامة"
           type="text"
-          placeholder="بحث بالرمز أو المنطقة أو المخاطرة..."
+          placeholder={isAr ? 'بحث بالرمز أو المنطقة أو المخاطرة...' : 'Search by code, zone, or hazard...'}
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
           className={`min-w-0 flex-1 sm:min-w-[220px] ${fieldClass}`}
@@ -379,7 +414,7 @@ export function SafetyRecordsTab({
           onChange={(e) => setStatusFilter(e.target.value)}
           className={`sm:w-auto ${fieldClass}`}
         >
-          <option value="ALL">كل الحالات</option>
+          <option value="ALL">{isAr ? 'كل الحالات' : 'All Statuses'}</option>
           <option value="Open">{isAr ? 'مفتوح' : 'Open'}</option>
           <option value="In Progress">{isAr ? 'قيد المعالجة' : 'In Progress'}</option>
           <option value="Closed">{isAr ? 'مغلق' : 'Closed'}</option>
@@ -392,7 +427,7 @@ export function SafetyRecordsTab({
           onChange={(e) => setSeverityFilter(e.target.value)}
           className={`sm:w-auto ${fieldClass}`}
         >
-          <option value="ALL">كل الدرجات</option>
+          <option value="ALL">{isAr ? 'كل الدرجات' : 'All Severities'}</option>
           <option value="Low">{isAr ? 'منخفض' : 'Low'}</option>
           <option value="Medium">{isAr ? 'متوسط' : 'Medium'}</option>
           <option value="High">{isAr ? 'عالي' : 'High'}</option>
@@ -404,11 +439,11 @@ export function SafetyRecordsTab({
       <div className="space-y-3 md:hidden">
         {isLoading ? (
           <div className="rounded-xl border border-cyan-200 bg-white p-5 text-center text-sm text-cyan-700">
-            جاري تحميل السجلات...
+            {isAr ? 'جاري تحميل السجلات...' : 'Loading records...'}
           </div>
         ) : filteredRecords.length === 0 ? (
           <div className="rounded-xl border border-cyan-200 bg-white p-5 text-center text-sm text-cyan-700">
-            لا توجد سجلات مطابقة.
+            {isAr ? 'لا توجد سجلات مطابقة.' : 'No matching records.'}
           </div>
         ) : (
           filteredRecords.map((record, idx) => {
@@ -431,24 +466,24 @@ export function SafetyRecordsTab({
                     </div>
                   </div>
                   <span className="shrink-0 rounded-lg bg-cyan-50 px-2 py-1 text-xs font-semibold text-cyan-900">
-                    {record.severity ?? '-'}
+                    {formatSeverity(String(record.severity ?? ''), isAr)}
                   </span>
                 </div>
 
                 <div className="grid grid-cols-2 gap-2 text-xs text-cyan-800">
                   <div className="break-words">
-                    <span className="font-semibold">المنطقة: </span>
-                    {getZoneName(record) || '-'}
+                    <span className="font-semibold">{isAr ? 'المنطقة: ' : 'Zone: '}</span>
+                    {formatZone(getZoneName(record), isAr)}
                   </div>
                   <div className="text-start text-cyan-700">
-                    <span className="font-semibold">التاريخ: </span>
+                    <span className="font-semibold">{isAr ? 'التاريخ: ' : 'Date: '}</span>
                     {dateStr}
                   </div>
                 </div>
 
                 {getCorrectiveAction(record) && (
                   <div className="break-words rounded-lg bg-[#f4fdff] px-3 py-2 text-xs text-cyan-900">
-                    <span className="font-semibold">الإجراء التصحيحي: </span>
+                    <span className="font-semibold">{isAr ? 'الإجراء التصحيحي: ' : 'Corrective Action: '}</span>
                     {getCorrectiveAction(record)}
                   </div>
                 )}
@@ -471,7 +506,7 @@ export function SafetyRecordsTab({
                     onClick={() => dispatchDelete(recId)}
                     className="shrink-0 rounded-lg border border-rose-300 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-100"
                   >
-                    حذف
+                    {isAr ? 'حذف' : 'Delete'}
                   </button>
                 </div>
               </div>
@@ -485,15 +520,15 @@ export function SafetyRecordsTab({
         <table className="w-full min-w-[720px] text-start text-sm text-cyan-950">
           <thead className="border-b border-cyan-200 bg-cyan-100 text-cyan-950">
             <tr>
-              <th className="p-3.5 font-semibold">الرمز</th>
-              <th className="p-3.5 font-semibold">المنطقة</th>
-              <th className="p-3.5 font-semibold">المخاطرة</th>
-              <th className="p-3.5 font-semibold">الخطورة</th>
-              <th className="p-3.5 font-semibold">الحالة</th>
-              <th className="p-3.5 font-semibold">الإجراء التصحيحي</th>
-              <th className="p-3.5 font-semibold">التاريخ</th>
+              <th className="p-3.5 font-semibold">{isAr ? 'الرمز' : 'Code'}</th>
+              <th className="p-3.5 font-semibold">{isAr ? 'المنطقة' : 'Zone'}</th>
+              <th className="p-3.5 font-semibold">{isAr ? 'المخاطرة' : 'Hazard'}</th>
+              <th className="p-3.5 font-semibold">{isAr ? 'الخطورة' : 'Severity'}</th>
+              <th className="p-3.5 font-semibold">{isAr ? 'الحالة' : 'Status'}</th>
+              <th className="p-3.5 font-semibold">{isAr ? 'الإجراء التصحيحي' : 'Corrective Action'}</th>
+              <th className="p-3.5 font-semibold">{isAr ? 'التاريخ' : 'Date'}</th>
               <th data-col="actions" className="px-3 py-2.5 text-right font-semibold">
-                إجراءات
+                {isAr ? 'إجراءات' : 'Actions'}
               </th>
             </tr>
           </thead>
@@ -501,13 +536,13 @@ export function SafetyRecordsTab({
             {isLoading ? (
               <tr>
                 <td colSpan={8} className="p-5 text-center text-cyan-700">
-                  جاري تحميل السجلات...
+                  {isAr ? 'جاري تحميل السجلات...' : 'Loading records...'}
                 </td>
               </tr>
             ) : filteredRecords.length === 0 ? (
               <tr>
                 <td colSpan={8} className="p-5 text-center text-cyan-700">
-                  لا توجد سجلات مطابقة.
+                  {isAr ? 'لا توجد سجلات مطابقة.' : 'No matching records.'}
                 </td>
               </tr>
             ) : (
@@ -519,10 +554,10 @@ export function SafetyRecordsTab({
                     className="border-b border-cyan-100 hover:bg-cyan-50/80"
                   >
                     <td className="p-3.5 font-mono text-cyan-900">{getRefCode(record) || '-'}</td>
-                    <td className="p-3.5">{getZoneName(record) || '-'}</td>
+                    <td className="p-3.5">{formatZone(getZoneName(record), isAr)}</td>
                     <td className="p-3.5 font-semibold text-cyan-950">{getHazardTitle(record) || '-'}</td>
-                    <td className="p-3.5">{record.severity ?? '-'}</td>
-                    <td className="p-3.5">{record.status ?? '-'}</td>
+                    <td className="p-3.5">{formatSeverity(String(record.severity ?? ''), isAr)}</td>
+                    <td className="p-3.5">{formatStatus(String(record.status ?? ''), isAr)}</td>
                     <td className="p-3.5">{getCorrectiveAction(record) || '-'}</td>
                     <td className="p-3.5 text-cyan-700">
                       {getCreatedAt(record)
@@ -548,7 +583,7 @@ export function SafetyRecordsTab({
                           onClick={() => dispatchDelete(recId)}
                           className="rounded-lg border border-rose-300 bg-rose-50 px-2.5 py-1 text-xs font-semibold text-rose-700 hover:bg-rose-100"
                         >
-                          حذف
+                          {isAr ? 'حذف' : 'Delete'}
                         </button>
                       </div>
                     </td>
