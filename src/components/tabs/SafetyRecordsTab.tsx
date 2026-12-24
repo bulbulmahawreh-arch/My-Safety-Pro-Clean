@@ -212,7 +212,7 @@ export function SafetyRecordsTab({
           <div className="mt-1 text-2xl font-bold text-teal-900">{stats.inProgress}</div>
         </div>
         <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4">
-          <div className="text-xs font-medium text-emerald-800">مغلق</div>
+          <div className="text-xs font-medium text-emerald-800">{isAr ? 'مغلق' : 'Closed'}</div>
           <div className="mt-1 text-2xl font-bold text-emerald-900">{stats.closed}</div>
         </div>
       </div>

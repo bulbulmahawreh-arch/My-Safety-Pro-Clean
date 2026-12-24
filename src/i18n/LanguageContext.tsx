@@ -12,6 +12,7 @@ interface LanguageContextType {
   t: Dictionary;
   setLocale: (lang: Locale) => void;
   toggleLocale: () => void;
+  dict: Dictionary;
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
@@ -40,6 +41,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     locale,
     dir: locale === "ar" ? "rtl" : "ltr",
     t: locale === "ar" ? ar : en,
+    dict: locale === "ar" ? ar : en,
     setLocale,
     toggleLocale,
   };

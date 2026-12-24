@@ -29,7 +29,7 @@ export default function MobileNavMenu({
   onOpenPermits,
   onOpenReports,
 }: MobileNavMenuProps) {
-  const { dir } = useLanguage();
+  const { dir, dict } = useLanguage();
   const [drawerOpen, setDrawerOpen] = useState(false);
 
   const primaryItems = items.slice(0, 4);
