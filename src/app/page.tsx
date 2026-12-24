@@ -1,6 +1,6 @@
 ﻿'use client';
 import { OneHandSafetyBar } from "../components/OneHandSafetyBar";
-import { MobileFieldHome } from '../components/MobileFieldHome';
+import MobileFieldHome from '../components/MobileFieldHome';
 import { ShieldAlert, Siren, BellRing, Flame, GraduationCap, BarChart3, FileCheck, Settings } from 'lucide-react';
 import { logAudit } from '../lib/safetySync';
 
