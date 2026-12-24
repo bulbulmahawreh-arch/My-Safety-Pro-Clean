@@ -17,7 +17,7 @@ export function formatLocalePercent(value: number, isAr: boolean): string {
 }
 
 export function getDatePlaceholder(isAr: boolean): string {
-  return isAr ? "??? / ??? / ???" : "dd / mm / yyyy";
+  return isAr ? 'dd / MM / yyyy' : "dd / mm / yyyy";
 }
 
 export function getLocaleDir(isAr: boolean): "rtl" | "ltr" {

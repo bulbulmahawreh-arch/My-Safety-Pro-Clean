@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useMemo, useState, useEffect } from 'react';
+import { useLanguage } from '../../i18n/LanguageContext';
 import { fetchOrgUnits, type OrgUnitRecord } from '../../lib/safetySync';
 import type { SafetySeverity, SafetyStatus } from '../../services/safetyStorageService';
 import { QuickChips } from '../QuickChips';
@@ -84,7 +85,7 @@ export function SafetyRecordsTab({
   onRefresh,
   isLoading = false,
 }: SafetyRecordsTabProps) {
-  const isAr = true;
+  const { locale } = useLanguage(); const isAr = locale !== "en";
   const safeRecords = useMemo<SafetyRecordItem[]>(
     () => (Array.isArray(records) ? records.filter(Boolean) : []),
     [records]
@@ -157,7 +158,7 @@ export function SafetyRecordsTab({
     setFeedback(null);
     const cleanHazard = hazardTitle.trim();
     if (!cleanHazard) {
-      setFeedback({ type: 'error', text: 'يرجى إدخال عنوان المخاطرة.' });
+      setFeedback({ type: 'error', text: isAr ? 'يرجى إدخال عنوان المخاطرة.' : 'Please enter a hazard title.' });
       return;
     }
 
@@ -174,7 +175,7 @@ export function SafetyRecordsTab({
 
     const submitHandler = onAddRecord ?? onSaveRecord;
     if (!submitHandler) {
-      setFeedback({ type: 'error', text: 'لم يتم ربط معالج حفظ السجل.' });
+      setFeedback({ type: 'error', text: isAr ? 'تعذر حفظ السجل.' : 'Save handler is missing.' });
       return;
     }
 
@@ -187,28 +188,28 @@ export function SafetyRecordsTab({
       setSeverity('Medium');
       setStatus('Open');
       setCorrectiveAction('');
-      setFeedback({ type: 'success', text: 'تم حفظ سجل السلامة بنجاح.' });
+      setFeedback({ type: 'success', text: isAr ? 'تم حفظ السجل بنجاح.' : 'Saved successfully.' });
       if (onRefresh) await onRefresh();
     } catch (err) {
-      setFeedback({ type: 'error', text: err instanceof Error ? err.message : 'تعذر حفظ السجل.' });
+      setFeedback({ type: 'error', text: err instanceof Error ? err.message : (isAr ? 'تعذر حفظ السجل.' : 'Failed to save record.') });
     } finally {
       setSubmitting(false);
     }
   }
 
   return (
-    <div className="space-y-6 text-cyan-950" dir="rtl">
+    <div className="space-y-6 text-cyan-950 pb-24" dir={isAr ? "rtl" : "ltr"}>
       <div className="grid grid-cols-2 gap-3 pb-6 md:grid-cols-4">
         <div className="rounded-xl border border-cyan-200 bg-cyan-50 p-4">
-          <div className="text-xs font-medium text-cyan-800">الإجمالي</div>
+          <div className="text-xs font-medium text-cyan-800">{isAr ? 'إجمالي السجلات' : 'Total Records'}</div>
           <div className="mt-1 text-2xl font-bold text-cyan-950">{stats.total}</div>
         </div>
         <div className="rounded-xl border border-amber-200 bg-amber-50 p-4">
-          <div className="text-xs font-medium text-amber-800">مفتوح</div>
+          <div className="text-xs font-medium text-amber-800">{isAr ? '\u0645\u0641\u062a\u0648\u062d' : 'Open'}</div>
           <div className="mt-1 text-2xl font-bold text-amber-900">{stats.open}</div>
         </div>
         <div className="rounded-xl border border-teal-200 bg-teal-50 p-4">
-          <div className="text-xs font-medium text-teal-800">قيد المعالجة</div>
+          <div className="text-xs font-medium text-teal-800">{isAr ? '\u0642\u064a\u062f \u0627\u0644\u0645\u0639\u0627\u0644\u062c\u0629' : 'In Progress'}</div>
           <div className="mt-1 text-2xl font-bold text-teal-900">{stats.inProgress}</div>
         </div>
         <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4">
@@ -285,10 +286,10 @@ export function SafetyRecordsTab({
             onChange={(e) => setSeverity(e.target.value as SafetySeverity)}
             className={fieldClass}
           >
-            <option value="Low">{isAr ? 'منخفض' : 'Low'}</option>
-            <option value="Medium">{isAr ? 'متوسط' : 'Medium'}</option>
-            <option value="High">{isAr ? 'مرتفع' : 'High'}</option>
-            <option value="Critical">{isAr ? 'حرج' : 'Critical'}</option>
+            <option value="Low">{isAr ? '\u0645\u0646\u062e\u0641\u0636' : 'Low'}</option>
+            <option value="Medium">{isAr ? '\u0645\u062a\u0648\u0633\u0637' : 'Medium'}</option>
+            <option value="High">{isAr ? '\u0639\u0627\u0644\u064a' : 'High'}</option>
+            <option value="Critical">{isAr ? '\u062d\u0631\u062c' : 'Critical'}</option>
           </select>
 
           <select
@@ -299,9 +300,9 @@ export function SafetyRecordsTab({
             onChange={(e) => setStatus(e.target.value as SafetyStatus)}
             className={fieldClass}
           >
-            <option value="Open">{isAr ? 'مفتوح' : 'Open'}</option>
-            <option value="In Progress">{isAr ? 'قيد المعالجة' : 'In Progress'}</option>
-            <option value="Closed">{isAr ? 'مغلق' : 'Closed'}</option>
+            <option value="Open">{isAr ? '\u0645\u0641\u062a\u0648\u062d' : 'Open'}</option>
+            <option value="In Progress">{isAr ? '\u0642\u064a\u062f \u0627\u0644\u0645\u0639\u0627\u0644\u062c\u0629' : 'In Progress'}</option>
+            <option value="Closed">{isAr ? '\u0645\u063a\u0644\u0642' : 'Closed'}</option>
           </select>
 
           <input
@@ -357,9 +358,9 @@ export function SafetyRecordsTab({
           className={fieldClass}
         >
           <option value="ALL">كل الحالات</option>
-          <option value="Open">{isAr ? 'مفتوح' : 'Open'}</option>
-          <option value="In Progress">{isAr ? 'قيد المعالجة' : 'In Progress'}</option>
-          <option value="Closed">{isAr ? 'مغلق' : 'Closed'}</option>
+          <option value="Open">{isAr ? '\u0645\u0641\u062a\u0648\u062d' : 'Open'}</option>
+          <option value="In Progress">{isAr ? '\u0642\u064a\u062f \u0627\u0644\u0645\u0639\u0627\u0644\u062c\u0629' : 'In Progress'}</option>
+          <option value="Closed">{isAr ? '\u0645\u063a\u0644\u0642' : 'Closed'}</option>
         </select>
         <select
           id="records-severity-filter"
@@ -370,15 +371,15 @@ export function SafetyRecordsTab({
           className={fieldClass}
         >
           <option value="ALL">كل الدرجات</option>
-          <option value="Low">{isAr ? 'منخفض' : 'Low'}</option>
-          <option value="Medium">{isAr ? 'متوسط' : 'Medium'}</option>
-          <option value="High">{isAr ? 'مرتفع' : 'High'}</option>
-          <option value="Critical">{isAr ? 'حرج' : 'Critical'}</option>
+          <option value="Low">{isAr ? '\u0645\u0646\u062e\u0641\u0636' : 'Low'}</option>
+          <option value="Medium">{isAr ? '\u0645\u062a\u0648\u0633\u0637' : 'Medium'}</option>
+          <option value="High">{isAr ? '\u0639\u0627\u0644\u064a' : 'High'}</option>
+          <option value="Critical">{isAr ? '\u062d\u0631\u062c' : 'Critical'}</option>
         </select>
       </div>
 
       <div className="overflow-x-auto rounded-xl border border-cyan-200 bg-white">
-        <table className="w-full text-right text-sm text-cyan-950">
+        <table className="w-full min-w-[600px] text-start text-sm text-cyan-950">
           <thead className="border-b border-cyan-200 bg-cyan-100 text-cyan-950">
             <tr>
               <th className="p-3.5 font-semibold">الرمز</th>
@@ -420,7 +421,7 @@ export function SafetyRecordsTab({
                   <td className="p-3.5">{getCorrectiveAction(record) || '-'}</td>
                   <td className="p-3.5 text-cyan-700">
                     {getCreatedAt(record)
-                      ? new Date(getCreatedAt(record)).toLocaleDateString('ar-JO')
+                      ? new Date(getCreatedAt(record)).toLocaleDateString(isAr ? 'ar-JO' : 'en-US')
                       : '-'}
                   </td>
                   <td data-cell="actions" className="whitespace-nowrap px-3 py-2.5">
@@ -442,9 +443,9 @@ export function SafetyRecordsTab({
                         }}
                         className="rounded-lg border border-[#6ba8c2] bg-[#f4fafd] px-2 py-1 text-xs text-[#0b2e3d]"
                       >
-                        <option value="Open">{isAr ? 'مفتوح' : 'Open'}</option>
-                        <option value="In Progress">{isAr ? 'قيد المعالجة' : 'In Progress'}</option>
-                        <option value="Closed">{isAr ? 'مغلق' : 'Closed'}</option>
+                        <option value="Open">{isAr ? '\u0645\u0641\u062a\u0648\u062d' : 'Open'}</option>
+                        <option value="In Progress">{isAr ? '\u0642\u064a\u062f \u0627\u0644\u0645\u0639\u0627\u0644\u062c\u0629' : 'In Progress'}</option>
+                        <option value="Closed">{isAr ? '\u0645\u063a\u0644\u0642' : 'Closed'}</option>
                       </select>
                       <button
                         type="button"
