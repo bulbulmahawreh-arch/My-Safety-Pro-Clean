@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState , useId} from 'react';
 import {
   Droplets,
   Flame,
@@ -57,6 +57,7 @@ export default function WaterAndHandheldFireModule({
   departments,
   zones,
 }: WaterAndHandheldFireModuleProps) {
+  const a11yId = useId();
   const [sprinkler, setSprinkler] = useState<SprinklerSystemConfig>(DEFAULT_SPRINKLER);
   const [extinguishers, setExtinguishers] = useState<HandheldExtinguisherItem[]>([]);
   const [savedNotice, setSavedNotice] = useState('');
@@ -207,8 +208,7 @@ export default function WaterAndHandheldFireModule({
                     pumpStatus: e.target.value as SprinklerSystemConfig['pumpStatus'],
                   })
                 }
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white"
-              >
+                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white" name="waterandhandheldfiremodule-select-1" id={`${a11yId}-waterandhandheldfiremodule-select-1`}>
                 <option value="normal">جاهزة وسليمة</option>
                 <option value="needs_maintenance">تحتاج صيانة وقائية</option>
                 <option value="faulty">عطل / تنبيه فني</option>
@@ -224,8 +224,7 @@ export default function WaterAndHandheldFireModule({
                   persistSprinkler({ ...sprinkler, jockeyPressureBar: e.target.value })
                 }
                 placeholder="مثال: 8.0"
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
-              />
+                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" name="waterandhandheldfiremodule-input-2" id={`${a11yId}-waterandhandheldfiremodule-input-2`} />
             </div>
 
             <div>
@@ -238,8 +237,7 @@ export default function WaterAndHandheldFireModule({
                     mainValveStatus: e.target.value as SprinklerSystemConfig['mainValveStatus'],
                   })
                 }
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white"
-              >
+                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white" name="waterandhandheldfiremodule-select-3" id={`${a11yId}-waterandhandheldfiremodule-select-3`}>
                 <option value="open">مفتوح ومراقب (Open)</option>
                 <option value="monitored">مراقب إلكترونياً</option>
                 <option value="closed">مغلق (يستوجب مراجعة)</option>
@@ -254,8 +252,7 @@ export default function WaterAndHandheldFireModule({
                 onChange={(e) =>
                   persistSprinkler({ ...sprinkler, lastFlushDate: e.target.value })
                 }
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white"
-              />
+                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white" name="waterandhandheldfiremodule-input-4" id={`${a11yId}-waterandhandheldfiremodule-input-4`} />
             </div>
 
             <div className="md:col-span-4">
@@ -266,8 +263,7 @@ export default function WaterAndHandheldFireModule({
                 onChange={(e) =>
                   persistSprinkler({ ...sprinkler, notes: sanitizeText(e.target.value) })
                 }
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
-              />
+                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" name="waterandhandheldfiremodule-input-5" id={`${a11yId}-waterandhandheldfiremodule-input-5`} />
             </div>
           </div>
         )}
@@ -308,8 +304,7 @@ export default function WaterAndHandheldFireModule({
               value={extNumber}
               onChange={(e) => setExtNumber(e.target.value)}
               placeholder="مثال: EXT-101"
-              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
-            />
+              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" name="waterandhandheldfiremodule-input-6" id={`${a11yId}-waterandhandheldfiremodule-input-6`} />
           </div>
 
           <div>
@@ -317,8 +312,7 @@ export default function WaterAndHandheldFireModule({
             <select
               value={extType}
               onChange={(e) => setExtType(e.target.value as HandheldExtinguisherItem['extType'])}
-              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white"
-            >
+              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white" name="waterandhandheldfiremodule-select-7" id={`${a11yId}-waterandhandheldfiremodule-select-7`}>
               <option value="بودرة جافة (Dry Powder)">بودرة جافة (Dry Powder)</option>
               <option value="ثاني أكسيد الكربون (CO2)">ثاني أكسيد الكربون (CO2)</option>
               <option value="رغوة (Foam)">رغوة (Foam)</option>
@@ -333,8 +327,7 @@ export default function WaterAndHandheldFireModule({
               value={capacityKg}
               onChange={(e) => setCapacityKg(e.target.value)}
               placeholder="6 كغم / 12 كغم"
-              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
-            />
+              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" name="waterandhandheldfiremodule-input-8" id={`${a11yId}-waterandhandheldfiremodule-input-8`} />
           </div>
 
           <div>
@@ -342,8 +335,7 @@ export default function WaterAndHandheldFireModule({
             <select
               value={extStatus}
               onChange={(e) => setExtStatus(e.target.value as HandheldExtinguisherItem['status'])}
-              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white"
-            >
+              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white" name="waterandhandheldfiremodule-select-9" id={`${a11yId}-waterandhandheldfiremodule-select-9`}>
               <option value="valid">صالحة وجاهزة</option>
               <option value="needs_refill">تحتاج إعادة تعبئة / صيانة</option>
               <option value="expired">منتهية الفحص / استبدال</option>
@@ -355,8 +347,7 @@ export default function WaterAndHandheldFireModule({
             <select
               value={departmentName}
               onChange={(e) => setDepartmentName(e.target.value)}
-              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white"
-            >
+              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white" name="waterandhandheldfiremodule-select-10" id={`${a11yId}-waterandhandheldfiremodule-select-10`}>
               {departments.map((d) => (
                 <option key={d.id} value={d.name}>
                   {d.name}
@@ -370,8 +361,7 @@ export default function WaterAndHandheldFireModule({
             <select
               value={locationZone}
               onChange={(e) => setLocationZone(e.target.value)}
-              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white"
-            >
+              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white" name="waterandhandheldfiremodule-select-11" id={`${a11yId}-waterandhandheldfiremodule-select-11`}>
               {zones.map((z) => (
                 <option key={z.id} value={z.name}>
                   {z.name}
@@ -386,8 +376,7 @@ export default function WaterAndHandheldFireModule({
               type="date"
               value={lastInspectionDate}
               onChange={(e) => setLastInspectionDate(e.target.value)}
-              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white"
-            />
+              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white" name="waterandhandheldfiremodule-input-12" id={`${a11yId}-waterandhandheldfiremodule-input-12`} />
           </div>
 
           <div>
@@ -396,8 +385,7 @@ export default function WaterAndHandheldFireModule({
               type="date"
               value={nextInspectionDate}
               onChange={(e) => setNextInspectionDate(e.target.value)}
-              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white"
-            />
+              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white" name="waterandhandheldfiremodule-input-13" id={`${a11yId}-waterandhandheldfiremodule-input-13`} />
           </div>
 
           <div className="md:col-span-3">
@@ -407,8 +395,7 @@ export default function WaterAndHandheldFireModule({
               value={extNotes}
               onChange={(e) => setExtNotes(e.target.value)}
               placeholder="مثال: مؤشر الضغط ضمن الأخضر، الأختام سليمة..."
-              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
-            />
+              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" name="waterandhandheldfiremodule-input-14" id={`${a11yId}-waterandhandheldfiremodule-input-14`} />
           </div>
 
           <div className="flex items-end">

@@ -1,4 +1,5 @@
-﻿import { appendAuditLog, buildExportHeaderLines } from "../lib/auditLog";
+import { useId } from 'react';
+import { appendAuditLog, buildExportHeaderLines } from "../lib/auditLog";
 'use client';
 
 import React, { useEffect, useState } from 'react';
@@ -312,6 +313,7 @@ export default function TasksBoardModal({
   onTasksUpdated,
   language,
 }: TasksBoardModalProps) {
+  const a11yId = useId();
   const isAr = (language ?? 'ar') === 'ar';
   const effectiveWsId = (workspaceId || 'default').trim() || 'default';
 
@@ -830,15 +832,13 @@ const loadRemoteTasks = async () => {
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder={isAr ? "عنوان المهمة (مثال: فحص طفايات الحريق)" : "Task title (e.g., Inspect fire extinguishers)"}
-                className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none"
-              />
+                className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none" name="tasksboardmodal-input-1" id={`${a11yId}-tasksboardmodal-input-1`} />
 
               {members.length > 0 ? (
                 <select
                   value={assigneeEmail}
                   onChange={(e) => setAssigneeEmail(e.target.value)}
-                  className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none"
-                >
+                  className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none" name="tasksboardmodal-select-2" id={`${a11yId}-tasksboardmodal-select-2`}>
                   <option value="">{isAr ? "غير مُعيّن" : "Unassigned"}</option>
                   {members.map((m) => (
                     <option key={m.email} value={m.email}>
@@ -852,8 +852,7 @@ const loadRemoteTasks = async () => {
                   value={assigneeEmail}
                   onChange={(e) => setAssigneeEmail(e.target.value)}
                   placeholder={isAr ? "بريد المسؤول (اختياري)" : "Assignee email (optional)"}
-                  className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none"
-                />
+                  className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none" name="tasksboardmodal-input-3" id={`${a11yId}-tasksboardmodal-input-3`} />
               )}
             </div>
 
@@ -862,15 +861,13 @@ const loadRemoteTasks = async () => {
               onChange={(e) => setDescription(e.target.value)}
               rows={2}
               placeholder={isAr ? "تفاصيل الإجراء، الموقع، أو تعليمات السلامة..." : "Action details, location, or safety instructions..."}
-              className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none"
-            />
+              className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none" name="tasksboardmodal-textarea-4" id={`${a11yId}-tasksboardmodal-textarea-4`} />
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-4">
               <select
                 value={priority}
                 onChange={(e) => setPriority(e.target.value as TaskPriority)}
-                className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none"
-              >
+                className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none" name="tasksboardmodal-select-5" id={`${a11yId}-tasksboardmodal-select-5`}>
                 <option value="Low">{isAr ? "أولوية منخفضة" : "Low Priority"}</option>
                 <option value="Medium">{isAr ? "أولوية متوسطة" : "Medium Priority"}</option>
                 <option value="High">{isAr ? "أولوية عالية" : "High Priority"}</option>
@@ -881,8 +878,7 @@ const loadRemoteTasks = async () => {
                 type="date"
                 value={dueDate}
                 onChange={(e) => setDueDate(e.target.value)}
-                className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none"
-              />
+                className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none" name="tasksboardmodal-input-6" id={`${a11yId}-tasksboardmodal-input-6`} />
 
               <div className="flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5">
                 <span className="text-[11px] text-slate-400">{isAr ? "من" : "From"}</span>
@@ -890,8 +886,7 @@ const loadRemoteTasks = async () => {
                   type="time"
                   value={startTime}
                   onChange={(e) => setStartTime(e.target.value)}
-                  className="w-full bg-transparent text-xs text-white focus:outline-none"
-                />
+                  className="w-full bg-transparent text-xs text-white focus:outline-none" name="tasksboardmodal-input-7" id={`${a11yId}-tasksboardmodal-input-7`} />
               </div>
 
               <div className="flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5">
@@ -900,8 +895,7 @@ const loadRemoteTasks = async () => {
                   type="time"
                   value={endTime}
                   onChange={(e) => setEndTime(e.target.value)}
-                  className="w-full bg-transparent text-xs text-white focus:border-emerald-500 focus:outline-none"
-                />
+                  className="w-full bg-transparent text-xs text-white focus:border-emerald-500 focus:outline-none" name="tasksboardmodal-input-8" id={`${a11yId}-tasksboardmodal-input-8`} />
               </div>
             </div>
 
@@ -924,8 +918,7 @@ const loadRemoteTasks = async () => {
                     }
                   }}
                   placeholder={isAr ? "أضف خطوة فرعية..." : "Add sub-task step..."}
-                  className="flex-1 rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none"
-                />
+                  className="flex-1 rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none" name="tasksboardmodal-input-9" id={`${a11yId}-tasksboardmodal-input-9`} />
                 <button
                   type="button"
                   onClick={handleAddDraftSubTask}
@@ -960,7 +953,7 @@ const loadRemoteTasks = async () => {
               <label className="flex cursor-pointer items-center gap-2 text-xs text-slate-300 hover:text-white">
                 <Paperclip className="h-4 w-4 text-slate-400" />
                 <span>{attachment ? attachment.name : (isAr ? 'إرفاق ملف (الحد الأقصى 2 ميجا)' : 'Attach file (max 2MB)')}</span>
-                <input type="file" onChange={handleFileChange} className="hidden field-control" />
+                <input type="file" onChange={handleFileChange} className="hidden field-control" name="tasksboardmodal-input-10" id={`${a11yId}-tasksboardmodal-input-10`} />
               </label>
 
               <button
@@ -1001,8 +994,7 @@ const loadRemoteTasks = async () => {
                 onChange={(e) => setProofNoteInput(e.target.value)}
                 rows={2}
                 placeholder={isAr ? "صف ما تم إنجازه أو التحقق منه في الموقع..." : "Describe what was completed or verified on site..."}
-                className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none"
-              />
+                className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none" name="tasksboardmodal-textarea-11" id={`${a11yId}-tasksboardmodal-textarea-11`} />
 
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <label className="flex cursor-pointer items-center gap-2 text-xs text-slate-300 hover:text-white">
@@ -1012,7 +1004,7 @@ const loadRemoteTasks = async () => {
                       ? `Proof: ${proofAttachmentInput.name}`
                       : 'Attach completion photo/document (optional if note provided)'}
                   </span>
-                  <input type="file" onChange={handleProofFileChange} className="hidden field-control" />
+                  <input type="file" onChange={handleProofFileChange} className="hidden field-control" name="tasksboardmodal-input-12" id={`${a11yId}-tasksboardmodal-input-12`} />
                 </label>
 
                 <button
@@ -1111,8 +1103,7 @@ const loadRemoteTasks = async () => {
                                   type="checkbox"
                                   checked={Boolean(st.completed)}
                                   onChange={() => void handleToggleSubTask(task.id, st.id)}
-                                  className="h-3.5 w-3.5 rounded border-slate-600 bg-slate-900 text-emerald-500 focus:ring-emerald-500"
-                                />
+                                  className="h-3.5 w-3.5 rounded border-slate-600 bg-slate-900 text-emerald-500 focus:ring-emerald-500" name="tasksboardmodal-input-13" id={`${a11yId}-tasksboardmodal-input-13`} />
                                 <span
                                   className={
                                     st.completed ? 'text-slate-500 line-through' : 'text-slate-200'
@@ -1174,8 +1165,7 @@ const loadRemoteTasks = async () => {
                       <select
                         value={task.status}
                         onChange={(e) => void handleStatusChange(task.id, e.target.value as TaskStatus)}
-                        className="rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-white focus:border-emerald-500 focus:outline-none"
-                      >
+                        className="rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-white focus:border-emerald-500 focus:outline-none" name="tasksboardmodal-select-14" id={`${a11yId}-tasksboardmodal-select-14`}>
                         <option value="Pending">{isAr ? "قيد الانتظار" : "Pending"}</option>
                         <option value="In Progress">{isAr ? "قيد التنفيذ" : "In Progress"}</option>
                         <option value="Completed">{isAr ? "مكتملة" : "Completed"}</option>
