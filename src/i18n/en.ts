@@ -27,4 +27,17 @@ export const en: Dictionary = {
     inProgress: 'In Progress',
     closedRate: 'Closure Rate',
   },
+  nav: {
+    records: 'Records',
+    add: 'Add',
+    emergency: 'Emergency',
+    more: 'More',
+  },
+  ui: {
+    closed: 'Closed',
+    inProgress: 'In Progress',
+    addRecordTitle: 'Add New Safety Record',
+    correctiveAction: 'Corrective Action',
+    saveRecord: 'Save Record',
+  },
 };
