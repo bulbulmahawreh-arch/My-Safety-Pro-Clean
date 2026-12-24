@@ -96,7 +96,7 @@ class TabErrorBoundary extends Component<
 }
 
 export default function HomePage() {
-  const { t, dir } = useLanguage();
+  const { t, dir , locale, toggleLocale } = useLanguage();
   const isAr = dir === 'rtl';
 
   const [activeTab, setActiveTab] = useState<ExtendedMenuKey | 'evacuation_plan'>('safety_risk');
@@ -337,6 +337,14 @@ export default function HomePage() {
                 </select>
               )}
             </div>
+              <button
+                type="button"
+                onClick={toggleLocale}
+                aria-label={isAr ? 'Switch to English' : '\u0627\u0644\u062a\u0628\u062f\u064a\u0644 \u0625\u0644\u0649 \u0627\u0644\u0639\u0631\u0628\u064a\u0629'}
+                className="inline-flex shrink-0 items-center rounded-xl border border-cyan-300 bg-white px-3 py-1.5 text-xs font-bold text-cyan-950 whitespace-nowrap hover:bg-cyan-50"
+              >
+                {isAr ? 'EN' : '\u0639\u0631\u0628\u064a'}
+              </button>
 
             <nav className="mt-3 flex min-w-0 max-w-full flex-nowrap items-center gap-2 overflow-x-auto scroll-px-2 px-2 pb-1">
               {navItems.map((item) => {
