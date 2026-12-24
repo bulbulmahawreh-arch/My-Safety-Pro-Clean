@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 import { OneHandSafetyBar } from "../components/OneHandSafetyBar";
 import MobileOneHandedShell, {
   type MobileNavItem,
@@ -61,6 +61,24 @@ import type {
 import { asArray, extractClinicLogs, extractSafetyRecords, normalizeWorkspaceSnapshotRows } from "@/core/workspaceNormalizers";
 
 type ExtendedMenuKey = MainMenuKey | 'ready_forms';
+
+function formatTaskStatusAr(status: unknown): string {
+  const raw = String(status ?? '').trim();
+  if (!raw) return 'مفتوح';
+  const key = raw.toLowerCase();
+  if (key === 'open' || raw === 'مفتوح') return 'مفتوح';
+  if (key === 'in_progress' || key === 'in progress' || raw === 'قيد المعالجة') return 'قيد المعالجة';
+  if (key === 'closed' || raw === 'مغلق') return 'مغلق';
+  if (key === 'active' || raw === 'نشط' || raw === 'معتمد') return 'معتمد';
+  return raw;
+}
+
+function formatTaskZoneAr(zone: unknown): string {
+  const raw = String(zone ?? '').trim();
+  if (!raw) return 'عام';
+  if (raw.toLowerCase() === 'general') return 'عام';
+  return raw;
+}
 
 class TabErrorBoundary extends Component<
   { children: ReactNode; tabName: string },
@@ -324,10 +342,20 @@ export default function HomePage() {
   const openSafetyCount = useMemo(
     () =>
       (Array.isArray(safetyRecords) ? safetyRecords : []).filter((r: any) =>
-        ['open', 'in_progress', 'in progress'].includes(String(r?.status ?? '').toLowerCase())
+        ['open', 'in_progress', 'in progress', 'مفتوح', 'قيد المعالجة'].includes(
+          String(r?.status ?? '').toLowerCase()
+        )
       ).length,
     [safetyRecords]
   );
+
+  const activePermitsCount = useMemo(() => {
+    const list = Array.isArray(permits) ? permits : [];
+    const activeOnes = list.filter(
+      (p: any) => !['closed', 'cancelled', 'canceled', 'مغلق', 'ملغى'].includes(String(p?.status ?? '').toLowerCase())
+    );
+    return activeOnes.length > 0 ? activeOnes.length : list.length;
+  }, [permits]);
 
   const filteredMobileSafetyRecords = useMemo(() => {
     const q = mobileSearch.trim().toLowerCase();
@@ -343,13 +371,15 @@ export default function HomePage() {
 
   const myTasksItems = useMemo<MobileTimelineItem[]>(() => {
     const openRecs = (Array.isArray(safetyRecords) ? safetyRecords : [])
-      .filter((r: any) => String(r?.status ?? '').toLowerCase() !== 'closed')
+      .filter((r: any) => !['closed', 'مغلق'].includes(String(r?.status ?? '').toLowerCase()))
       .slice(0, 4)
       .map((r: any, i: number) => ({
         id: String(r?.id ?? `rec-${i}`),
-        time: r?.created_at ? new Date(r.created_at).toLocaleTimeString('ar-JO', { hour: '2-digit', minute: '2-digit' }) : '08:30',
+        time: r?.created_at
+          ? new Date(r.created_at).toLocaleTimeString('ar-JO', { hour: '2-digit', minute: '2-digit' })
+          : '08:30',
         title: String(r?.hazard_title || r?.reference_code || 'بلاغ سلامة'),
-        meta: `${r?.zone_name || 'عام'} • ${r?.status || 'Open'}`,
+        meta: `${formatTaskZoneAr(r?.zone_name)} • ${formatTaskStatusAr(r?.status)}`,
         tone: 'alert' as const,
       }));
     return openRecs;
@@ -360,14 +390,14 @@ export default function HomePage() {
       id: String(c?.id ?? `clinic-${i}`),
       time: '09:15',
       title: `زيارة عيادة • ${c?.worker_name || c?.case_type || 'فحص روتيني'}`,
-      meta: String(c?.status || 'مسجل'),
+      meta: formatTaskStatusAr(c?.status || 'مسجل'),
       tone: 'info' as const,
     }));
     const permitRows = (Array.isArray(permits) ? permits : []).slice(0, 2).map((p: any, i: number) => ({
       id: String(p?.id ?? `permit-${i}`),
       time: '08:00',
       title: `تصريح عمل • ${p?.permit_number || p?.title || 'PTW'}`,
-      meta: String(p?.zone_name || 'معتمد'),
+      meta: `${formatTaskZoneAr(p?.zone_name)} • ${formatTaskStatusAr(p?.status || 'معتمد')}`,
       tone: 'ok' as const,
     }));
     return [...permitRows, ...clinicRows];
@@ -474,11 +504,10 @@ export default function HomePage() {
 
   return (
     <>
-      {/* واجهة الموبايل واليد الواحدة */}
       <MobileOneHandedShell
         siteName={workspaces.find((w) => w.id === activeWorkspaceId)?.name || 'الشركة التجارية للمواد الأساسية - القسطل'}
         isOnline={isOnline}
-        activePermitsCount={permits.length}
+        activePermitsCount={activePermitsCount}
         siteStatusLabel={openSafetyCount > 0 ? `${openSafetyCount} مفتوح` : 'آمن'}
         shiftLabel={isAr ? 'صباحية' : 'Day Shift'}
         searchValue={mobileSearch}
@@ -490,6 +519,120 @@ export default function HomePage() {
         onEmergencyReport={() => {
           setActiveTab('clinic_emergency');
           window.dispatchEvent(new CustomEvent('safety-quick-emergency'));
+        }}
+        topShortcuts={topShortcuts}
+        moduleTiles={moduleTiles}
+        myTasks={myTasksItems}
+        orgLogs={orgLogsItems}
+        activeNav={activeMobileNav}
+        navItems={mobileNavItems}
+      >
+        {statusBanner && (
+          <div className="flex items-center justify-between rounded-xl border border-[#6ba8c2] bg-[#d6ebf5] px-3.5 py-2 text-xs font-medium text-cyan-950">
+            <span>{statusBanner}</span>
+            <button type="button" onClick={() => setStatusBanner('')} className="text-cyan-700">
+              ✕
+            </button>
+          </div>
+        )}
+        <div className="rounded-2xl border border-slate-200 bg-white p-3 shadow-2xs">
+          {renderActiveTabContent(filteredMobileSafetyRecords)}
+        </div>
+      </MobileOneHandedShell>
+
+      <main dir={isAr ? 'rtl' : 'ltr'} className="hidden min-h-screen bg-[#cfe8f3] p-4 pb-24 text-cyan-950 md:block md:p-6">
+        <div className="mx-auto max-w-7xl space-y-5">
+          <header className="min-w-0 max-w-full overflow-visible rounded-2xl border border-cyan-200 bg-white p-4 shadow-sm">
+            <div className="flex flex-col gap-3 border-b border-cyan-100 pb-4 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
+                <div className="shrink-0 rounded-xl p-1">
+                  <BrandLogo compact />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <h1 className="line-clamp-2 text-base font-bold leading-snug text-cyan-950 sm:truncate sm:text-xl">
+                    {locale === 'ar' ? 'نظام السلامة والصحة المهنية' : 'Safety & HSE Platform'}
+                  </h1>
+                  <p className="line-clamp-2 text-[11px] leading-tight text-cyan-700 sm:truncate sm:text-xs">
+                    {locale === 'ar' ? dict.appSubtitle : 'Unified light-cyan HSE workspace'}
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2">
+                {workspaces.length > 0 && (
+                  <select
+                    value={activeWorkspaceId ?? ''}
+                    onChange={(e) => setActiveWorkspaceId(e.target.value || null)}
+                    className="max-w-full shrink-0 rounded-xl border border-cyan-300 bg-cyan-50 px-3 py-2 text-xs font-medium text-cyan-950"
+                  >
+                    <option value="">{isAr ? 'الكل / غير محدد' : 'All / Unassigned'}</option>
+                    {workspaces.map((ws) => (
+                      <option key={ws.id} value={ws.id}>
+                        {ws.name}
+                      </option>
+                    ))}
+                  </select>
+                )}
+                <button
+                  type="button"
+                  onClick={toggleLocale}
+                  aria-label={locale === 'ar' ? 'Switch to English' : 'التبديل إلى العربية'}
+                  className="inline-flex shrink-0 items-center rounded-xl border border-cyan-300 bg-white px-3 py-1.5 text-xs font-bold text-cyan-950 whitespace-nowrap hover:bg-cyan-50"
+                >
+                  {locale === 'ar' ? 'EN' : 'عربي'}
+                </button>
+              </div>
+            </div>
+
+            <nav className="no-scrollbar mt-3 flex min-w-0 max-w-full flex-nowrap items-center gap-2 overflow-x-auto scroll-px-2 px-2 pb-1">
+              {navItems.map((item) => {
+                const selected = activeTab === item.key;
+                const IconComp = item.icon;
+                return (
+                  <button
+                    key={item.key}
+                    type="button"
+                    onClick={() => setActiveTab(item.key)}
+                    className={`inline-flex min-h-[2.5rem] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
+                      selected
+                        ? 'bg-[#0369a1] text-white shadow-sm shadow-cyan-200'
+                        : 'border border-[#6ba8c2] bg-[#d6ebf5] text-[#0b2e3d] hover:bg-[#bfe0ef]'
+                    }`}
+                  >
+                    {IconComp ? <IconComp className="h-5 w-5 shrink-0" /> : null}
+                    <span>{item.label}</span>
+                  </button>
+                );
+              })}
+            </nav>
+          </header>
+
+          {statusBanner && (
+            <div className="flex items-center justify-between rounded-xl border border-[#6ba8c2] bg-[#d6ebf5] px-4 py-2.5 text-xs font-medium text-cyan-950">
+              <span>{statusBanner}</span>
+              <button
+                type="button"
+                onClick={() => setStatusBanner('')}
+                className="text-cyan-700 hover:text-cyan-950"
+              >
+                ✕
+              </button>
+            </div>
+          )}
+
+          <section className="rounded-2xl border border-cyan-200 bg-white p-4 shadow-sm md:p-6">
+            {renderActiveTabContent(safetyRecords)}
+          </section>
+        </div>
+        <OneHandSafetyBar
+          activeTab={activeTab as any}
+          onSelectTab={(tab: string) => setActiveTab(tab as any)}
+          openCount={openSafetyCount}
+        />
+      </main>
+    </>
+  );
+}gency'));
         }}
         topShortcuts={topShortcuts}
         moduleTiles={moduleTiles}
