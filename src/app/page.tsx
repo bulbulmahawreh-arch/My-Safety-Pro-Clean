@@ -318,7 +318,7 @@ export default function HomePage() {
                 </div>
                 <div className="min-w-0 flex-1">
               <h1 className="line-clamp-2 text-base font-bold leading-snug text-cyan-950 sm:truncate sm:text-xl">{locale === 'ar' ? '\u0646\u0638\u0627\u0645 \u0627\u0644\u0633\u0644\u0627\u0645\u0629 \u0648\u0627\u0644\u0635\u062d\u0629 \u0627\u0644\u0645\u0647\u0646\u064a\u0629' : 'Safety & HSE Platform'}</h1>
-              <p className="line-clamp-2 text-[11px] leading-tight text-cyan-700 sm:truncate sm:text-xs">{locale === 'ar' ? '\u0645\u0646\u0635\u0629 \u0645\u0648\u062d\u062f\u0629 \u0644\u0625\u062f\u0627\u0631\u0629 \u0627\u0644\u0633\u0644\u0627\u0645\u0629 \u0648\u062744\u0644\u0645\u0648\u0642\u0639' : 'Unified light-cyan HSE workspace'}</p>
+              <p className="line-clamp-2 text-[11px] leading-tight text-cyan-700 sm:truncate sm:text-xs">{locale === 'ar' ? dict.appSubtitle : 'Unified light-cyan HSE workspace'}</p>
                 </div>
               </div>
 
@@ -346,7 +346,7 @@ export default function HomePage() {
                 {locale === 'ar' ? 'EN' : 'عربي'}
               </button>
 
-            <nav className="mt-3 flex min-w-0 max-w-full flex-nowrap items-center gap-2 overflow-x-auto scroll-px-2 px-2 pb-1">
+            <nav className="no-scrollbar mt-3 flex min-w-0 max-w-full flex-nowrap items-center gap-2 overflow-x-auto scroll-px-2 px-2 pb-1">
               {navItems.map((item) => {
                 const selected = activeTab === item.key;
                 return (
@@ -459,6 +459,7 @@ export default function HomePage() {
     </main>
   );
 }
+
 
 
 

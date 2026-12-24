@@ -1,4 +1,4 @@
-@tailwind base;
+﻿@tailwind base;
 @tailwind components;
 @tailwind utilities;
 
@@ -313,4 +313,13 @@ button[type="submit"]:hover,
   border: 2px solid var(--msp-border);
   box-shadow: var(--msp-shadow-dialog);
   color: var(--msp-ink);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
