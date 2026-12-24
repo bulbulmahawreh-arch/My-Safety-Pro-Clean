@@ -1,3 +1,4 @@
+import { useLanguage } from '@/i18n/LanguageContext';
 'use client';
 import { AlertTriangle } from 'lucide-react';
 
