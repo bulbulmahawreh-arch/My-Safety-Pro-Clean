@@ -1,17 +1,17 @@
-﻿import type { Dictionary } from './ar';
+import type { Dictionary } from './ar';
 
 export const en: Dictionary = {
   appTitle: 'My Safety Pro',
-  appSubtitle: 'Occupational Health, Safety, Risk Analysis & Ready Forms System',
-  switchLangLabel: 'العربية',
+  appSubtitle: 'Unified light-cyan HSE workspace',
+  switchLangLabel: '\u0639\u0631\u0628\u064a',
   tabs: {
-    safety: '1. Safety & Hazards',
+    safety: '1. Safety & Risk',
     clinic: '2. Clinic & Emergency',
     permits: '3. Permits & Equipment',
     training: '4. Training & Awareness',
-    risk: '5. Risk Analysis',
-    forms: '6. Ready Forms',
-    settings: 'Site Settings',
+    risk: '5. Risk Assessment',
+    forms: '6. Forms & Records',
+    settings: 'Settings & Sites',
   },
   common: {
     close: 'Close',
@@ -23,8 +23,8 @@ export const en: Dictionary = {
   },
   stats: {
     openOverdue: 'Open / Overdue',
-    overdueCount: 'overdue',
+    overdueCount: 'Overdue',
     inProgress: 'In Progress',
-    closedRate: 'Closed / Completion Rate',
+    closedRate: 'Closure Rate',
   },
 };

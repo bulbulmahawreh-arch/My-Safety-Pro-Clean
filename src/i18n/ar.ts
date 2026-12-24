@@ -1,15 +1,15 @@
-﻿export const ar = {
+export const ar = {
   appTitle: 'My Safety Pro',
-  appSubtitle: 'نظام إدارة السلامة المهنية وتحليل المخاطر والنماذج الجاهزة',
-  switchLangLabel: 'English',
+  appSubtitle: 'منصة موحدة لإدارة السلامة والمخاطر والموقع',
+  switchLangLabel: 'EN',
   tabs: {
     safety: '1. السلامة والمخاطر',
     clinic: '2. العيادة والطوارئ',
     permits: '3. التصاريح والمعدات',
     training: '4. التدريب والتوعية',
     risk: '5. تحليل المخاطر',
-    forms: '6. النماذج الجاهزة',
-    settings: 'إعدادات المواقع',
+    forms: '6. النماذج والسجلات',
+    settings: 'الإعدادات والمواقع',
   },
   common: {
     close: 'إغلاق',
@@ -20,10 +20,10 @@
     deletedSuccess: 'تم الحذف بنجاح.',
   },
   stats: {
-    openOverdue: 'مفتوحة / متأخرة',
+    openOverdue: 'مفتوح / متأخر',
     overdueCount: 'متأخر',
-    inProgress: 'قيد المعالجة',
-    closedRate: 'مغلقة / نسبة الإغلاق',
+    inProgress: 'قيد العمل',
+    closedRate: 'نسبة الإغلاق',
   },
 };
 
