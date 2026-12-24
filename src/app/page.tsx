@@ -96,7 +96,7 @@ class TabErrorBoundary extends Component<
 }
 
 export default function HomePage() {
-  const { t, dir , locale, toggleLocale } = useLanguage();
+  const { t, dir, locale, toggleLocale, dict } = useLanguage();
   const isAr = dir === 'rtl';
 
   const [activeTab, setActiveTab] = useState<ExtendedMenuKey | 'evacuation_plan'>('safety_risk');
@@ -295,15 +295,15 @@ export default function HomePage() {
   };
 
   const navItems: { key: ExtendedMenuKey | 'evacuation_plan'; label: string; icon: any }[] = [
-  { key: 'safety_risk', label: isAr ? 'سجل المخاطر والتفتيش' : 'Safety Risk & Inspection', icon: ShieldAlert },
-  { key: 'clinic_emergency', label: isAr ? 'العيادة والطوارئ' : 'Clinic & Emergency', icon: Siren },
-  { key: 'evacuation_plan', label: isAr ? 'خطة الإخلاء والطوارئ' : 'Evacuation Plan', icon: BellRing },
-  { key: 'permits_equipment', label: isAr ? 'التصاريح والمعدات' : 'Permits & Equipment', icon: Flame },
-  { key: 'training_awareness', label: isAr ? 'التدريب والتوعية' : 'Training & Awareness', icon: GraduationCap },
-  { key: 'risk_analysis', label: isAr ? 'تحليل المخاطر' : 'Risk Analysis', icon: BarChart3 },
-  { key: 'ready_forms', label: isAr ? 'النماذج الجاهزة' : 'Ready Forms', icon: FileCheck },
-  { key: 'settings_zones', label: isAr ? 'الإعدادات والمناطق' : 'Settings & Zones', icon: Settings },
-];
+    { key: 'safety_risk', label: (locale === 'ar' ? 'سجل المخاطر والتفتيش' : 'Safety Risk & Inspection'), icon: ShieldAlert },
+    { key: 'clinic_emergency', label: (locale === 'ar' ? 'العيادة والطوارئ' : 'Clinic & Emergency'), icon: Siren },
+    { key: 'evacuation_plan', label: (locale === 'ar' ? 'خطة الإخلاء والطوارئ' : 'Evacuation Plan'), icon: BellRing },
+    { key: 'permits_equipment', label: (locale === 'ar' ? 'التصاريح والمعدات' : 'Permits & Equipment'), icon: Flame },
+    { key: 'training_awareness', label: (locale === 'ar' ? 'التدريب والتوعية' : 'Training & Awareness'), icon: GraduationCap },
+    { key: 'risk_analysis', label: (locale === 'ar' ? 'تحليل المخاطر' : 'Risk Analysis'), icon: BarChart3 },
+    { key: 'ready_forms', label: (locale === 'ar' ? 'النماذج الجاهزة' : 'Ready Forms'), icon: FileCheck },
+    { key: 'settings_zones', label: (locale === 'ar' ? 'الإعدادات والمناطق' : 'Settings & Zones'), icon: Settings },
+  ];
 
   const activeNavLabel = navItems.find((n) => n.key === activeTab)?.label ?? '';
 
@@ -317,8 +317,8 @@ export default function HomePage() {
                   <BrandLogo compact />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <h1 className="line-clamp-2 text-base font-bold leading-snug text-cyan-950 sm:truncate sm:text-xl">{isAr ? '\u0646\u0638\u0627\u0645 \u0627\u0644\u0633\u0644\u0627\u0645\u0629 \u0648\u0627\u0644\u0635\u062d\u0629 \u0627\u0644\u0645\u0647\u0646\u064a\u0629' : 'Safety & HSE Platform'}</h1>
-                  <p className="line-clamp-2 text-[11px] leading-tight text-cyan-700 sm:truncate sm:text-xs">{isAr ? '\u0645\u0646\u0635\u0629 \u0645\u0648\u062d\u062f\u0629 \u0644\u0625\u062f\u0627\u0631\u0629 \u0627\u0644\u0633\u0644\u0627\u0645\u0629 \u0648\u0627\u0644\u0645\u0648\u0642\u0639' : 'Unified light-cyan HSE workspace'}</p>
+              <h1 className="line-clamp-2 text-base font-bold leading-snug text-cyan-950 sm:truncate sm:text-xl">{locale === 'ar' ? '\u0646\u0638\u0627\u0645 \u0627\u0644\u0633\u0644\u0627\u0645\u0629 \u0648\u0627\u0644\u0635\u062d\u0629 \u0627\u0644\u0645\u0647\u0646\u064a\u0629' : 'Safety & HSE Platform'}</h1>
+              <p className="line-clamp-2 text-[11px] leading-tight text-cyan-700 sm:truncate sm:text-xs">{locale === 'ar' ? '\u0645\u0646\u0635\u0629 \u0645\u0648\u062d\u062f\u0629 \u0644\u0625\u062f\u0627\u0631\u0629 \u0627\u0644\u0633\u0644\u0627\u0645\u0629 \u0648\u062744\u0644\u0645\u0648\u0642\u0639' : 'Unified light-cyan HSE workspace'}</p>
                 </div>
               </div>
 
@@ -340,10 +340,10 @@ export default function HomePage() {
               <button
                 type="button"
                 onClick={toggleLocale}
-                aria-label={isAr ? 'Switch to English' : '\u0627\u0644\u062a\u0628\u062f\u064a\u0644 \u0625\u0644\u0649 \u0627\u0644\u0639\u0631\u0628\u064a\u0629'}
+                aria-label={locale === 'ar' ? 'Switch to English' : 'التبديل إلى العربية'}
                 className="inline-flex shrink-0 items-center rounded-xl border border-cyan-300 bg-white px-3 py-1.5 text-xs font-bold text-cyan-950 whitespace-nowrap hover:bg-cyan-50"
               >
-                {isAr ? 'EN' : '\u0639\u0631\u0628\u064a'}
+                {locale === 'ar' ? 'EN' : 'عربي'}
               </button>
 
             <nav className="mt-3 flex min-w-0 max-w-full flex-nowrap items-center gap-2 overflow-x-auto scroll-px-2 px-2 pb-1">
@@ -387,7 +387,7 @@ export default function HomePage() {
         <section className="rounded-2xl border border-cyan-200 bg-white p-4 shadow-sm md:p-6">
           <TabErrorBoundary tabName={activeNavLabel}>
             <MobileFieldHome
-  openCount={(Array.isArray(safetyRecords) ? safetyRecords.filter((r: any) => r?.status === 'open' || r?.status === 'Open' || r?.status === '\u0645\u0641\u062a\u0648\u062d').length : 0)}
+  openCount={(Array.isArray(safetyRecords) ? safetyRecords.filter((r: any) => r?.status === 'open' || r?.status === 'Open' || String(r?.status ?? '').toLowerCase() === 'open').length : 0)}
   permitsCount={(Array.isArray(permits) ? permits.length : 0)}
   onSelectTab={(tab: string) => setActiveTab(tab as any)}
   onQuickHazard={() => setActiveTab('safety_risk' as any)}
@@ -455,7 +455,7 @@ export default function HomePage() {
           </TabErrorBoundary>
         </section>
       </div>
-      <OneHandSafetyBar activeTab={activeTab as any} onSelectTab={(t: string) => setActiveTab(t as any)} openCount={typeof safetyRecords !== 'undefined' && Array.isArray(safetyRecords) ? safetyRecords.filter((r: any) => r?.status === 'open' || r?.status === '\u0645\u0641\u062a\u0648\u062d').length : 0} />
+      <OneHandSafetyBar activeTab={activeTab as any} onSelectTab={(t: string) => setActiveTab(t as any)} openCount={typeof safetyRecords !== 'undefined' && Array.isArray(safetyRecords) ? safetyRecords.filter((r: any) => r?.status === 'open' || String(r?.status ?? '').toLowerCase() === 'open').length : 0} />
     </main>
   );
 }
