@@ -34,8 +34,16 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     localStorage.setItem("msp_locale", locale);
   }, [locale]);
 
-  const setLocale = (lang: Locale) => setLocaleState(lang);
-  const toggleLocale = () => setLocaleState((prev) => (prev === "ar" ? "en" : "ar"));
+  const applyLocale = (next: Locale) => {
+    setLocaleState(next);
+    try {
+      localStorage.setItem("msp_locale", next);
+      document.documentElement.lang = next;
+      document.documentElement.dir = next === "ar" ? "rtl" : "ltr";
+    } catch {}
+  };
+  const setLocale = (lang: Locale) => applyLocale(lang);
+  const toggleLocale = () => applyLocale(locale === "ar" ? "en" : "ar");
 
   const value: LanguageContextType = {
     locale,
