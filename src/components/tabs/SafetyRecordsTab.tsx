@@ -381,14 +381,14 @@ export function SafetyRecordsTab({
         <table className="w-full min-w-[600px] text-start text-sm text-cyan-950">
           <thead className="border-b border-cyan-200 bg-cyan-100 text-cyan-950">
             <tr>
-              <th className="p-3.5 font-semibold">الرمز</th>
-              <th className="p-3.5 font-semibold">المنطقة</th>
-              <th className="p-3.5 font-semibold">المخاطرة</th>
-              <th className="p-3.5 font-semibold">الخطورة</th>
-              <th className="p-3.5 font-semibold">الحالة</th>
-              <th className="p-3.5 font-semibold">الإجراء التصحيحي</th>
-              <th className="p-3.5 font-semibold">التاريخ</th>
-              <th data-col="actions" className="px-3 py-2.5 text-right font-semibold">
+              <th className="p-3.5 font-semibold whitespace-nowrap">الرمز</th>
+              <th className="p-3.5 font-semibold whitespace-nowrap">المنطقة</th>
+              <th className="p-3.5 font-semibold whitespace-nowrap">المخاطرة</th>
+              <th className="p-3.5 font-semibold whitespace-nowrap">الخطورة</th>
+              <th className="p-3.5 font-semibold whitespace-nowrap">الحالة</th>
+              <th className="p-3.5 font-semibold whitespace-nowrap">الإجراء التصحيحي</th>
+              <th className="p-3.5 font-semibold whitespace-nowrap">التاريخ</th>
+              <th data-col="actions" className="px-3 py-2.5 text-right font-semibold whitespace-nowrap">
                 إجراءات
               </th>
             </tr>
