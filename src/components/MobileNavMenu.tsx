@@ -55,9 +55,7 @@ export default function MobileNavMenu({
                 type="button"
                 onClick={() => setDrawerOpen(false)}
                 className="rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700"
-              >
-                إغلاق
-              </button>
+              >{dict.mobileNav?.more ?? (dir === 'rtl' ? '\u0627\u0644\u0645\u0632\u064a\u062f' : 'More')}</button>
             </div>
 
             {(onOpenQr || onOpenTasks || onOpenPermits || onOpenReports) && (
