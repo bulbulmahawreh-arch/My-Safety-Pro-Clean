@@ -1,6 +1,6 @@
-import * as XLSX from "xlsx";
+﻿import * as XLSX from "xlsx";
 import type { ExportDocument } from "@/types/export";
-import { buildSafeFileName, sanitizeText, validateExportDocument } from "./shared";
+import { buildSafeFileName, sanitizeText, validateExportDocument } from "./validate";
 
 function calcLines(text: string, width: number): number {
   const safe = String(text ?? "");
@@ -106,3 +106,4 @@ export function exportDocumentToXlsx(
 
   XLSX.writeFile(wb, buildSafeFileName(baseName, "xlsx"));
 }
+
