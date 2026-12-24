@@ -263,9 +263,9 @@ export function MobileOneHandedShell({
       {/* شريط التنقل السفلي الثابت لليد الواحدة */}
       <nav
         aria-label="التنقل السفلي"
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 px-2 pt-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] backdrop-blur"
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 px-1.5 pt-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] backdrop-blur"
       >
-        <div className="grid grid-cols-5 items-stretch gap-1">
+        <div className="grid grid-cols-5 items-center gap-1">
           {navItems.slice(0, 5).map((item) => {
             const isActive = activeNav === item.id;
             return (
@@ -273,13 +273,13 @@ export function MobileOneHandedShell({
                 key={item.id}
                 type="button"
                 onClick={item.onClick}
-                className={`flex h-12 w-full min-w-0 items-center justify-center rounded-xl px-1 text-[11px] font-semibold leading-none whitespace-nowrap transition ${
+                className={`flex h-12 w-full min-w-0 items-center justify-center overflow-hidden rounded-xl px-1 text-[10.5px] font-semibold leading-none tracking-tight whitespace-nowrap transition ${
                   isActive
-                    ? 'bg-orange-50 text-orange-600 ring-1 ring-orange-200'
+                    ? 'bg-orange-50 text-orange-600 ring-1 ring-inset ring-orange-200'
                     : 'text-slate-600 hover:bg-slate-50'
                 }`}
               >
-                <span className="truncate">{item.label}</span>
+                <span className="block w-full truncate text-center">{item.label}</span>
               </button>
             );
           })}
