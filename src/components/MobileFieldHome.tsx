@@ -74,7 +74,7 @@ export function MobileFieldHome({
           <div>
             <p className="text-xs font-medium text-amber-100/90">لوحة السلامة والموقع</p>
             <div className="mt-1 flex items-baseline gap-2">
-              <span className="text-3xl font-extrabold leading-none">{activePermitsCount}</span>
+              <span className="text-3xl font-extrabold leading-normal pb-1">{activePermitsCount}</span>
               <span className="text-sm font-semibold text-white/95">تصاريح نشطة</span>
             </div>
           </div>
