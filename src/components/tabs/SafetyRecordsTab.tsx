@@ -75,7 +75,7 @@ const CHIP_TO_STATUS: Record<string, SafetyStatus> = {
 };
 
 const fieldClass =
-  'rounded-xl border border-cyan-200 bg-[#f4fdff] px-3.5 py-2.5 text-sm text-cyan-950 placeholder:text-cyan-700/70 focus:border-cyan-600 focus:bg-white focus:outline-none';
+  'w-full rounded-xl border border-cyan-200 bg-[#f4fdff] px-3.5 py-2.5 text-sm text-cyan-950 placeholder:text-cyan-700/70 focus:border-cyan-600 focus:bg-white focus:outline-none';
 
 export function SafetyRecordsTab({
   records,
@@ -85,7 +85,8 @@ export function SafetyRecordsTab({
   onRefresh,
   isLoading = false,
 }: SafetyRecordsTabProps) {
-  const { locale } = useLanguage(); const isAr = locale !== "en";
+  const { locale } = useLanguage();
+  const isAr = locale !== 'en';
   const safeRecords = useMemo<SafetyRecordItem[]>(
     () => (Array.isArray(records) ? records.filter(Boolean) : []),
     [records]
@@ -104,15 +105,16 @@ export function SafetyRecordsTab({
 
   const [submitting, setSubmitting] = useState(false);
   const [feedback, setFeedback] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
-  const [, setOrgUnits] = useState<OrgUnitRecord[]>([]);
+  const [, setOrgUnits] = useState<OrgUnitRecord[]>(() => {
+    try {
+      return JSON.parse(localStorage.getItem('safety_org_units_cache_v1') || '[]');
+    } catch {
+      return [];
+    }
+  });
   const [selectedUnitId] = useState<string>('');
 
   useEffect(() => {
-    try {
-      const cached = JSON.parse(localStorage.getItem('safety_org_units_cache_v1') || '[]');
-      if (Array.isArray(cached) && cached.length) setOrgUnits(cached);
-    } catch {}
-
     fetchOrgUnits()
       .then((units) => {
         setOrgUnits(units);
@@ -152,12 +154,30 @@ export function SafetyRecordsTab({
     });
   }, [safeRecords, searchTerm, statusFilter, severityFilter]);
 
+  function dispatchStatusChange(recId: string, nextStatus: string) {
+    if (!recId || typeof window === 'undefined') return;
+    window.dispatchEvent(
+      new CustomEvent('safety-record-status-change', {
+        detail: { id: recId, status: nextStatus },
+      })
+    );
+  }
+
+  function dispatchDelete(recId: string) {
+    if (!recId || typeof window === 'undefined') return;
+    window.dispatchEvent(
+      new CustomEvent('safety-record-delete', {
+        detail: { id: recId },
+      })
+    );
+  }
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setFeedback(null);
     const cleanHazard = hazardTitle.trim();
     if (!cleanHazard) {
-      setFeedback({ type: 'error', text: isAr ? 'يرجى إدخال عنوان المخاطرة.' : 'Please enter a hazard title.' });
+      setFeedback({ type: 'error', text: isAr ? 'يرجى إدخال عنوان المخاطرة.' : 'Hazard title is required.' });
       return;
     }
 
@@ -190,25 +210,28 @@ export function SafetyRecordsTab({
       setFeedback({ type: 'success', text: isAr ? 'تم حفظ السجل بنجاح.' : 'Saved successfully.' });
       if (onRefresh) await onRefresh();
     } catch (err) {
-      setFeedback({ type: 'error', text: err instanceof Error ? err.message : (isAr ? 'تعذر حفظ السجل.' : 'Failed to save record.') });
+      setFeedback({
+        type: 'error',
+        text: err instanceof Error ? err.message : isAr ? 'تعذر حفظ السجل.' : 'Failed to save record.',
+      });
     } finally {
       setSubmitting(false);
     }
   }
 
   return (
-    <div className="space-y-6 text-cyan-950 pb-24" dir={isAr ? "rtl" : "ltr"}>
-      <div className="grid grid-cols-2 gap-3 pb-6 md:grid-cols-4">
+    <div className="space-y-6 pb-24 text-cyan-950" dir={isAr ? 'rtl' : 'ltr'}>
+      <div className="grid grid-cols-2 gap-3 pb-2 md:grid-cols-4">
         <div className="rounded-xl border border-cyan-200 bg-cyan-50 p-4">
           <div className="text-xs font-medium text-cyan-800">{isAr ? 'إجمالي السجلات' : 'Total Records'}</div>
           <div className="mt-1 text-2xl font-bold text-cyan-950">{stats.total}</div>
         </div>
         <div className="rounded-xl border border-amber-200 bg-amber-50 p-4">
-          <div className="text-xs font-medium text-amber-800">{isAr ? '\u0645\u0641\u062a\u0648\u062d' : 'Open'}</div>
+          <div className="text-xs font-medium text-amber-800">{isAr ? 'مفتوح' : 'Open'}</div>
           <div className="mt-1 text-2xl font-bold text-amber-900">{stats.open}</div>
         </div>
         <div className="rounded-xl border border-teal-200 bg-teal-50 p-4">
-          <div className="text-xs font-medium text-teal-800">{isAr ? '\u0642\u064a\u062f \u0627\u0644\u0645\u0639\u0627\u0644\u062c\u0629' : 'In Progress'}</div>
+          <div className="text-xs font-medium text-teal-800">{isAr ? 'قيد المعالجة' : 'In Progress'}</div>
           <div className="mt-1 text-2xl font-bold text-teal-900">{stats.inProgress}</div>
         </div>
         <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4">
@@ -285,10 +308,10 @@ export function SafetyRecordsTab({
             onChange={(e) => setSeverity(e.target.value as SafetySeverity)}
             className={fieldClass}
           >
-            <option value="Low">{isAr ? '\u0645\u0646\u062e\u0641\u0636' : 'Low'}</option>
-            <option value="Medium">{isAr ? '\u0645\u062a\u0648\u0633\u0637' : 'Medium'}</option>
-            <option value="High">{isAr ? '\u0639\u0627\u0644\u064a' : 'High'}</option>
-            <option value="Critical">{isAr ? '\u062d\u0631\u062c' : 'Critical'}</option>
+            <option value="Low">{isAr ? 'منخفض' : 'Low'}</option>
+            <option value="Medium">{isAr ? 'متوسط' : 'Medium'}</option>
+            <option value="High">{isAr ? 'عالي' : 'High'}</option>
+            <option value="Critical">{isAr ? 'حرج' : 'Critical'}</option>
           </select>
 
           <select
@@ -299,9 +322,9 @@ export function SafetyRecordsTab({
             onChange={(e) => setStatus(e.target.value as SafetyStatus)}
             className={fieldClass}
           >
-            <option value="Open">{isAr ? '\u0645\u0641\u062a\u0648\u062d' : 'Open'}</option>
-            <option value="In Progress">{isAr ? '\u0642\u064a\u062f \u0627\u0644\u0645\u0639\u0627\u0644\u062c\u0629' : 'In Progress'}</option>
-            <option value="Closed">{isAr ? '\u0645\u063a\u0644\u0642' : 'Closed'}</option>
+            <option value="Open">{isAr ? 'مفتوح' : 'Open'}</option>
+            <option value="In Progress">{isAr ? 'قيد المعالجة' : 'In Progress'}</option>
+            <option value="Closed">{isAr ? 'مغلق' : 'Closed'}</option>
           </select>
 
           <input
@@ -337,7 +360,7 @@ export function SafetyRecordsTab({
         </button>
       </form>
 
-      <div className="flex flex-wrap gap-3">
+      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
         <input
           id="records-search"
           name="recordsSearch"
@@ -346,7 +369,7 @@ export function SafetyRecordsTab({
           placeholder="بحث بالرمز أو المنطقة أو المخاطرة..."
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          className={`min-w-[220px] flex-1 ${fieldClass}`}
+          className={`min-w-0 flex-1 sm:min-w-[220px] ${fieldClass}`}
         />
         <select
           id="records-status-filter"
@@ -354,123 +377,4 @@ export function SafetyRecordsTab({
           aria-label="تصفية حسب الحالة"
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
-          className={fieldClass}
-        >
-          <option value="ALL">كل الحالات</option>
-          <option value="Open">{isAr ? '\u0645\u0641\u062a\u0648\u062d' : 'Open'}</option>
-          <option value="In Progress">{isAr ? '\u0642\u064a\u062f \u0627\u0644\u0645\u0639\u0627\u0644\u062c\u0629' : 'In Progress'}</option>
-          <option value="Closed">{isAr ? '\u0645\u063a\u0644\u0642' : 'Closed'}</option>
-        </select>
-        <select
-          id="records-severity-filter"
-          name="recordsSeverityFilter"
-          aria-label="تصفية حسب درجة الخطورة"
-          value={severityFilter}
-          onChange={(e) => setSeverityFilter(e.target.value)}
-          className={fieldClass}
-        >
-          <option value="ALL">كل الدرجات</option>
-          <option value="Low">{isAr ? '\u0645\u0646\u062e\u0641\u0636' : 'Low'}</option>
-          <option value="Medium">{isAr ? '\u0645\u062a\u0648\u0633\u0637' : 'Medium'}</option>
-          <option value="High">{isAr ? '\u0639\u0627\u0644\u064a' : 'High'}</option>
-          <option value="Critical">{isAr ? '\u062d\u0631\u062c' : 'Critical'}</option>
-        </select>
-      </div>
-
-      <div className="overflow-x-auto rounded-xl border border-cyan-200 bg-white">
-        <table className="w-full min-w-[600px] text-start text-sm text-cyan-950">
-          <thead className="border-b border-cyan-200 bg-cyan-100 text-cyan-950">
-            <tr>
-              <th className="p-3.5 font-semibold whitespace-nowrap">الرمز</th>
-              <th className="p-3.5 font-semibold whitespace-nowrap">المنطقة</th>
-              <th className="p-3.5 font-semibold whitespace-nowrap">المخاطرة</th>
-              <th className="p-3.5 font-semibold whitespace-nowrap">الخطورة</th>
-              <th className="p-3.5 font-semibold whitespace-nowrap">الحالة</th>
-              <th className="p-3.5 font-semibold whitespace-nowrap">الإجراء التصحيحي</th>
-              <th className="p-3.5 font-semibold whitespace-nowrap">التاريخ</th>
-              <th data-col="actions" className="px-3 py-2.5 text-right font-semibold whitespace-nowrap">
-                إجراءات
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {isLoading ? (
-              <tr>
-                <td colSpan={8} className="p-5 text-center text-cyan-700">
-                  جاري تحميل السجلات...
-                </td>
-              </tr>
-            ) : filteredRecords.length === 0 ? (
-              <tr>
-                <td colSpan={8} className="p-5 text-center text-cyan-700">
-                  لا توجد سجلات مطابقة.
-                </td>
-              </tr>
-            ) : (
-              filteredRecords.map((record, idx) => (
-                <tr
-                  key={record.id ?? `${getRefCode(record)}-${idx}`}
-                  className="border-b border-cyan-100 hover:bg-cyan-50/80"
-                >
-                  <td className="p-3.5 font-mono text-cyan-900">{getRefCode(record) || '-'}</td>
-                  <td className="p-3.5">{getZoneName(record) || '-'}</td>
-                  <td className="p-3.5 font-semibold text-cyan-950">{getHazardTitle(record) || '-'}</td>
-                  <td className="p-3.5">{record.severity ?? '-'}</td>
-                  <td className="p-3.5">{record.status ?? '-'}</td>
-                  <td className="p-3.5">{getCorrectiveAction(record) || '-'}</td>
-                  <td className="p-3.5 text-cyan-700">
-                    {getCreatedAt(record)
-                      ? new Date(getCreatedAt(record)).toLocaleDateString(isAr ? 'ar-JO' : 'en-US')
-                      : '-'}
-                  </td>
-                  <td data-cell="actions" className="whitespace-nowrap px-3 py-2.5">
-                    <div className="flex items-center gap-2">
-                      <select
-                        id={`record-row-status-${record.id ?? idx}`}
-                        name={`recordRowStatus_${record.id ?? idx}`}
-                        aria-label="تغيير حالة السجل"
-                        value={String((record as { status?: string }).status ?? 'Open')}
-                        onChange={(e) => {
-                          const nextStatus = e.target.value;
-                          const recId = String((record as { id?: string }).id ?? '');
-                          if (!recId || typeof window === 'undefined') return;
-                          window.dispatchEvent(
-                            new CustomEvent('safety-record-status-change', {
-                              detail: { id: recId, status: nextStatus },
-                            })
-                          );
-                        }}
-                        className="rounded-lg border border-[#6ba8c2] bg-[#f4fafd] px-2 py-1 text-xs text-[#0b2e3d]"
-                      >
-                        <option value="Open">{isAr ? '\u0645\u0641\u062a\u0648\u062d' : 'Open'}</option>
-                        <option value="In Progress">{isAr ? '\u0642\u064a\u062f \u0627\u0644\u0645\u0639\u0627\u0644\u062c\u0629' : 'In Progress'}</option>
-                        <option value="Closed">{isAr ? '\u0645\u063a\u0644\u0642' : 'Closed'}</option>
-                      </select>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          const recId = String((record as { id?: string }).id ?? '');
-                          if (!recId || typeof window === 'undefined') return;
-                          window.dispatchEvent(
-                            new CustomEvent('safety-record-delete', {
-                              detail: { id: recId },
-                            })
-                          );
-                        }}
-                        className="rounded-lg border border-rose-300 bg-rose-50 px-2.5 py-1 text-xs font-semibold text-rose-700 hover:bg-rose-100"
-                      >
-                        حذف
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-              ))
-            )}
-          </tbody>
-        </table>
-      </div>
-    </div>
-  );
-}
-
-export default SafetyRecordsTab;
+          className={`sm:w-auto ${fieldClass}`}
