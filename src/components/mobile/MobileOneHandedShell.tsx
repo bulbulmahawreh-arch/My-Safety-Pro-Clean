@@ -169,7 +169,7 @@ export function MobileOneHandedShell({
               key={item.id}
               type="button"
               onClick={item.onClick}
-              className="flex min-h-[68px] min-w-0 flex-col items-center justify-center gap-1.5 overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-1.5 text-[11px] font-semibold text-slate-800 shadow-2xs active:bg-orange-50"
+              className="flex min-h-[76px] min-w-0 flex-col items-center justify-center gap-1.5 overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-1.5 text-[11px] font-semibold text-slate-800 shadow-2xs active:bg-orange-50"
             >
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-orange-50 text-xs font-bold text-orange-600">
                 {item.badge ?? '•'}
@@ -273,7 +273,7 @@ export function MobileOneHandedShell({
                 key={item.id}
                 type="button"
                 onClick={item.onClick}
-                className={`flex h-12 w-full min-w-0 items-center justify-center overflow-hidden rounded-xl px-1 font-sans text-[11px] font-semibold leading-none tracking-normal whitespace-nowrap transition ${
+                className={`flex h-12 w-full min-w-0 items-center justify-center overflow-hidden rounded-xl px-1 font-sans text-[11px] font-semibold leading-tight tracking-normal whitespace-nowrap transition ${
                   isActive
                     ? 'bg-orange-50 text-orange-600 '
                     : 'text-slate-600 hover:bg-slate-50'
