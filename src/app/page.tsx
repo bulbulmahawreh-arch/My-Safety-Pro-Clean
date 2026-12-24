@@ -310,7 +310,7 @@ export default function HomePage() {
   return (
     <main dir={isAr ? 'rtl' : 'ltr'} className="min-h-screen bg-[#cfe8f3] p-4 pb-24 text-cyan-950 md:p-6">
       <div className="mx-auto max-w-7xl space-y-5">
-        <header className="min-w-0 max-w-full overflow-hidden rounded-2xl border border-cyan-200 bg-white p-4 shadow-sm">
+        <header className="min-w-0 max-w-full overflow-visible rounded-2xl border border-cyan-200 bg-white p-4 shadow-sm">
             <div className="flex flex-col gap-3 border-b border-cyan-100 pb-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
                 <div className="shrink-0 rounded-xl p-1">

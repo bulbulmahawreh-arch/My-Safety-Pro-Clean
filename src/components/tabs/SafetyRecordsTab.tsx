@@ -198,7 +198,7 @@ export function SafetyRecordsTab({
 
   return (
     <div className="space-y-6 text-cyan-950" dir="rtl">
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 pb-6 md:grid-cols-4">
         <div className="rounded-xl border border-cyan-200 bg-cyan-50 p-4">
           <div className="text-xs font-medium text-cyan-800">الإجمالي</div>
           <div className="mt-1 text-2xl font-bold text-cyan-950">{stats.total}</div>
