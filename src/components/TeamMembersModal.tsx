@@ -1,4 +1,5 @@
-﻿'use client';
+import { useId } from 'react';
+'use client';
 
 import React, { useEffect, useState } from 'react';
 import { X, Users, UserPlus, Trash2 } from 'lucide-react';
@@ -54,6 +55,7 @@ export default function TeamMembersModal({
   workspaceId,
   workspaceName,
 }: TeamMembersModalProps) {
+  const a11yId = useId();
   const canEdit = true;
   const effectiveWsId = workspaceId || 'default';
   const [members, setMembers] = useState<WorkspaceMember[]>([]);
@@ -170,20 +172,17 @@ const mapped: WorkspaceMember[] = data.map((row: any) => ({
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="member@company.com"
-            className="rounded-xl border border-slate-700 bg-slate-800 px-3 py-2 text-xs text-white placeholder-slate-400 focus:border-emerald-500 focus:outline-none sm:col-span-5"
-          />
+            className="rounded-xl border border-slate-700 bg-slate-800 px-3 py-2 text-xs text-white placeholder-slate-400 focus:border-emerald-500 focus:outline-none sm:col-span-5" name="teammembersmodal-input-1" id={`${a11yId}-teammembersmodal-input-1`} />
           <input
             type="text"
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
             placeholder="الاسم (اختياري)"
-            className="rounded-xl border border-slate-700 bg-slate-800 px-3 py-2 text-xs text-white placeholder-slate-400 focus:border-emerald-500 focus:outline-none sm:col-span-3"
-          />
+            className="rounded-xl border border-slate-700 bg-slate-800 px-3 py-2 text-xs text-white placeholder-slate-400 focus:border-emerald-500 focus:outline-none sm:col-span-3" name="teammembersmodal-input-2" id={`${a11yId}-teammembersmodal-input-2`} />
           <select
             value={role}
             onChange={(e) => setRole(e.target.value as MemberRole)}
-            className="rounded-xl border border-slate-700 bg-slate-800 px-2 py-2 text-xs text-white focus:border-emerald-500 focus:outline-none sm:col-span-2"
-          >
+            className="rounded-xl border border-slate-700 bg-slate-800 px-2 py-2 text-xs text-white focus:border-emerald-500 focus:outline-none sm:col-span-2" name="teammembersmodal-select-3" id={`${a11yId}-teammembersmodal-select-3`}>
             <option value="Admin">مسؤول نظام</option>
             <option value="Safety Officer">مسؤول سلامة</option>
             <option value="Member">عضو</option>

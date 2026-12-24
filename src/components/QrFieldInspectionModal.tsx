@@ -1,4 +1,5 @@
-﻿'use client';
+import { useId } from 'react';
+'use client';
 
 import React, { useEffect, useMemo, useState } from 'react';
 import {
@@ -161,6 +162,7 @@ export default function QrFieldInspectionModal({
   activeRole = 'Admin',
   onPermissionDenied,
 }: QrFieldInspectionModalProps) {
+  const a11yId = useId();
   const effectiveWsId = (workspaceId || 'default').trim() || 'default';
   const fallbackInspector = defaultAssigneeEmail || defaultAssignee || 'Inspector';
 
@@ -437,14 +439,12 @@ export default function QrFieldInspectionModal({
                 value={newName}
                 onChange={(e) => setNewName(e.target.value)}
                 placeholder="اسم الأصل"
-                className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-white"
-              />
+                className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-white" name="qrfieldinspectionmodal-input-1" id={`${a11yId}-qrfieldinspectionmodal-input-1`} />
               <div className="grid grid-cols-2 gap-2">
                 <select
                   value={newKind}
                   onChange={(e) => setNewKind(e.target.value as QrAssetKind)}
-                  className="rounded-lg border border-slate-700 bg-slate-900 px-2 py-1.5 text-white"
-                >
+                  className="rounded-lg border border-slate-700 bg-slate-900 px-2 py-1.5 text-white" name="qrfieldinspectionmodal-select-2" id={`${a11yId}-qrfieldinspectionmodal-select-2`}>
                   <option value="Equipment">Equipment</option>
                   <option value="Zone">Zone</option>
                 </select>
@@ -453,16 +453,14 @@ export default function QrFieldInspectionModal({
                   value={newLocation}
                   onChange={(e) => setNewLocation(e.target.value)}
                   placeholder="الموقع"
-                  className="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-white"
-                />
+                  className="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-white" name="qrfieldinspectionmodal-input-3" id={`${a11yId}-qrfieldinspectionmodal-input-3`} />
               </div>
               <input
                 type="text"
                 value={newChecklistRaw}
                 onChange={(e) => setNewChecklistRaw(e.target.value)}
                 placeholder="بنود الفحص (مفصولة بفاصلة)"
-                className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-white"
-              />
+                className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-white" name="qrfieldinspectionmodal-input-4" id={`${a11yId}-qrfieldinspectionmodal-input-4`} />
               <button
                 type="submit"
                 className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-500"
@@ -480,8 +478,7 @@ export default function QrFieldInspectionModal({
                 value={scanCodeInput}
                 onChange={(e) => setScanCodeInput(e.target.value)}
                 placeholder="MSP-ZN-01"
-                className="flex-1 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 font-mono text-xs text-white focus:border-emerald-500 focus:outline-none"
-              />
+                className="flex-1 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 font-mono text-xs text-white focus:border-emerald-500 focus:outline-none" name="qrfieldinspectionmodal-input-5" id={`${a11yId}-qrfieldinspectionmodal-input-5`} />
               <button
                 type="submit"
                 className="rounded-lg bg-sky-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-sky-500"
@@ -544,8 +541,7 @@ export default function QrFieldInspectionModal({
                   <select
                     value={inspectionResult}
                     onChange={(e) => setInspectionResult(e.target.value as QrInspectionResult)}
-                    className="w-full rounded-lg border border-slate-700 bg-slate-900 px-2 py-1.5 text-xs text-white focus:border-emerald-500 focus:outline-none"
-                  >
+                    className="w-full rounded-lg border border-slate-700 bg-slate-900 px-2 py-1.5 text-xs text-white focus:border-emerald-500 focus:outline-none" name="qrfieldinspectionmodal-select-6" id={`${a11yId}-qrfieldinspectionmodal-select-6`}>
                     <option value="Pass">Pass</option>
                     <option value="Observation">Observation</option>
                     <option value="Fail">Fail</option>
@@ -558,8 +554,7 @@ export default function QrFieldInspectionModal({
                     type="text"
                     value={inspector}
                     onChange={(e) => setInspector(e.target.value)}
-                    className="w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs text-white focus:border-emerald-500 focus:outline-none"
-                  />
+                    className="w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs text-white focus:border-emerald-500 focus:outline-none" name="qrfieldinspectionmodal-input-7" id={`${a11yId}-qrfieldinspectionmodal-input-7`} />
                 </div>
               </div>
 
@@ -569,8 +564,7 @@ export default function QrFieldInspectionModal({
                   type="text"
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  className="w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs text-white focus:border-emerald-500 focus:outline-none"
-                />
+                  className="w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs text-white focus:border-emerald-500 focus:outline-none" name="qrfieldinspectionmodal-input-8" id={`${a11yId}-qrfieldinspectionmodal-input-8`} />
               </div>
 
               <button
