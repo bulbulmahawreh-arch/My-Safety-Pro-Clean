@@ -1,6 +1,6 @@
-export const ar = {
+﻿export const ar = {
   appTitle: "My Safety Pro",
-  appSubtitle: "منصة موحدة لإدارة السلامة والمخاطر والموقع",
+  appSubtitle: "\u0645\u0646\u0635\u0629\u0020\u0645\u0648\u062d\u062f\u0629\u0020\u0644\u0625\u062f\u0627\u0631\u0629\u0020\u0627\u0644\u0633\u0644\u0627\u0645\u0629\u0020\u0648\u0627\u0644\u0645\u062e\u0627\u0637\u0631\u0020\u0648\u0627\u0644\u0645\u0648\u0642\u0639",
   switchLangLabel: "EN",
   tabs: {
     safety: "1. السلامة والمخاطر",
