@@ -2,8 +2,8 @@
 
 import { useMemo } from "react";
 import { QrFieldInspectionModalExportBar } from "@/components/exports/QrFieldInspectionModalExportBar";
-export type ExportRow = Record<string, string | number | null | undefined>;
 
+export type ExportRow = Record<string, string | number | null | undefined>;
 export type GenericRecord = Record<string, unknown>;
 
 export function mapToQrFieldInspectionModalExportRows(items: ReadonlyArray<GenericRecord>): ExportRow[] {

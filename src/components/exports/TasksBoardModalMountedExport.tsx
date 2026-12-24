@@ -2,8 +2,8 @@
 
 import { useMemo } from "react";
 import { TasksBoardModalExportBar } from "@/components/exports/TasksBoardModalExportBar";
-export type ExportRow = Record<string, string | number | null | undefined>;
 
+export type ExportRow = Record<string, string | number | null | undefined>;
 export type GenericRecord = Record<string, unknown>;
 
 export function mapToTasksBoardModalExportRows(items: ReadonlyArray<GenericRecord>): ExportRow[] {

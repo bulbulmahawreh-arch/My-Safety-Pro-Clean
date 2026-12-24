@@ -2,8 +2,8 @@
 
 import { useMemo } from "react";
 import { TeamMembersModalExportBar } from "@/components/exports/TeamMembersModalExportBar";
-export type ExportRow = Record<string, string | number | null | undefined>;
 
+export type ExportRow = Record<string, string | number | null | undefined>;
 export type GenericRecord = Record<string, unknown>;
 
 export function mapToTeamMembersModalExportRows(items: ReadonlyArray<GenericRecord>): ExportRow[] {

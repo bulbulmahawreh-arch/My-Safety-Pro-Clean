@@ -2,8 +2,8 @@
 
 import { useMemo } from "react";
 import { WaterAndHandheldFireModuleExportBar } from "@/components/exports/WaterAndHandheldFireModuleExportBar";
-export type ExportRow = Record<string, string | number | null | undefined>;
 
+export type ExportRow = Record<string, string | number | null | undefined>;
 export type GenericRecord = Record<string, unknown>;
 
 export function mapToWaterAndHandheldFireModuleExportRows(items: ReadonlyArray<GenericRecord>): ExportRow[] {
