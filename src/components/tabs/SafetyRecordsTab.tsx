@@ -104,16 +104,15 @@ export function SafetyRecordsTab({
 
   const [submitting, setSubmitting] = useState(false);
   const [feedback, setFeedback] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
-  const [, setOrgUnits] = useState<OrgUnitRecord[]>(() => {
-    try {
-      return JSON.parse(localStorage.getItem('safety_org_units_cache_v1') || '[]');
-    } catch {
-      return [];
-    }
-  });
+  const [, setOrgUnits] = useState<OrgUnitRecord[]>([]);
   const [selectedUnitId] = useState<string>('');
 
   useEffect(() => {
+    try {
+      const cached = JSON.parse(localStorage.getItem('safety_org_units_cache_v1') || '[]');
+      if (Array.isArray(cached) && cached.length) setOrgUnits(cached);
+    } catch {}
+
     fetchOrgUnits()
       .then((units) => {
         setOrgUnits(units);
