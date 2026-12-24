@@ -6,3 +6,5 @@ tsconfig.tsbuildinfo
 
 .env.local
 src/lib/sb_secret_*.txt
+
+unified-export-kit.zip
