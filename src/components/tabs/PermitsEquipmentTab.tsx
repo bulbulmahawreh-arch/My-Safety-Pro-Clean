@@ -2,7 +2,6 @@
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
-import BackupControls from "@/components/BackupControls";
   BellRing,
   Camera,
   CheckCircle2,
@@ -65,6 +64,13 @@ const WORTHINESS_BADGES: Record<RoadWorthiness, string> = {
   unfit: 'bg-rose-50 text-rose-700 border-rose-200',
 };
 
+const ALARM_STATUS_LABELS: Record<FireAlarmEntry['status'], string> = {
+  ok: 'سليمة (Normal / OK)',
+  needs_maintenance: 'تحتاج صيانة',
+  faulty: 'عطل / قراءة خطأ (Fault)',
+  out_of_service: 'خارج الخدمة',
+};
+
 export default function PermitsEquipmentTab({
   departments,
   zones,
@@ -75,7 +81,7 @@ export default function PermitsEquipmentTab({
   alarms,
   onSaveAlarms,
   autoOpenQr = false,
-      qrOpenNonce = 0,
+  qrOpenNonce = 0,
   onConsumeAutoOpenQr,
 }: PermitsEquipmentTabProps) {
   const [sub, setSub] = useState<SubSection>('vehicles');
@@ -211,7 +217,9 @@ export default function PermitsEquipmentTab({
       }
     } catch {
       setCameraActive(false);
-      setQrFeedback('تعذر تشغيل الكاميرا (قد تكون كاميرا الهاتف الافتراضية غير متصلة). بدّل الكاميرا أو ارفع صورة QR أو أدخل الرمز يدوياً.');
+      setQrFeedback(
+        'تعذر تشغيل الكاميرا (قد تكون كاميرا الهاتف الافتراضية غير متصلة). بدّل الكاميرا أو ارفع صورة QR أو أدخل الرمز يدوياً.'
+      );
     }
   }, [stopQrCamera]);
 
@@ -229,19 +237,14 @@ export default function PermitsEquipmentTab({
     setQuickNotice('وضع مسح QR نشط: أدخل الرمز أو شغّل الكاميرا.');
   }, []);
 
-const lastQrNonceRef = useRef<number>(qrOpenNonce ?? 0);
-useEffect(() => {
-const currentNonce = qrOpenNonce ?? 0;
-if (currentNonce > 0 && currentNonce !== lastQrNonceRef.current) {
-lastQrNonceRef.current = currentNonce;
-openQrScanner();
-}
-}, [qrOpenNonce, openQrScanner]);
-
-
-
-
-
+  const lastQrNonceRef = useRef<number>(qrOpenNonce ?? 0);
+  useEffect(() => {
+    const currentNonce = qrOpenNonce ?? 0;
+    if (currentNonce > 0 && currentNonce !== lastQrNonceRef.current) {
+      lastQrNonceRef.current = currentNonce;
+      openQrScanner();
+    }
+  }, [qrOpenNonce, openQrScanner]);
 
   useEffect(() => {
     if (!autoOpenQr) return;
@@ -256,11 +259,13 @@ openQrScanner();
     e.target.value = '';
     if (!file) return;
     setQrFeedback('');
-    const Detector = (window as unknown as {
-      BarcodeDetector?: new (opts: { formats: string[] }) => {
-        detect: (src: ImageBitmap) => Promise<Array<{ rawValue?: string }>>;
-      };
-    }).BarcodeDetector;
+    const Detector = (
+      window as unknown as {
+        BarcodeDetector?: new (opts: { formats: string[] }) => {
+          detect: (src: ImageBitmap) => Promise<Array<{ rawValue?: string }>>;
+        };
+      }
+    ).BarcodeDetector;
     if (typeof Detector === 'function') {
       try {
         const bitmap = await createImageBitmap(file);
@@ -280,6 +285,7 @@ openQrScanner();
     }
     setQrFeedback('قراءة الصور تلقائياً غير مدعومة في هذا المتصفح؛ يرجى إدخال الرمز يدوياً.');
   }, []);
+
   const handleApplyQrCode = useCallback(
     (rawCode: string) => {
       const code = rawCode.trim();
@@ -291,8 +297,7 @@ openQrScanner();
           v.referenceCode.toLowerCase() === code.toLowerCase()
       );
 
-
-if (matchedVehicle) {
+      if (matchedVehicle) {
         setSub('vehicles');
         setVehId(matchedVehicle.vehicleIdentifier);
         setQuickNotice(`تم تحديد المركبة عبر QR: ${matchedVehicle.vehicleIdentifier}`);
@@ -303,7 +308,6 @@ if (matchedVehicle) {
       const matchedPermit = permits.find(
         (p) => p.referenceCode.toLowerCase() === code.toLowerCase()
       );
-
 
       if (matchedPermit) {
         setSub('permits');
@@ -331,6 +335,10 @@ if (matchedVehicle) {
     },
     [alarms, permits, vehicles]
   );
+
+  useEffect(() => {
+    applyQrCodeRef.current = handleApplyQrCode;
+  }, [handleApplyQrCode]);
 
   useEffect(() => {
     const onSectionEvent = (event: Event) => {
@@ -483,16 +491,16 @@ if (matchedVehicle) {
 
   const exportVehiclesPdf = () => {
     exportPrintablePdfReport(
-      "نموذج وسجل فحص وتفتيش سلامة المركبات والآليات",
+      'نموذج وسجل فحص وتفتيش سلامة المركبات والآليات',
       `إجمالي المركبات المفحوصة: ${vehicles.length}`,
       [
-        "الرمز",
-        "التاريخ",
-        "رقم المركبة",
-        "الفئة",
-        "القسم / الموقع",
-        "القرار الفني",
-        "ملاحظات وإجراءات تصحيحية"
+        'الرمز',
+        'التاريخ',
+        'رقم المركبة',
+        'الفئة',
+        'القسم / الموقع',
+        'القرار الفني',
+        'ملاحظات وإجراءات تصحيحية',
       ],
       vehicles.map((v) => [
         v.referenceCode,
@@ -501,10 +509,11 @@ if (matchedVehicle) {
         VEHICLE_CATEGORY_LABELS[v.vehicleCategory],
         `${v.departmentName} - ${v.zoneName}`,
         WORTHINESS_LABELS[v.roadWorthiness],
-        v.correctiveNotes || v.newDamageNotes || "-",
+        v.correctiveNotes || v.newDamageNotes || '-',
       ])
     );
   };
+
   return (
     <div className="space-y-6">
       {quickNotice && (
@@ -560,11 +569,28 @@ if (matchedVehicle) {
             </button>
             <button
               type="button"
-              onClick={() => (cameraActive ? stopQrCamera() : void startQrCamera(selectedCameraId || undefined))}
+              onClick={() =>
+                cameraActive ? stopQrCamera() : void startQrCamera(selectedCameraId || undefined)
+              }
               className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2 text-xs font-bold text-white hover:bg-slate-800"
             >
               <Camera className="h-4 w-4" />
               {cameraActive ? 'إيقاف الكاميرا' : 'تشغيل الكاميرا'}
+            </button>
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="image/*"
+              onChange={(e) => void handleQrImageUpload(e)}
+              className="hidden"
+            />
+            <button
+              type="button"
+              onClick={() => fileInputRef.current?.click()}
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50"
+            >
+              <Upload className="h-4 w-4" />
+              رفع صورة QR
             </button>
           </div>
 
@@ -600,9 +626,7 @@ if (matchedVehicle) {
             }`}
           />
 
-          {qrFeedback && (
-            <p className="text-xs font-semibold text-amber-800">{qrFeedback}</p>
-          )}
+          {qrFeedback && <p className="text-xs font-semibold text-amber-800">{qrFeedback}</p>}
         </div>
       )}
 
@@ -637,7 +661,7 @@ if (matchedVehicle) {
           }`}
         >
           <BellRing className="h-4 w-4" />
-              أجهزة الإنذار والإطفاء ({alarms.length})
+          أجهزة الإنذار والإطفاء ({alarms.length})
         </button>
 
         <button
@@ -691,10 +715,13 @@ if (matchedVehicle) {
                 <FileText className="h-4 w-4" />
                 طباعة النموذج / PDF
               </button>
-      </div>
-    </div>
+            </div>
+          </div>
 
-          <form onSubmit={handleAddVehicle} className="space-y-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <form
+            onSubmit={handleAddVehicle}
+            className="space-y-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+          >
             <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
               <div>
                 <label className="mb-1 block text-xs font-bold text-slate-700">* رقم المركبة / اللوحة</label>
@@ -771,26 +798,42 @@ if (matchedVehicle) {
                   placeholder="INSP-01"
                   className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
                 />
-      </div>
-    </div>
+              </div>
+            </div>
 
             <div className="grid grid-cols-1 gap-4 border-t border-slate-100 pt-2 md:grid-cols-2">
               <div className="space-y-2.5 rounded-xl border border-slate-200 bg-slate-50 p-4">
                 <h3 className="text-xs font-extrabold text-slate-900">أولاً: الهيكل الخارجي والسلامة العامة</h3>
                 <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-                  <input type="checkbox" checked={exteriorBodyOk} onChange={(e) => setExteriorBodyOk(e.target.checked)} />
+                  <input
+                    type="checkbox"
+                    checked={exteriorBodyOk}
+                    onChange={(e) => setExteriorBodyOk(e.target.checked)}
+                  />
                   سلامة الهيكل الخارجي وخلوه من الضربات الجديدة
                 </label>
                 <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-                  <input type="checkbox" checked={lightingIndicatorsOk} onChange={(e) => setLightingIndicatorsOk(e.target.checked)} />
+                  <input
+                    type="checkbox"
+                    checked={lightingIndicatorsOk}
+                    onChange={(e) => setLightingIndicatorsOk(e.target.checked)}
+                  />
                   الإنارة والمؤشرات (الغمازات والفرامل)
                 </label>
                 <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-                  <input type="checkbox" checked={glassMirrorsOk} onChange={(e) => setGlassMirrorsOk(e.target.checked)} />
+                  <input
+                    type="checkbox"
+                    checked={glassMirrorsOk}
+                    onChange={(e) => setGlassMirrorsOk(e.target.checked)}
+                  />
                   الزجاج الأمامي والمرايا الجانبية
                 </label>
                 <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-                  <input type="checkbox" checked={wipersWasherOk} onChange={(e) => setWipersWasherOk(e.target.checked)} />
+                  <input
+                    type="checkbox"
+                    checked={wipersWasherOk}
+                    onChange={(e) => setWipersWasherOk(e.target.checked)}
+                  />
                   المساحات ورشاش الماء
                 </label>
                 <input
@@ -809,31 +852,55 @@ if (matchedVehicle) {
                   منبه الصوت (بوق المركبة)
                 </label>
                 <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-                  <input type="checkbox" checked={serviceHandBrakeOk} onChange={(e) => setServiceHandBrakeOk(e.target.checked)} />
+                  <input
+                    type="checkbox"
+                    checked={serviceHandBrakeOk}
+                    onChange={(e) => setServiceHandBrakeOk(e.target.checked)}
+                  />
                   فرامل الخدمة وفرامل اليد
                 </label>
                 <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-                  <input type="checkbox" checked={seatbeltsAirbagsOk} onChange={(e) => setSeatbeltsAirbagsOk(e.target.checked)} />
+                  <input
+                    type="checkbox"
+                    checked={seatbeltsAirbagsOk}
+                    onChange={(e) => setSeatbeltsAirbagsOk(e.target.checked)}
+                  />
                   أحزمة الأمان والوسائد الهوائية
                 </label>
                 <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-                  <input type="checkbox" checked={reverseAlarmOk} onChange={(e) => setReverseAlarmOk(e.target.checked)} />
-                منبه إجباري بالخلف
+                  <input
+                    type="checkbox"
+                    checked={reverseAlarmOk}
+                    onChange={(e) => setReverseAlarmOk(e.target.checked)}
+                  />
+                  منبه التراجع الخلفي
                 </label>
               </div>
 
               <div className="space-y-2.5 rounded-xl border border-slate-200 bg-slate-50 p-4">
                 <h3 className="text-xs font-extrabold text-slate-900">ثالثاً: الإطارات والحمولة</h3>
                 <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-                  <input type="checkbox" checked={tiresPressureOk} onChange={(e) => setTiresPressureOk(e.target.checked)} />
+                  <input
+                    type="checkbox"
+                    checked={tiresPressureOk}
+                    onChange={(e) => setTiresPressureOk(e.target.checked)}
+                  />
                   حالة وضغط الإطارات
                 </label>
                 <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-                  <input type="checkbox" checked={spareTireOk} onChange={(e) => setSpareTireOk(e.target.checked)} />
+                  <input
+                    type="checkbox"
+                    checked={spareTireOk}
+                    onChange={(e) => setSpareTireOk(e.target.checked)}
+                  />
                   الإطار الاحتياطي (سبير)
                 </label>
                 <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-                  <input type="checkbox" checked={tireRepairKitOk} onChange={(e) => setTireRepairKitOk(e.target.checked)} />
+                  <input
+                    type="checkbox"
+                    checked={tireRepairKitOk}
+                    onChange={(e) => setTireRepairKitOk(e.target.checked)}
+                  />
                   عُدّة تغيير الإطارات والبنشر
                 </label>
                 <div>
@@ -848,37 +915,66 @@ if (matchedVehicle) {
                     <option value="erroneous_load">خلل في ترتيب/تثبيت الحمولة</option>
                     <option value="both">حمولة زائدة + خلل في التثبيت</option>
                   </select>
-      </div>
-    </div>
+                </div>
+                <input
+                  type="text"
+                  value={loadNotes}
+                  onChange={(e) => setLoadNotes(e.target.value)}
+                  placeholder="ملاحظات إضافية حول الحمولة أو التثبيت..."
+                  className="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs"
+                />
+              </div>
 
               <div className="space-y-2.5 rounded-xl border border-slate-200 bg-slate-50 p-4">
                 <h3 className="text-xs font-extrabold text-slate-900">رابعاً: تجهيزات الطوارئ والسلامة البيئية</h3>
                 <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-                  <input type="checkbox" checked={fireExtinguisherOk} onChange={(e) => setFireExtinguisherOk(e.target.checked)} />
+                  <input
+                    type="checkbox"
+                    checked={fireExtinguisherOk}
+                    onChange={(e) => setFireExtinguisherOk(e.target.checked)}
+                  />
                   طفاية الحريق (صالحة ومثبتة)
                 </label>
                 <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-                  <input type="checkbox" checked={firstAidKitOk} onChange={(e) => setFirstAidKitOk(e.target.checked)} />
+                  <input
+                    type="checkbox"
+                    checked={firstAidKitOk}
+                    onChange={(e) => setFirstAidKitOk(e.target.checked)}
+                  />
                   حقيبة الإسعافات الأولية
                 </label>
                 <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-                  <input type="checkbox" checked={warningTriangleOk} onChange={(e) => setWarningTriangleOk(e.target.checked)} />
+                  <input
+                    type="checkbox"
+                    checked={warningTriangleOk}
+                    onChange={(e) => setWarningTriangleOk(e.target.checked)}
+                  />
                   مثلث الطوارئ العاكس
                 </label>
                 <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-                  <input type="checkbox" checked={noFluidLeaksOk} onChange={(e) => setNoFluidLeaksOk(e.target.checked)} />
+                  <input
+                    type="checkbox"
+                    checked={noFluidLeaksOk}
+                    onChange={(e) => setNoFluidLeaksOk(e.target.checked)}
+                  />
                   عدم وجود تسريب سوائل / زيوت
                 </label>
                 <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-                  <input type="checkbox" checked={exhaustEmissionsOk} onChange={(e) => setExhaustEmissionsOk(e.target.checked)} />
+                  <input
+                    type="checkbox"
+                    checked={exhaustEmissionsOk}
+                    onChange={(e) => setExhaustEmissionsOk(e.target.checked)}
+                  />
                   سلامة انبعاثات العادم والبيئة
                 </label>
-      </div>
-    </div>
+              </div>
+            </div>
 
             <div className="grid grid-cols-1 items-end gap-4 rounded-xl border border-amber-200 bg-amber-50/60 p-4 md:grid-cols-3">
               <div>
-                <label className="mb-1 block text-xs font-extrabold text-slate-900">خامساً: النتيجة والقرار الفني</label>
+                <label className="mb-1 block text-xs font-extrabold text-slate-900">
+                  خامساً: النتيجة والقرار الفني
+                </label>
                 <select
                   value={roadWorthiness}
                   onChange={(e) => setRoadWorthiness(e.target.value as RoadWorthiness)}
@@ -939,13 +1035,19 @@ if (matchedVehicle) {
                       <td className="px-4 py-3 text-xs">{v.inspectedAt}</td>
                       <td className="px-4 py-3 font-bold">{v.vehicleIdentifier}</td>
                       <td className="px-4 py-3 text-xs">{VEHICLE_CATEGORY_LABELS[v.vehicleCategory]}</td>
-                      <td className="px-4 py-3 text-xs">{v.departmentName} - {v.zoneName}</td>
+                      <td className="px-4 py-3 text-xs">
+                        {v.departmentName} - {v.zoneName}
+                      </td>
                       <td className="px-4 py-3">
-                        <span className={`rounded-full border px-2.5 py-1 text-xs font-bold ${WORTHINESS_BADGES[v.roadWorthiness]}`}>
+                        <span
+                          className={`rounded-full border px-2.5 py-1 text-xs font-bold ${WORTHINESS_BADGES[v.roadWorthiness]}`}
+                        >
                           {WORTHINESS_LABELS[v.roadWorthiness]}
                         </span>
                       </td>
-                      <td className="px-4 py-3 text-xs text-slate-600">{v.correctiveNotes || v.newDamageNotes || '-'}</td>
+                      <td className="px-4 py-3 text-xs text-slate-600">
+                        {v.correctiveNotes || v.newDamageNotes || '-'}
+                      </td>
                       <td className="px-4 py-3">
                         <button
                           type="button"
@@ -960,13 +1062,16 @@ if (matchedVehicle) {
                 )}
               </tbody>
             </table>
-      </div>
-    </div>
+          </div>
+        </div>
       )}
 
       {sub === 'permits' && (
         <div className="space-y-6">
-          <form onSubmit={handleAddPermit} className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <form
+            onSubmit={handleAddPermit}
+            className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+          >
             <h3 className="flex items-center gap-2 text-base font-extrabold text-slate-900">
               <PlusCircle className="h-5 w-5 text-slate-800" />
               إصدار تصريح عمل جديد (داخلي / خارجي)
@@ -1011,7 +1116,9 @@ if (matchedVehicle) {
                   className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
                 >
                   {departments.map((d) => (
-                    <option key={d.id} value={d.name}>{d.name}</option>
+                    <option key={d.id} value={d.name}>
+                      {d.name}
+                    </option>
                   ))}
                 </select>
               </div>
@@ -1023,11 +1130,23 @@ if (matchedVehicle) {
                   className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
                 >
                   {zones.map((z) => (
-                    <option key={z.id} value={z.name}>{z.name}</option>
+                    <option key={z.id} value={z.name}>
+                      {z.name}
+                    </option>
                   ))}
                 </select>
               </div>
               <div>
+                <label className="mb-1 block text-xs font-bold text-slate-700">المخاطر المحددة</label>
+                <input
+                  type="text"
+                  value={hazardsIdentified}
+                  onChange={(e) => setHazardsIdentified(e.target.value)}
+                  placeholder="شرر لحام، ارتفاع، كهرباء..."
+                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                />
+              </div>
+              <div className="md:col-span-3">
                 <label className="mb-1 block text-xs font-bold text-slate-700">شروط السلامة والوقاية</label>
                 <input
                   type="text"
@@ -1036,10 +1155,13 @@ if (matchedVehicle) {
                   placeholder="طفاية حريق، عزل الطاقة، معدات وقاية..."
                   className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
                 />
-      </div>
-    </div>
+              </div>
+            </div>
             <div className="flex justify-end">
-              <button type="submit" className="rounded-xl bg-slate-900 px-5 py-2 text-sm font-bold text-white hover:bg-slate-800">
+              <button
+                type="submit"
+                className="rounded-xl bg-slate-900 px-5 py-2 text-sm font-bold text-white hover:bg-slate-800"
+              >
                 حفظ تصريح العمل
               </button>
             </div>
@@ -1061,7 +1183,9 @@ if (matchedVehicle) {
               <tbody className="divide-y divide-slate-100">
                 {permits.length === 0 ? (
                   <tr>
-                    <td colSpan={7} className="py-8 text-center text-slate-500">لا توجد تصاريح عمل مسجلة.</td>
+                    <td colSpan={7} className="py-8 text-center text-slate-500">
+                      لا توجد تصاريح عمل مسجلة.
+                    </td>
                   </tr>
                 ) : (
                   permits.map((p) => (
@@ -1069,11 +1193,20 @@ if (matchedVehicle) {
                       <td className="px-4 py-3 font-mono text-xs font-bold">{p.referenceCode}</td>
                       <td className="px-4 py-3 text-xs">{p.createdAt}</td>
                       <td className="px-4 py-3 font-bold">{p.permitType}</td>
-                      <td className="px-4 py-3 text-xs">{p.executorType === 'internal' ? 'داخلي: ' : 'خارجي: '}{p.executorName}</td>
-                      <td className="px-4 py-3 text-xs">{p.departmentName} - {p.zoneName}</td>
+                      <td className="px-4 py-3 text-xs">
+                        {p.executorType === 'internal' ? 'داخلي: ' : 'خارجي: '}
+                        {p.executorName}
+                      </td>
+                      <td className="px-4 py-3 text-xs">
+                        {p.departmentName} - {p.zoneName}
+                      </td>
                       <td className="px-4 py-3 text-xs text-slate-600">{p.safetyPrecautions || '-'}</td>
                       <td className="px-4 py-3">
-                        <button type="button" onClick={() => onSavePermits(permits.filter((x) => x.id !== p.id))} className="p-1.5 text-slate-400 hover:text-rose-600">
+                        <button
+                          type="button"
+                          onClick={() => onSavePermits(permits.filter((x) => x.id !== p.id))}
+                          className="p-1.5 text-slate-400 hover:text-rose-600"
+                        >
                           <Trash2 className="h-4 w-4" />
                         </button>
                       </td>
@@ -1082,13 +1215,16 @@ if (matchedVehicle) {
                 )}
               </tbody>
             </table>
-      </div>
-    </div>
+          </div>
+        </div>
       )}
 
       {sub === 'alarms' && (
         <div className="space-y-6">
-          <form onSubmit={handleAddAlarm} className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <form
+            onSubmit={handleAddAlarm}
+            className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+          >
             <h3 className="flex items-center gap-2 text-base font-extrabold text-slate-900">
               <BellRing className="h-5 w-5 text-rose-600" />
               سجل فحص لوحات الإنذار والطفايات
@@ -1137,7 +1273,9 @@ if (matchedVehicle) {
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-bold text-slate-700">التسمية / المنطقة المبرمجة على اللوحة</label>
+                <label className="mb-1 block text-xs font-bold text-slate-700">
+                  التسمية / المنطقة المبرمجة على اللوحة
+                </label>
                 <input
                   type="text"
                   value={programmedLocation}
@@ -1153,14 +1291,16 @@ if (matchedVehicle) {
                   onChange={(e) => setAlarmStatus(e.target.value as FireAlarmEntry['status'])}
                   className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
                 >
-                <option value="ok">سليمة (Normal / OK)</option>
+                  <option value="ok">سليمة (Normal / OK)</option>
                   <option value="needs_maintenance">تحتاج صيانة</option>
                   <option value="faulty">عطل / قراءة خطأ (Fault)</option>
                   <option value="out_of_service">خارج الخدمة</option>
                 </select>
               </div>
               <div className="md:col-span-3">
-                <label className="mb-1 block text-xs font-bold text-slate-700">نص القراءة / العطل الظاهر على شاشة اللوحة</label>
+                <label className="mb-1 block text-xs font-bold text-slate-700">
+                  نص القراءة / العطل الظاهر على شاشة اللوحة
+                </label>
                 <input
                   type="text"
                   value={issueDisplayed}
@@ -1168,30 +1308,83 @@ if (matchedVehicle) {
                   placeholder="مثال: SYSTEM NORMAL أو TROUBLE LOOP 1 DETECTOR 14"
                   className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
                 />
-      </div>
-    </div>
+              </div>
+            </div>
             <div className="flex justify-end">
-              <button type="submit" className="rounded-xl bg-rose-600 px-5 py-2 text-sm font-bold text-white hover:bg-rose-700">
+              <button
+                type="submit"
+                className="rounded-xl bg-rose-600 px-5 py-2 text-sm font-bold text-white hover:bg-rose-700"
+              >
                 حفظ قراءة لوحة الإنذار
               </button>
             </div>
           </form>
 
           <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
-      </div>
-    </div>
+            <table className="w-full text-right text-sm">
+              <thead className="border-b border-slate-200 bg-slate-50 font-bold text-slate-700">
+                <tr>
+                  <th className="px-4 py-3">الرمز</th>
+                  <th className="px-4 py-3">اللوحة</th>
+                  <th className="px-4 py-3">النقطة / اللوب</th>
+                  <th className="px-4 py-3">الموقع المبرمج</th>
+                  <th className="px-4 py-3">القراءة / العطل</th>
+                  <th className="px-4 py-3">الحالة</th>
+                  <th className="px-4 py-3">حذف</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {alarms.length === 0 ? (
+                  <tr>
+                    <td colSpan={7} className="py-8 text-center text-slate-500">
+                      لا توجد قراءات مسجلة للوحات الإنذار بعد.
+                    </td>
+                  </tr>
+                ) : (
+                  alarms.map((a) => (
+                    <tr key={a.id} className="hover:bg-slate-50">
+                      <td className="px-4 py-3 font-mono text-xs font-bold">{a.referenceCode}</td>
+                      <td className="px-4 py-3 text-xs font-bold">
+                        {a.panelName} ({a.isMainPanel ? 'رئيسية' : 'فرعية'})
+                      </td>
+                      <td className="px-4 py-3 font-mono text-xs">
+                        {a.pointAddress || '-'} / {a.loopNumber || '-'}
+                      </td>
+                      <td className="px-4 py-3 text-xs">{a.programmedLocation || '-'}</td>
+                      <td className="px-4 py-3 text-xs text-slate-600">{a.issueDisplayed || '-'}</td>
+                      <td className="px-4 py-3 text-xs font-bold">{ALARM_STATUS_LABELS[a.status]}</td>
+                      <td className="px-4 py-3">
+                        <button
+                          type="button"
+                          onClick={() => onSaveAlarms(alarms.filter((x) => x.id !== a.id))}
+                          className="p-1.5 text-slate-400 hover:text-rose-600"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </button>
+                      </td>
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </table>
+          </div>
+        </div>
       )}
+
       {sub === 'water_extinguishers' && (
-        <div className="flex justify-end mb-2 print:hidden"><BackupControls /></div>
-<div id="water-fire-report" className="space-y-4">
+        <div id="water-fire-report" className="space-y-4">
           <div className="print-only-header hidden text-right">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-base font-bold text-slate-900">تقرير النظام المائي والمرشات والطفايات</h2>
-                <p className="text-xs text-slate-600">الشركة التجارية للمواد الأساسية - مجموعة شعبان (القسطل)</p>
+                <h2 className="text-base font-bold text-slate-900">
+                  تقرير النظام المائي والمرشات والطفايات
+                </h2>
+                <p className="text-xs text-slate-600">
+                  الشركة التجارية للمواد الأساسية - مجموعة شعبان (القسطل)
+                </p>
               </div>
               <div className="text-xs text-slate-600">
-                {new Date().toLocaleDateString("ar-JO")}
+                {new Date().toLocaleDateString('ar-JO')}
               </div>
             </div>
           </div>
