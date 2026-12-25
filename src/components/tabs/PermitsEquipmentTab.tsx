@@ -482,9 +482,17 @@ if (matchedVehicle) {
 
   const exportVehiclesPdf = () => {
     exportPrintablePdfReport(
-      'نموذج وسجل فحص وتفتيش سلامة المركبات والآليات',
+      "نموذج وسجل فحص وتفتيش سلامة المركبات والآليات",
       `إجمالي المركبات المفحوصة: ${vehicles.length}`,
-      ['الرمز', 'التاريخ', 'رقم المركبة', 'الفئة', 'القسم / الموقع', 'القرار الفني', 'ملاحظات وإجراءات تصحيحية'],
+      [
+        "الرمز",
+        "التاريخ",
+        "رقم المركبة",
+        "الفئة",
+        "القسم / الموقع",
+        "القرار الفني",
+        "ملاحظات وإجراءات تصحيحية"
+      ],
       vehicles.map((v) => [
         v.referenceCode,
         v.inspectedAt,
@@ -492,11 +500,10 @@ if (matchedVehicle) {
         VEHICLE_CATEGORY_LABELS[v.vehicleCategory],
         `${v.departmentName} - ${v.zoneName}`,
         WORTHINESS_LABELS[v.roadWorthiness],
-        v.correctiveNotes || v.newDamageNotes || '-',
+        v.correctiveNotes || v.newDamageNotes || "-",
       ])
     );
   };
-
   return (
     <div className="space-y-6">
       {quickNotice && (
