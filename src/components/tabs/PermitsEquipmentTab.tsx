@@ -13,6 +13,7 @@ import {
   QrCode,
   Trash2,
   Truck,
+  Upload,
   X,
 } from 'lucide-react';
 import {
@@ -84,8 +85,11 @@ export default function PermitsEquipmentTab({
   const [qrInput, setQrInput] = useState<string>('');
   const [qrFeedback, setQrFeedback] = useState<string>('');
   const [cameraActive, setCameraActive] = useState<boolean>(false);
+  const [cameras, setCameras] = useState<Array<{ deviceId: string; label: string }>>([]);
+  const [selectedCameraId, setSelectedCameraId] = useState<string>('');
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const [vehId, setVehId] = useState('');
   const [vehCat, setVehCat] = useState<VehicleCategory>('freight_distribution');
@@ -144,26 +148,69 @@ export default function PermitsEquipmentTab({
     setCameraActive(false);
   }, []);
 
-  const startQrCamera = useCallback(async () => {
+  const startQrCamera = useCallback(async (explicitDeviceId?: string) => {
     setQrFeedback('');
     if (typeof navigator === 'undefined' || !navigator.mediaDevices?.getUserMedia) {
-      setQrFeedback('الكاميرا غير مدعومة في هذا المتصفح؛ استخدم الإدخال اليدوي للرمز.');
+      setQrFeedback('الكاميرا غير مدعومة في هذا المتصفح؛ ارفع صورة QR أو استخدم الإدخال اليدوي.');
       return;
     }
     try {
       stopQrCamera();
-      const stream = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: { ideal: 'environment' } },
+      const virtualPattern = /(virtual|phone\s*link|link\s*to\s*windows|obs|snap|manycam|tecno)/i;
+      const storageKey = 'msp_preferred_qr_camera_id';
+
+      let stream = await navigator.mediaDevices.getUserMedia({
+        video: explicitDeviceId
+          ? { deviceId: { exact: explicitDeviceId } }
+          : { facingMode: { ideal: 'environment' } },
+        audio: false,
       });
+
+      const devices = await navigator.mediaDevices.enumerateDevices();
+      const videoDevices = devices
+        .filter((d) => d.kind === 'videoinput')
+        .map((d, idx) => ({
+          deviceId: d.deviceId,
+          label: d.label || `كاميرا ${idx + 1}`,
+        }));
+      setCameras(videoDevices);
+
+      const savedId = typeof window !== 'undefined' ? window.localStorage.getItem(storageKey) : null;
+      const preferredPhysical = videoDevices.find((d) => !virtualPattern.test(d.label));
+      const chosenId =
+        explicitDeviceId ||
+        (savedId && videoDevices.some((d) => d.deviceId === savedId) ? savedId : '') ||
+        preferredPhysical?.deviceId ||
+        videoDevices[0]?.deviceId ||
+        '';
+
+      if (chosenId && !explicitDeviceId) {
+        const activeTrackId = stream.getVideoTracks()[0]?.getSettings()?.deviceId;
+        if (activeTrackId && activeTrackId !== chosenId) {
+          stream.getTracks().forEach((t) => t.stop());
+          stream = await navigator.mediaDevices.getUserMedia({
+            video: { deviceId: { exact: chosenId } },
+            audio: false,
+          });
+        }
+      }
+
       streamRef.current = stream;
+      if (chosenId) {
+        setSelectedCameraId(chosenId);
+        if (typeof window !== 'undefined') {
+          window.localStorage.setItem(storageKey, chosenId);
+        }
+      }
+
       setCameraActive(true);
       if (videoRef.current) {
         videoRef.current.srcObject = stream;
-        await videoRef.current.play();
+        await videoRef.current.play().catch(() => {});
       }
     } catch {
       setCameraActive(false);
-      setQrFeedback('تعذر تشغيل الكاميرا. تأكد من الأذونات أو أدخل رمز QR يدوياً.');
+      setQrFeedback('تعذر تشغيل الكاميرا (قد تكون كاميرا الهاتف الافتراضية غير متصلة). بدّل الكاميرا أو ارفع صورة QR أو أدخل الرمز يدوياً.');
     }
   }, [stopQrCamera]);
 
@@ -202,6 +249,37 @@ openQrScanner();
   }, [autoOpenQr,
   qrOpenNonce, onConsumeAutoOpenQr, openQrScanner]);
 
+  const applyQrCodeRef = useRef<(code: string) => void>(() => {});
+
+  const handleQrImageUpload = useCallback(async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    setQrFeedback('');
+    const Detector = (window as unknown as {
+      BarcodeDetector?: new (opts: { formats: string[] }) => {
+        detect: (src: ImageBitmap) => Promise<Array<{ rawValue?: string }>>;
+      };
+    }).BarcodeDetector;
+    if (typeof Detector === 'function') {
+      try {
+        const bitmap = await createImageBitmap(file);
+        const detector = new Detector({ formats: ['qr_code'] });
+        const results = await detector.detect(bitmap);
+        const code = results?.[0]?.rawValue?.trim();
+        if (code) {
+          setQrInput(code);
+          applyQrCodeRef.current(code);
+          return;
+        }
+        setQrFeedback('لم يتم العثور على رمز QR واضح في الصورة؛ أدخل الرمز يدوياً.');
+        return;
+      } catch {
+        // Fallback below
+      }
+    }
+    setQrFeedback('قراءة الصور تلقائياً غير مدعومة في هذا المتصفح؛ يرجى إدخال الرمز يدوياً.');
+  }, []);
   const handleApplyQrCode = useCallback(
     (rawCode: string) => {
       const code = rawCode.trim();
@@ -475,7 +553,7 @@ if (matchedVehicle) {
             </button>
             <button
               type="button"
-              onClick={() => (cameraActive ? stopQrCamera() : void startQrCamera())}
+              onClick={() => (cameraActive ? stopQrCamera() : void startQrCamera(selectedCameraId || undefined))}
               className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2 text-xs font-bold text-white hover:bg-slate-800"
             >
               <Camera className="h-4 w-4" />
