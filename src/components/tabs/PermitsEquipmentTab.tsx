@@ -636,7 +636,7 @@ if (matchedVehicle) {
           }`}
         >
           <BellRing className="h-4 w-4" />
-          أجهزة الإنذار والإطفاء ({alarms.length})
+              أجهزة الإنذار والإطفاء ({alarms.length})
         </button>
 
         <button
@@ -817,7 +817,7 @@ if (matchedVehicle) {
                 </label>
                 <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">
                   <input type="checkbox" checked={reverseAlarmOk} onChange={(e) => setReverseAlarmOk(e.target.checked)} />
-                  منبه التراجع الخلفي
+                منبه إجباري بالخلف
                 </label>
               </div>
 
@@ -1152,7 +1152,7 @@ if (matchedVehicle) {
                   onChange={(e) => setAlarmStatus(e.target.value as FireAlarmEntry['status'])}
                   className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
                 >
-                  <option value="ok">سليمة (Normal / OK)</option>
+                <option value="ok">سليمة (Normal / OK)</option>
                   <option value="needs_maintenance">تحتاج صيانة</option>
                   <option value="faulty">عطل / قراءة خطأ (Fault)</option>
                   <option value="out_of_service">خارج الخدمة</option>
