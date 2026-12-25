@@ -163,6 +163,15 @@ export default function WaterAndHandheldFireModule({
                 تحديد توفر شبكة المرشات المائية في الموقع ومتابعة المضخات والضغط والصمامات
               </p>
             </div>
+      <div className="mb-3 flex justify-end print:hidden">
+        <button
+          type="button"
+          onClick={() => window.print()}
+          className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-slate-800 shadow-sm hover:bg-slate-50"
+        >
+          طباعة التقرير
+        </button>
+      </div>
           </div>
 
           <div className="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200 self-start">
