@@ -1,10 +1,11 @@
-﻿'use client';
+'use client';
 import { OneHandSafetyBar } from "../components/OneHandSafetyBar";
 import MobileOneHandedShell, {
   type MobileNavItem,
   type MobileQuickAction,
   type MobileTimelineItem,
 } from '../components/mobile/MobileOneHandedShell';
+import MobileNavMenu from '../components/MobileNavMenu';
 import { ShieldAlert, Siren, BellRing, Flame, GraduationCap, BarChart3, FileCheck, Settings } from 'lucide-react';
 import { logAudit } from '../lib/safetySync';
 
@@ -61,6 +62,20 @@ import type {
 import { asArray, extractClinicLogs, extractSafetyRecords, normalizeWorkspaceSnapshotRows } from "@/core/workspaceNormalizers";
 
 type ExtendedMenuKey = MainMenuKey | 'ready_forms';
+type ActiveTabKey = ExtendedMenuKey | 'evacuation_plan';
+type EquipmentQuickSection = 'vehicles' | 'permits' | 'alarms' | 'qr';
+
+const ACTIVE_TAB_STORAGE_KEY = 'msp_active_tab';
+const ALLOWED_TABS: ActiveTabKey[] = [
+  'safety_risk',
+  'clinic_emergency',
+  'evacuation_plan',
+  'permits_equipment',
+  'training_awareness',
+  'risk_analysis',
+  'ready_forms',
+  'settings_zones',
+];
 
 function formatTaskStatusAr(status: unknown): string {
   const raw = String(status ?? '').trim();
@@ -121,7 +136,8 @@ export default function HomePage() {
   const { t, dir, locale, toggleLocale, dict } = useLanguage();
   const isAr = dir === 'rtl';
 
-  const [activeTab, setActiveTab] = useState<ExtendedMenuKey | 'evacuation_plan'>('safety_risk');
+  const [activeTab, setActiveTab] = useState<ActiveTabKey>('safety_risk');
+  const [hasHydratedTab, setHasHydratedTab] = useState<boolean>(false);
   const [mobileSearch, setMobileSearch] = useState<string>('');
   const [isOnline, setIsOnline] = useState<boolean>(true);
   const [safetyRecords, setSafetyRecords] = useState<SafetyRecord[]>([]);
@@ -140,6 +156,30 @@ export default function HomePage() {
 
   const resolvedWorkspaceId = activeWorkspaceId?.trim() || 'default';
   const supabaseReady = isSupabaseConfigured();
+
+  // Persist & restore activeTab across F5 reloads
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    try {
+      const saved = window.localStorage.getItem(ACTIVE_TAB_STORAGE_KEY) as ActiveTabKey | null;
+      if (saved && ALLOWED_TABS.includes(saved)) {
+        setActiveTab(saved);
+      }
+    } catch {
+      // Ignore storage access errors
+    } finally {
+      setHasHydratedTab(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !hasHydratedTab) return;
+    try {
+      window.localStorage.setItem(ACTIVE_TAB_STORAGE_KEY, activeTab);
+    } catch {
+      // Ignore storage quota/access errors
+    }
+  }, [activeTab, hasHydratedTab]);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -326,7 +366,24 @@ export default function HomePage() {
     setStatusBanner('تم حفظ تقييمات المخاطر بنجاح.');
   };
 
-  const navItems: { key: ExtendedMenuKey | 'evacuation_plan'; label: string; icon: any }[] = [
+  const openSafetyHazardComposer = useCallback(() => {
+    setActiveTab('safety_risk');
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('safety-quick-add', { detail: { type: 'hazard' } }));
+    }
+  }, []);
+
+  const openEquipmentSection = useCallback((section: EquipmentQuickSection) => {
+    setActiveTab('permits_equipment');
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('safety-quick-section', { detail: { section } }));
+      if (section === 'qr') {
+        window.dispatchEvent(new CustomEvent('safety-quick-qr'));
+      }
+    }
+  }, []);
+
+  const navItems: { key: ActiveTabKey; label: string; icon: any }[] = [
     { key: 'safety_risk', label: locale === 'ar' ? 'سجل المخاطر والتفتيش' : 'Safety Risk & Inspection', icon: ShieldAlert },
     { key: 'clinic_emergency', label: locale === 'ar' ? 'العيادة والطوارئ' : 'Clinic & Emergency', icon: Siren },
     { key: 'evacuation_plan', label: locale === 'ar' ? 'خطة الإخلاء والطوارئ' : 'Evacuation Plan', icon: BellRing },
@@ -338,6 +395,7 @@ export default function HomePage() {
   ];
 
   const activeNavLabel = navItems.find((n) => n.key === activeTab)?.label ?? '';
+  const activeWorkspaceLabel = workspaces.find((w) => w.id === activeWorkspaceId)?.name;
 
   const openSafetyCount = useMemo(
     () =>
@@ -403,19 +461,21 @@ export default function HomePage() {
     return [...permitRows, ...clinicRows];
   }, [clinicLogs, permits]);
 
+  // Distinct destinations across top shortcuts
   const topShortcuts: MobileQuickAction[] = [
-    { id: 'hazard', label: 'بلاغ خطر', badge: '!', onClick: () => setActiveTab('safety_risk') },
-    { id: 'qr', label: 'مسح QR', badge: 'QR', onClick: () => setActiveTab('ready_forms') },
+    { id: 'hazard', label: 'بلاغ خطر', badge: '!', onClick: openSafetyHazardComposer },
+    { id: 'qr', label: 'مسح QR', badge: 'QR', onClick: () => openEquipmentSection('qr') },
     { id: 'inspect', label: 'فحص ميداني', badge: '✓', onClick: () => setActiveTab('risk_analysis') },
     { id: 'clinic', label: 'العيادة', badge: '+', onClick: () => setActiveTab('clinic_emergency') },
-    { id: 'permits', label: 'التصاريح', badge: 'PTW', onClick: () => setActiveTab('permits_equipment') },
+    { id: 'permits', label: 'التصاريح', badge: 'PTW', onClick: () => openEquipmentSection('permits') },
   ];
 
+  // Distinct destinations across module tiles
   const moduleTiles: MobileQuickAction[] = [
     { id: 'evac', label: 'خطة الإخلاء', badge: '🚨', onClick: () => setActiveTab('evacuation_plan') },
-    { id: 'audit', label: 'سجل التدقيق', badge: '📋', onClick: () => setActiveTab('safety_risk') },
-    { id: 'ppe', label: 'المعدات', badge: '🦺', onClick: () => setActiveTab('permits_equipment') },
-    { id: 'alarms', label: 'الإنذار', badge: '🔔', onClick: () => setActiveTab('permits_equipment') },
+    { id: 'audit', label: 'سجل التدقيق', badge: '📋', onClick: () => setActiveTab('ready_forms') },
+    { id: 'ppe', label: 'المعدات', badge: '🦺', onClick: () => openEquipmentSection('vehicles') },
+    { id: 'alarms', label: 'الإنذار', badge: '🔔', onClick: () => openEquipmentSection('alarms') },
     { id: 'training', label: 'التدريب', badge: '🎓', onClick: () => setActiveTab('training_awareness') },
     { id: 'analysis', label: 'التحليل', badge: '📊', onClick: () => setActiveTab('risk_analysis') },
     { id: 'forms', label: 'النماذج', badge: '📄', onClick: () => setActiveTab('ready_forms') },
@@ -435,7 +495,7 @@ export default function HomePage() {
 
   const mobileNavItems: MobileNavItem[] = [
     { id: 'home', label: 'الرئيسية', onClick: () => setActiveTab('safety_risk') },
-    { id: 'permits', label: 'التصاريح', onClick: () => setActiveTab('permits_equipment') },
+    { id: 'permits', label: 'التصاريح', onClick: () => openEquipmentSection('permits') },
     { id: 'map', label: 'الخريطة', onClick: () => setActiveTab('evacuation_plan') },
     { id: 'reports', label: 'التقارير', onClick: () => setActiveTab('risk_analysis') },
     { id: 'more', label: 'المزيد', onClick: () => setActiveTab('ready_forms') },
@@ -505,7 +565,7 @@ export default function HomePage() {
   return (
     <>
       <MobileOneHandedShell
-        siteName={workspaces.find((w) => w.id === activeWorkspaceId)?.name || 'الشركة التجارية للمواد الأساسية - القسطل'}
+        siteName={activeWorkspaceLabel || 'الشركة التجارية للمواد الأساسية - القسطل'}
         isOnline={isOnline}
         activePermitsCount={activePermitsCount}
         siteStatusLabel={openSafetyCount > 0 ? `${openSafetyCount} مفتوح` : 'آمن'}
@@ -513,7 +573,7 @@ export default function HomePage() {
         searchValue={mobileSearch}
         onSearchChange={setMobileSearch}
         onNewPermit={() => {
-          setActiveTab('permits_equipment');
+          openEquipmentSection('permits');
           window.dispatchEvent(new CustomEvent('safety-quick-add', { detail: { type: 'permit' } }));
         }}
         onEmergencyReport={() => {
@@ -527,6 +587,15 @@ export default function HomePage() {
         activeNav={activeMobileNav}
         navItems={mobileNavItems}
       >
+        <div className="mb-2 md:hidden">
+          <MobileNavMenu
+            workspaceLabel={activeWorkspaceLabel}
+            onOpenPermit={() => openEquipmentSection('permits')}
+            onOpenReports={() => setActiveTab('risk_analysis')}
+            onOpenShiftHandover={openSafetyHazardComposer}
+          />
+        </div>
+
         {statusBanner && (
           <div className="flex items-center justify-between rounded-xl border border-[#6ba8c2] bg-[#d6ebf5] px-3.5 py-2 text-xs font-medium text-cyan-950">
             <span>{statusBanner}</span>
