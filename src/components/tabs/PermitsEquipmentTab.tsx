@@ -191,6 +191,10 @@ openQrScanner();
 }, [qrOpenNonce, openQrScanner]);
 
 
+
+
+
+
   useEffect(() => {
     if (!autoOpenQr) return;
     openQrScanner();
