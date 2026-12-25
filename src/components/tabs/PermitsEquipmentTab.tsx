@@ -38,6 +38,8 @@ interface PermitsEquipmentTabProps {
   onSavePermits: (items: WorkPermitEntry[]) => void;
   alarms: FireAlarmEntry[];
   onSaveAlarms: (items: FireAlarmEntry[]) => void;
+  autoOpenQr?: boolean;
+  onConsumeAutoOpenQr?: () => void;
 }
 
 type SubSection = 'vehicles' | 'permits' | 'alarms' | 'water_extinguishers';
@@ -69,6 +71,8 @@ export default function PermitsEquipmentTab({
   onSavePermits,
   alarms,
   onSaveAlarms,
+  autoOpenQr = false,
+  onConsumeAutoOpenQr,
 }: PermitsEquipmentTabProps) {
   const [sub, setSub] = useState<SubSection>('vehicles');
   const [quickNotice, setQuickNotice] = useState<string>('');
@@ -168,6 +172,19 @@ export default function PermitsEquipmentTab({
     return () => stopQrCamera();
   }, [qrModalOpen, stopQrCamera]);
 
+  const openQrScanner = useCallback(() => {
+    setSub('vehicles');
+    setQrFeedback('');
+    setQrModalOpen(true);
+    setQuickNotice('وضع مسح QR نشط: أدخل الرمز أو شغّل الكاميرا.');
+  }, []);
+
+  useEffect(() => {
+    if (!autoOpenQr) return;
+    openQrScanner();
+    onConsumeAutoOpenQr?.();
+  }, [autoOpenQr, onConsumeAutoOpenQr, openQrScanner]);
+
   const handleApplyQrCode = useCallback(
     (rawCode: string) => {
       const code = rawCode.trim();
@@ -235,10 +252,7 @@ export default function PermitsEquipmentTab({
     };
 
     const onQrEvent = () => {
-      setSub('vehicles');
-      setQrFeedback('');
-      setQrModalOpen(true);
-      setQuickNotice('وضع مسح QR نشط: أدخل الرمز أو شغّل الكاميرا.');
+      openQrScanner();
     };
 
     const onQuickAddEvent = (event: Event) => {
@@ -258,7 +272,7 @@ export default function PermitsEquipmentTab({
       window.removeEventListener('safety-quick-qr', onQrEvent as EventListener);
       window.removeEventListener('safety-quick-add', onQuickAddEvent as EventListener);
     };
-  }, []);
+  }, [openQrScanner]);
 
   const handleAddVehicle = (e: React.FormEvent) => {
     e.preventDefault();
@@ -512,10 +526,7 @@ export default function PermitsEquipmentTab({
 
         <button
           type="button"
-          onClick={() => {
-            setQrFeedback('');
-            setQrModalOpen(true);
-          }}
+          onClick={openQrScanner}
           className="ms-auto inline-flex items-center gap-1.5 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-bold text-amber-900 hover:bg-amber-100"
         >
           <QrCode className="h-4 w-4" />
@@ -1038,49 +1049,3 @@ export default function PermitsEquipmentTab({
           </form>
 
           <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
-            <table className="w-full text-right text-sm">
-              <thead className="border-b border-slate-200 bg-slate-50 font-bold text-slate-700">
-                <tr>
-                  <th className="px-4 py-3">الرمز</th>
-                  <th className="px-4 py-3">التاريخ والوقت</th>
-                  <th className="px-4 py-3">اللوحة</th>
-                  <th className="px-4 py-3">النقطة / اللوب</th>
-                  <th className="px-4 py-3">الموقع المبرمج</th>
-                  <th className="px-4 py-3">القراءة الظاهرة</th>
-                  <th className="px-4 py-3">حذف</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100">
-                {alarms.length === 0 ? (
-                  <tr>
-                    <td colSpan={7} className="py-8 text-center text-slate-500">لا توجد قراءات مسجلة للوحات الإنذار.</td>
-                  </tr>
-                ) : (
-                  alarms.map((a) => (
-                    <tr key={a.id}>
-                      <td className="px-4 py-3 font-mono text-xs font-bold">{a.referenceCode}</td>
-                      <td className="px-4 py-3 text-xs">{a.createdAt} ({a.panelReadTime})</td>
-                      <td className="px-4 py-3 font-bold">{a.panelName}</td>
-                      <td className="px-4 py-3 text-xs">{a.pointAddress || '-'} / {a.loopNumber || '-'}</td>
-                      <td className="px-4 py-3 text-xs">{a.programmedLocation || '-'}</td>
-                      <td className="px-4 py-3 text-xs text-slate-700">{a.issueDisplayed || 'System Normal'}</td>
-                      <td className="px-4 py-3">
-                        <button type="button" onClick={() => onSaveAlarms(alarms.filter((x) => x.id !== a.id))} className="p-1.5 text-slate-400 hover:text-rose-600">
-                          <Trash2 className="h-4 w-4" />
-                        </button>
-                      </td>
-                    </tr>
-                  ))
-                )}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      )}
-
-      {sub === 'water_extinguishers' && (
-        <WaterAndHandheldFireModule departments={departments} zones={zones} />
-      )}
-    </div>
-  );
-}

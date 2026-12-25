@@ -138,6 +138,7 @@ export default function HomePage() {
 
   const [activeTab, setActiveTab] = useState<ActiveTabKey>('safety_risk');
   const [hasHydratedTab, setHasHydratedTab] = useState<boolean>(false);
+  const [openQrOnMount, setOpenQrOnMount] = useState<boolean>(false);
   const [mobileSearch, setMobileSearch] = useState<string>('');
   const [isOnline, setIsOnline] = useState<boolean>(true);
   const [safetyRecords, setSafetyRecords] = useState<SafetyRecord[]>([]);
@@ -375,6 +376,9 @@ export default function HomePage() {
 
   const openEquipmentSection = useCallback((section: EquipmentQuickSection) => {
     setActiveTab('permits_equipment');
+    if (section === 'qr') {
+      setOpenQrOnMount(true);
+    }
     if (typeof window !== 'undefined') {
       window.dispatchEvent(new CustomEvent('safety-quick-section', { detail: { section } }));
       if (section === 'qr') {
@@ -531,6 +535,8 @@ export default function HomePage() {
           onSavePermits={handleSavePermits}
           alarms={alarms}
           onSaveAlarms={handleSaveAlarms}
+          autoOpenQr={openQrOnMount}
+          onConsumeAutoOpenQr={() => setOpenQrOnMount(false)}
         />
       )}
       {activeTab === 'training_awareness' && (
@@ -593,6 +599,7 @@ export default function HomePage() {
             onOpenPermit={() => openEquipmentSection('permits')}
             onOpenReports={() => setActiveTab('risk_analysis')}
             onOpenShiftHandover={openSafetyHazardComposer}
+            onOpenQr={() => openEquipmentSection('qr')}
           />
         </div>
 
