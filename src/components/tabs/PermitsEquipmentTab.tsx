@@ -562,8 +562,8 @@ export default function PermitsEquipmentTab({
                 <FileText className="h-4 w-4" />
                 طباعة النموذج / PDF
               </button>
-            </div>
-          </div>
+      </div>
+    </div>
 
           <form onSubmit={handleAddVehicle} className="space-y-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
@@ -642,8 +642,8 @@ export default function PermitsEquipmentTab({
                   placeholder="INSP-01"
                   className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
                 />
-              </div>
-            </div>
+      </div>
+    </div>
 
             <div className="grid grid-cols-1 gap-4 border-t border-slate-100 pt-2 md:grid-cols-2">
               <div className="space-y-2.5 rounded-xl border border-slate-200 bg-slate-50 p-4">
@@ -719,8 +719,8 @@ export default function PermitsEquipmentTab({
                     <option value="erroneous_load">خلل في ترتيب/تثبيت الحمولة</option>
                     <option value="both">حمولة زائدة + خلل في التثبيت</option>
                   </select>
-                </div>
-              </div>
+      </div>
+    </div>
 
               <div className="space-y-2.5 rounded-xl border border-slate-200 bg-slate-50 p-4">
                 <h3 className="text-xs font-extrabold text-slate-900">رابعاً: تجهيزات الطوارئ والسلامة البيئية</h3>
@@ -744,8 +744,8 @@ export default function PermitsEquipmentTab({
                   <input type="checkbox" checked={exhaustEmissionsOk} onChange={(e) => setExhaustEmissionsOk(e.target.checked)} />
                   سلامة انبعاثات العادم والبيئة
                 </label>
-              </div>
-            </div>
+      </div>
+    </div>
 
             <div className="grid grid-cols-1 items-end gap-4 rounded-xl border border-amber-200 bg-amber-50/60 p-4 md:grid-cols-3">
               <div>
@@ -831,8 +831,8 @@ export default function PermitsEquipmentTab({
                 )}
               </tbody>
             </table>
-          </div>
-        </div>
+      </div>
+    </div>
       )}
 
       {sub === 'permits' && (
@@ -907,8 +907,8 @@ export default function PermitsEquipmentTab({
                   placeholder="طفاية حريق، عزل الطاقة، معدات وقاية..."
                   className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
                 />
-              </div>
-            </div>
+      </div>
+    </div>
             <div className="flex justify-end">
               <button type="submit" className="rounded-xl bg-slate-900 px-5 py-2 text-sm font-bold text-white hover:bg-slate-800">
                 حفظ تصريح العمل
@@ -953,8 +953,8 @@ export default function PermitsEquipmentTab({
                 )}
               </tbody>
             </table>
-          </div>
-        </div>
+      </div>
+    </div>
       )}
 
       {sub === 'alarms' && (
@@ -962,7 +962,7 @@ export default function PermitsEquipmentTab({
           <form onSubmit={handleAddAlarm} className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <h3 className="flex items-center gap-2 text-base font-extrabold text-slate-900">
               <BellRing className="h-5 w-5 text-rose-600" />
-              سجل فحص لوحات الإنذار المبكر والنقاط المعنونة
+              سجل فحص لوحات الإنذار والطفايات
             </h3>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
               <div>
@@ -1039,8 +1039,8 @@ export default function PermitsEquipmentTab({
                   placeholder="مثال: SYSTEM NORMAL أو TROUBLE LOOP 1 DETECTOR 14"
                   className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
                 />
-              </div>
-            </div>
+      </div>
+    </div>
             <div className="flex justify-end">
               <button type="submit" className="rounded-xl bg-rose-600 px-5 py-2 text-sm font-bold text-white hover:bg-rose-700">
                 حفظ قراءة لوحة الإنذار
@@ -1049,3 +1049,9 @@ export default function PermitsEquipmentTab({
           </form>
 
           <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
+      </div>
+    </div>
+      )}
+    </div>
+  );
+}
