@@ -220,7 +220,7 @@ return (
         <button
           type="button"
           onClick={() => printWaterFireSection(sectionRef.current)}
-          className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-slate-800 shadow-sm hover:bg-slate-50"
+          className="bg-slate-900 text-white hover:bg-slate-800 border border-slate-900 px-3 py-1.5 rounded-lg text-sm font-medium shadow-sm inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-slate-800 shadow-sm hover:bg-slate-50"
         >
           طباعة التقرير
         </button>
