@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   BellRing,
   CheckCircle2,
@@ -68,6 +68,7 @@ export default function PermitsEquipmentTab({
   onSaveAlarms,
 }: PermitsEquipmentTabProps) {
   const [sub, setSub] = useState<SubSection>('vehicles');
+  const [quickNotice, setQuickNotice] = useState<string>('');
 
   const [vehId, setVehId] = useState('');
   const [vehCat, setVehCat] = useState<VehicleCategory>('freight_distribution');
@@ -117,6 +118,48 @@ export default function PermitsEquipmentTab({
   const [programmedLocation, setProgrammedLocation] = useState('');
   const [issueDisplayed, setIssueDisplayed] = useState('');
   const [alarmStatus, setAlarmStatus] = useState<FireAlarmEntry['status']>('ok');
+
+  useEffect(() => {
+    const onSectionEvent = (event: Event) => {
+      const section = (event as CustomEvent<{ section?: string }>).detail?.section;
+      if (section === 'alarms') {
+        setSub('alarms');
+        setQuickNotice('تم الانتقال إلى سجل لوحات الإنذار المبكر.');
+      } else if (section === 'vehicles') {
+        setSub('vehicles');
+        setQuickNotice('تم الانتقال إلى فحص المركبات والمعدات.');
+      } else if (section === 'permits') {
+        setSub('permits');
+        setQuickNotice('تم الانتقال إلى تصاريح العمل.');
+      } else if (section === 'water_extinguishers') {
+        setSub('water_extinguishers');
+        setQuickNotice('تم الانتقال إلى النظام المائي والمرشات والطفايات.');
+      }
+    };
+
+    const onQrEvent = () => {
+      setSub('vehicles');
+      setQuickNotice('وضع مسح QR: أدخل أو اختر رقم المركبة / المعدة لفحصها.');
+    };
+
+    const onQuickAddEvent = (event: Event) => {
+      const type = (event as CustomEvent<{ type?: string }>).detail?.type;
+      if (type === 'permit') {
+        setSub('permits');
+        setQuickNotice('جاهز لإصدار تصريح عمل جديد.');
+      }
+    };
+
+    window.addEventListener('safety-quick-section', onSectionEvent as EventListener);
+    window.addEventListener('safety-quick-qr', onQrEvent as EventListener);
+    window.addEventListener('safety-quick-add', onQuickAddEvent as EventListener);
+
+    return () => {
+      window.removeEventListener('safety-quick-section', onSectionEvent as EventListener);
+      window.removeEventListener('safety-quick-qr', onQrEvent as EventListener);
+      window.removeEventListener('safety-quick-add', onQuickAddEvent as EventListener);
+    };
+  }, []);
 
   const handleAddVehicle = (e: React.FormEvent) => {
     e.preventDefault();
@@ -245,6 +288,15 @@ export default function PermitsEquipmentTab({
 
   return (
     <div className="space-y-6">
+      {quickNotice && (
+        <div className="flex items-center justify-between rounded-xl border border-amber-200 bg-amber-50 px-4 py-2 text-xs font-bold text-amber-900">
+          <span>{quickNotice}</span>
+          <button type="button" onClick={() => setQuickNotice('')} className="text-amber-700 hover:text-amber-950">
+            ✕
+          </button>
+        </div>
+      )}
+
       <div className="flex flex-wrap items-center gap-2 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm">
         <button
           type="button"
@@ -699,158 +751,4 @@ export default function PermitsEquipmentTab({
                       <td className="py-3 px-4 font-mono text-xs font-bold">{p.referenceCode}</td>
                       <td className="py-3 px-4 text-xs">{p.createdAt}</td>
                       <td className="py-3 px-4 font-bold">{p.permitType}</td>
-                      <td className="py-3 px-4 text-xs">{p.executorType === 'internal' ? 'داخلي: ' : 'خارجي: '}{p.executorName}</td>
-                      <td className="py-3 px-4 text-xs">{p.departmentName} - {p.zoneName}</td>
-                      <td className="py-3 px-4 text-xs text-slate-600">{p.safetyPrecautions || '-'}</td>
-                      <td className="py-3 px-4">
-                        <button type="button" onClick={() => onSavePermits(permits.filter((x) => x.id !== p.id))} className="p-1.5 text-slate-400 hover:text-rose-600">
-                          <Trash2 className="w-4 h-4" />
-                        </button>
-                      </td>
-                    </tr>
-                  ))
-                )}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      )}
-
-      {sub === 'alarms' && (
-        <div className="space-y-6">
-          <form onSubmit={handleAddAlarm} className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-            <h3 className="text-base font-extrabold text-slate-900 flex items-center gap-2">
-              <BellRing className="w-5 h-5 text-rose-600" />
-              سجل فحص لوحات الإنذار المبكر والنقاط المعنونة
-            </h3>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">* اسم اللوحة</label>
-                <input
-                  type="text"
-                  required
-                  value={panelName}
-                  onChange={(e) => setPanelName(e.target.value)}
-                  placeholder="اللوحة الرئيسية / اللوحة الفرعية"
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">تصنيف اللوحة</label>
-                <select
-                  value={isMainPanel ? 'main' : 'sub'}
-                  onChange={(e) => setIsMainPanel(e.target.value === 'main')}
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white"
-                >
-                  <option value="main">لوحة رئيسية</option>
-                  <option value="sub">لوحة فرعية</option>
-                </select>
-              </div>
-              <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">رقم النقطة المعنونة (Point)</label>
-                <input
-                  type="text"
-                  value={pointAddress}
-                  onChange={(e) => setPointAddress(e.target.value)}
-                  placeholder="مثال: Z01-D014"
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">رقم اللوب (Loop)</label>
-                <input
-                  type="text"
-                  value={loopNumber}
-                  onChange={(e) => setLoopNumber(e.target.value)}
-                  placeholder="Loop 1"
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">التسمية / المنطقة المبرمجة على اللوحة</label>
-                <input
-                  type="text"
-                  value={programmedLocation}
-                  onChange={(e) => setProgrammedLocation(e.target.value)}
-                  placeholder="مثال: مستودع رقم 2 - المدخل الشرقي"
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">حالة القراءة</label>
-                <select
-                  value={alarmStatus}
-                  onChange={(e) => setAlarmStatus(e.target.value as FireAlarmEntry['status'])}
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white"
-                >
-                  <option value="ok">سليمة (Normal / OK)</option>
-                  <option value="needs_maintenance">تحتاج صيانة</option>
-                  <option value="faulty">عطل / قراءة خطأ (Fault)</option>
-                  <option value="out_of_service">خارج الخدمة</option>
-                </select>
-              </div>
-              <div className="md:col-span-3">
-                <label className="block text-xs font-bold text-slate-700 mb-1">نص القراءة / العطل الظاهر على شاشة اللوحة</label>
-                <input
-                  type="text"
-                  value={issueDisplayed}
-                  onChange={(e) => setIssueDisplayed(e.target.value)}
-                  placeholder="مثال: SYSTEM NORMAL أو TROUBLE LOOP 1 DETECTOR 14"
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
-                />
-              </div>
-            </div>
-            <div className="flex justify-end">
-              <button type="submit" className="px-5 py-2 rounded-xl text-sm font-bold bg-rose-600 text-white hover:bg-rose-700">
-                حفظ قراءة لوحة الإنذار
-              </button>
-            </div>
-          </form>
-
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
-            <table className="w-full text-sm text-right">
-              <thead className="bg-slate-50 border-b border-slate-200 font-bold text-slate-700">
-                <tr>
-                  <th className="py-3 px-4">الرمز</th>
-                  <th className="py-3 px-4">التاريخ والوقت</th>
-                  <th className="py-3 px-4">اللوحة</th>
-                  <th className="py-3 px-4">النقطة / اللوب</th>
-                  <th className="py-3 px-4">الموقع المبرمج</th>
-                  <th className="py-3 px-4">القراءة الظاهرة</th>
-                  <th className="py-3 px-4">حذف</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100">
-                {alarms.length === 0 ? (
-                  <tr>
-                    <td colSpan={7} className="py-8 text-center text-slate-500">لا توجد قراءات مسجلة للوحات الإنذار.</td>
-                  </tr>
-                ) : (
-                  alarms.map((a) => (
-                    <tr key={a.id}>
-                      <td className="py-3 px-4 font-mono text-xs font-bold">{a.referenceCode}</td>
-                      <td className="py-3 px-4 text-xs">{a.createdAt} ({a.panelReadTime})</td>
-                      <td className="py-3 px-4 font-bold">{a.panelName}</td>
-                      <td className="py-3 px-4 text-xs">{a.pointAddress || '-'} / {a.loopNumber || '-'}</td>
-                      <td className="py-3 px-4 text-xs">{a.programmedLocation || '-'}</td>
-                      <td className="py-3 px-4 text-xs text-slate-700">{a.issueDisplayed || 'System Normal'}</td>
-                      <td className="py-3 px-4">
-                        <button type="button" onClick={() => onSaveAlarms(alarms.filter((x) => x.id !== a.id))} className="p-1.5 text-slate-400 hover:text-rose-600">
-                          <Trash2 className="w-4 h-4" />
-                        </button>
-                      </td>
-                    </tr>
-                  ))
-                )}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      )}
-
-      {sub === 'water_extinguishers' && (
-        <WaterAndHandheldFireModule departments={departments} zones={zones} />
-      )}
-    </div>
-  );
-}
+                      <td className="py-3 px-4 text-xs">{p.executorType === 'internal' ? 'داخ
