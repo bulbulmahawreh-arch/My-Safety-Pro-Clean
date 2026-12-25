@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState , useId} from 'react';
+import React, { useRef,  useEffect, useState , useId} from 'react';
 import {
   Droplets,
   Flame,
@@ -52,6 +52,58 @@ const DEFAULT_SPRINKLER: SprinklerSystemConfig = {
   lastFlushDate: new Date().toISOString().slice(0, 10),
   notes: 'فحص دوري للمضخات والمحبس الرئيسي والمرشات في المستودعات والممرات',
 };
+
+
+function printWaterFireSection(fallbackEl: HTMLElement | null) {
+  const source = document.getElementById("water-fire-report") || fallbackEl;
+  if (!source) {
+    window.print();
+    return;
+  }
+
+  const clone = source.cloneNode(true) as HTMLElement;
+  clone.querySelectorAll("button, .print\\:hidden").forEach((el) => el.remove());
+
+  const header = clone.querySelector(".print-only-header") as HTMLElement | null;
+  if (header) {
+    header.classList.remove("hidden");
+    header.style.display = "block";
+  } else {
+    const h = document.createElement("div");
+    h.style.cssText = "margin-bottom:12px;border-bottom:2px solid #0f172a;padding-bottom:8px;text-align:right;";
+    h.innerHTML = '<h2 style="margin:0;font-size:16px;font-weight:700;">\u062a\u0642\u0631\u064a\u0631 \u0627\u0644\u0646\u0638\u0627\u0645 \u0627\u0644\u0645\u0627\u0626\u064a \u0648\u0627\u0644\u0645\u0631\u0634\u0627\u062a \u0648\u0627\u0644\u0637\u0641\u0627\u064a\u0627\u062a</h2><p style="margin:4px 0 0;font-size:12px;color:#475569;">' + new Date().toLocaleDateString("ar-JO") + '</p>';
+    clone.prepend(h);
+  }
+
+  const win = window.open("", "_blank", "width=960,height=720");
+  if (!win) {
+    window.print();
+    return;
+  }
+
+  win.document.open();
+  win.document.write(`<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <title>\u062a\u0642\u0631\u064a\u0631 \u0627\u0644\u0646\u0638\u0627\u0645 \u0627\u0644\u0645\u0627\u0626\u064a \u0648\u0627\u0644\u0637\u0641\u0627\u064a\u0627\u062a</title>
+  <style>
+    @page { size: A4 portrait; margin: 12mm; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif; color: #0f172a; margin: 0; direction: rtl; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    th, td { border: 1px solid #cbd5e1; padding: 6px 8px; font-size: 12px; text-align: right; }
+    tr, table, .rounded-2xl { break-inside: avoid; page-break-inside: avoid; }
+  </style>
+</head>
+<body>${clone.outerHTML}</body>
+</html>`);
+  win.document.close();
+  win.focus();
+  setTimeout(() => {
+    win.print();
+    win.close();
+  }, 250);
+}
 
 export default function WaterAndHandheldFireModule({
   departments,
@@ -138,8 +190,9 @@ export default function WaterAndHandheldFireModule({
   const validCount = extinguishers.filter((e) => e.status === 'valid').length;
   const alertCount = extinguishers.filter((e) => e.status !== 'valid').length;
 
-  return (
-    <div className="space-y-6">
+    const sectionRef = useRef<HTMLDivElement | null>(null);
+return (
+    <div ref={sectionRef} className="space-y-6">
       {savedNotice && (
         <div className="bg-emerald-50 border border-emerald-200 text-emerald-900 px-4 py-2.5 rounded-xl text-xs font-bold flex items-center justify-between">
           <span>{savedNotice}</span>
@@ -166,7 +219,7 @@ export default function WaterAndHandheldFireModule({
       <div className="mb-3 flex justify-end print:hidden">
         <button
           type="button"
-          onClick={() => window.print()}
+          onClick={() => printWaterFireSection(sectionRef.current)}
           className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-slate-800 shadow-sm hover:bg-slate-50"
         >
           طباعة التقرير
