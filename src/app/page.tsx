@@ -158,7 +158,6 @@ export default function HomePage() {
   const resolvedWorkspaceId = activeWorkspaceId?.trim() || 'default';
   const supabaseReady = isSupabaseConfigured();
 
-  // Persist & restore activeTab across F5 reloads
   useEffect(() => {
     if (typeof window === 'undefined') return;
     try {
@@ -379,7 +378,7 @@ export default function HomePage() {
     if (typeof window !== 'undefined') {
       window.dispatchEvent(new CustomEvent('safety-quick-section', { detail: { section } }));
       if (section === 'qr') {
-      setQrOpenNonce((prev) => prev + 1);
+        setQrOpenNonce((prev) => prev + 1);
         window.dispatchEvent(new CustomEvent('safety-quick-qr'));
       }
     }
@@ -463,7 +462,6 @@ export default function HomePage() {
     return [...permitRows, ...clinicRows];
   }, [clinicLogs, permits]);
 
-  // Distinct destinations across top shortcuts
   const topShortcuts: MobileQuickAction[] = [
     { id: 'hazard', label: 'بلاغ خطر', badge: '!', onClick: openSafetyHazardComposer },
     { id: 'qr', label: 'مسح QR', badge: 'QR', onClick: () => openEquipmentSection('qr') },
@@ -472,7 +470,6 @@ export default function HomePage() {
     { id: 'permits', label: 'التصاريح', badge: 'PTW', onClick: () => openEquipmentSection('permits') },
   ];
 
-  // Distinct destinations across module tiles
   const moduleTiles: MobileQuickAction[] = [
     { id: 'evac', label: 'خطة الإخلاء', badge: '🚨', onClick: () => setActiveTab('evacuation_plan') },
     { id: 'audit', label: 'سجل التدقيق', badge: '📋', onClick: () => setActiveTab('ready_forms') },
@@ -533,6 +530,7 @@ export default function HomePage() {
           onSavePermits={handleSavePermits}
           alarms={alarms}
           onSaveAlarms={handleSaveAlarms}
+          qrOpenNonce={qrOpenNonce}
         />
       )}
       {activeTab === 'training_awareness' && (
