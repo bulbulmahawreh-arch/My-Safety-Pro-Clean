@@ -9,6 +9,7 @@ interface MobileNavMenuProps {
   onOpenPermit?: () => void;
   onOpenReports?: () => void;
   onOpenShiftHandover?: () => void;
+  onOpenQr?: () => void;
 }
 
 export default function MobileNavMenu({
@@ -17,6 +18,7 @@ export default function MobileNavMenu({
   onOpenPermit,
   onOpenReports,
   onOpenShiftHandover,
+  onOpenQr,
 }: MobileNavMenuProps) {
   const { locale, dict } = useLanguage();
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -24,6 +26,15 @@ export default function MobileNavMenu({
   const closeMenu = () => {
     setDrawerOpen(false);
     onClose?.();
+  };
+
+  const handleQrClick = () => {
+    if (onOpenQr) {
+      onOpenQr();
+    } else if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('safety-quick-qr'));
+    }
+    closeMenu();
   };
 
   return (
@@ -68,6 +79,14 @@ export default function MobileNavMenu({
             className="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-start text-sm font-medium text-slate-800 hover:bg-slate-50"
           >
             {locale === 'ar' ? 'التقارير والمؤشرات' : 'Reports & KPIs'}
+          </button>
+
+          <button
+            type="button"
+            onClick={handleQrClick}
+            className="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-start text-sm font-medium text-slate-800 hover:bg-slate-50"
+          >
+            {locale === 'ar' ? 'مسح QR' : 'Scan QR'}
           </button>
         </nav>
       )}
