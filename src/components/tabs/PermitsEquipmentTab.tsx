@@ -1180,6 +1180,11 @@ if (matchedVehicle) {
       </div>
     </div>
       )}
+      {sub === 'water_extinguishers' && (
+        <div className="space-y-4">
+          <WaterAndHandheldFireModule departments={departments} zones={zones} />
+        </div>
+      )}
     </div>
   );
 }
