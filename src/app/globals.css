@@ -323,3 +323,14 @@ button[type="submit"]:hover,
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* water-fire-print */
+@media print {
+  body * { visibility: hidden; }
+  #water-fire-report, #water-fire-report * { visibility: visible; }
+  #water-fire-report {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+  }
+}
