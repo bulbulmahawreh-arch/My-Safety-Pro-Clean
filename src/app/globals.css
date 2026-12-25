@@ -326,21 +326,32 @@ button[type="submit"]:hover,
 
 /* water-fire-print */
 @media print {
-  @page { size: A4 portrait; margin: 12mm; }
+  @page { size: A4 portrait; margin: 10mm; }
+  html, body, #__next, main, [class*="overflow"] {
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+    transform: none !important;
+  }
   body * { visibility: hidden; }
-  #water-fire-report, #water-fire-report * { visibility: visible; }
+  #water-fire-report, #water-fire-report * {
+    visibility: visible !important;
+  }
   #water-fire-report {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    padding: 0;
-    margin: 0;
+    position: static !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
   }
   #water-fire-report .print-only-header {
     display: block !important;
     margin-bottom: 12px;
     border-bottom: 2px solid #0f172a;
     padding-bottom: 8px;
+  }
+  #water-fire-report .print\:hidden,
+  #water-fire-report button {
+    display: none !important;
   }
   #water-fire-report table,
   #water-fire-report tr,
