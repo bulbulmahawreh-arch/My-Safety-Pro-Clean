@@ -326,11 +326,27 @@ button[type="submit"]:hover,
 
 /* water-fire-print */
 @media print {
+  @page { size: A4 portrait; margin: 12mm; }
   body * { visibility: hidden; }
   #water-fire-report, #water-fire-report * { visibility: visible; }
   #water-fire-report {
     position: absolute;
     inset: 0;
     width: 100%;
+    padding: 0;
+    margin: 0;
+  }
+  #water-fire-report .print-only-header {
+    display: block !important;
+    margin-bottom: 12px;
+    border-bottom: 2px solid #0f172a;
+    padding-bottom: 8px;
+  }
+  #water-fire-report table,
+  #water-fire-report tr,
+  #water-fire-report .rounded-2xl {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 }
+/* end-water-fire-print */

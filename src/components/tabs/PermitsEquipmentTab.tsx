@@ -1182,6 +1182,17 @@ if (matchedVehicle) {
       )}
       {sub === 'water_extinguishers' && (
         <div id="water-fire-report" className="space-y-4">
+          <div className="print-only-header hidden text-right">
+            <div className="flex items-center justify-between">
+              <div>
+                <h2 className="text-base font-bold text-slate-900">تقرير النظام المائي والمرشات والطفايات</h2>
+                <p className="text-xs text-slate-600">الشركة التجارية للمواد الأساسية - مجموعة شعبان (القسطل)</p>
+              </div>
+              <div className="text-xs text-slate-600">
+                {new Date().toLocaleDateString("ar-JO")}
+              </div>
+            </div>
+          </div>
           <WaterAndHandheldFireModule departments={departments} zones={zones} />
         </div>
       )}
