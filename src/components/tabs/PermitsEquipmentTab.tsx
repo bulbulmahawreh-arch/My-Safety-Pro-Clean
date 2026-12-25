@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
+import BackupControls from "@/components/BackupControls";
   BellRing,
   Camera,
   CheckCircle2,
@@ -1181,7 +1182,8 @@ if (matchedVehicle) {
     </div>
       )}
       {sub === 'water_extinguishers' && (
-        <div id="water-fire-report" className="space-y-4">
+        <div className="flex justify-end mb-2 print:hidden"><BackupControls /></div>
+<div id="water-fire-report" className="space-y-4">
           <div className="print-only-header hidden text-right">
             <div className="flex items-center justify-between">
               <div>
