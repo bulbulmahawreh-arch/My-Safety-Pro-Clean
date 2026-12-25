@@ -583,29 +583,6 @@ if (matchedVehicle) {
             </div>
           )}
 
-          {cameras.length > 0 && (
-            <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center">
-              <label className="text-xs font-bold text-slate-700">الكاميرا المختارة:</label>
-              <select
-                value={selectedCameraId}
-                onChange={(e) => {
-                  const id = e.target.value;
-                  setSelectedCameraId(id);
-                  if (cameraActive) {
-                    void startQrCamera(id);
-                  }
-                }}
-                className="rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-800"
-              >
-                {cameras.map((cam) => (
-                  <option key={cam.deviceId} value={cam.deviceId}>
-                    {cam.label}
-                  </option>
-                ))}
-              </select>
-            </div>
-          )}
-
           <video
             ref={videoRef}
             playsInline
