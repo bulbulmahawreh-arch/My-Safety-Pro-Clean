@@ -106,8 +106,12 @@ const readAttachmentFile = (file: File): Promise<SafetyAttachment> => {
   });
 };
 
-const extractPhoneFromEntry = (item: ClinicEntryWithContact): string => {
-  const direct = item.phone || item.contactPhone || item.patientPhone || '';
+const extractPhoneFromEntry = (
+  item: ClinicEntryWithContact,
+  override?: { fullName?: string; phone?: string; queueNumber?: string }
+): string => {
+  const direct =
+    override?.phone || item.phone || item.contactPhone || item.patientPhone || '';
   if (direct.trim()) return direct.trim();
 
   const combinedText = `${item.summary || ''} ${item.firstAidGiven || ''}`;
@@ -115,8 +119,12 @@ const extractPhoneFromEntry = (item: ClinicEntryWithContact): string => {
   return match ? match[0] : '';
 };
 
-const extractNameFromEntry = (item: ClinicEntryWithContact): string => {
+const extractNameFromEntry = (
+  item: ClinicEntryWithContact,
+  override?: { fullName?: string; phone?: string; queueNumber?: string }
+): string => {
   return (
+    override?.fullName ||
     item.fullName ||
     item.patientName ||
     item.locationZone ||
@@ -154,6 +162,13 @@ export default function ClinicEmergencyTab({
   const [needsActionOnly, setNeedsActionOnly] = useState(false);
   const [feedbackMessage, setFeedbackMessage] = useState<string>('');
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [contactOverrides, setContactOverrides] = useState<
+    Record<string, { fullName?: string; phone?: string; queueNumber?: string }>
+  >({});
+  const [editingContactId, setEditingContactId] = useState<string | null>(null);
+  const [editName, setEditName] = useState('');
+  const [editPhone, setEditPhone] = useState('');
+  const [editQueue, setEditQueue] = useState('');
 
   const todayStr = getTodayDateString();
 
@@ -196,22 +211,47 @@ export default function ClinicEmergencyTab({
     }, 4000);
   };
 
+  const openContactEditor = (item: ClinicEntryWithContact) => {
+    const ov = contactOverrides[item.id] || {};
+    setEditingContactId(item.id);
+    setEditName(ov.fullName ?? item.fullName ?? item.patientName ?? '');
+    setEditPhone(ov.phone ?? extractPhoneFromEntry(item, ov));
+    setEditQueue(String(ov.queueNumber ?? item.queueNumber ?? ''));
+  };
+
+  const saveContactEditor = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!editingContactId) return;
+    setContactOverrides((prev) => ({
+      ...prev,
+      [editingContactId]: {
+        fullName: editName.trim() || undefined,
+        phone: editPhone.trim() || undefined,
+        queueNumber: editQueue.trim() || undefined,
+      },
+    }));
+    showFeedback('تم حفظ بيانات التواصل والدور لهذا السجل.');
+    setEditingContactId(null);
+  };
+
   const handleWhatsAppAction = (
     item: ClinicEntryWithContact,
     type: WhatsAppMessageType
   ) => {
-    const phone = extractPhoneFromEntry(item);
+    const ov = contactOverrides[item.id];
+    const phone = extractPhoneFromEntry(item, ov);
     const normalized = normalizePhoneForWhatsApp(phone);
     if (!normalized) {
       showFeedback('تعذر فتح واتساب: لا يوجد رقم هاتف أردني صالح في هذا السجل.');
       return;
     }
 
-    const fullName = extractNameFromEntry(item);
+    const fullName = extractNameFromEntry(item, ov);
+    const queueRef = ov?.queueNumber || item.queueNumber || item.caseCode;
     const opened = openWhatsAppNotification(
       phone,
       fullName,
-      item.queueNumber || item.caseCode,
+      queueRef,
       type
     );
 
@@ -227,15 +267,17 @@ export default function ClinicEmergencyTab({
   };
 
   const handleCopyMessage = async (item: ClinicEntryWithContact) => {
-    const phone = extractPhoneFromEntry(item);
-    const fullName = extractNameFromEntry(item);
+    const ov = contactOverrides[item.id];
+    const phone = extractPhoneFromEntry(item, ov);
+    const fullName = extractNameFromEntry(item, ov);
+    const queueRef = ov?.queueNumber || item.queueNumber || item.caseCode;
     const type: WhatsAppMessageType =
       item.status === 'Follow-up' || item.status === 'Escalated' ? 'follow_up' : 'called';
 
     const copied = await copyWhatsAppMessage({
       phone: phone || '0790000000',
       fullName,
-      queueNumber: item.queueNumber || item.caseCode,
+      queueNumber: queueRef,
       type,
     });
 
@@ -726,8 +768,11 @@ export default function ClinicEmergencyTab({
             ) : (
               filteredLogs.map((rawItem) => {
                 const item = rawItem as ClinicEntryWithContact;
+                const ov = contactOverrides[item.id];
                 const actionNeeded = isNeedsFollowUp(item);
-                const hasValidPhone = Boolean(normalizePhoneForWhatsApp(extractPhoneFromEntry(item)));
+                const hasValidPhone = Boolean(
+                  normalizePhoneForWhatsApp(extractPhoneFromEntry(item, ov))
+                );
                 const isCopied = copiedId === item.id;
 
                 return (
@@ -853,6 +898,15 @@ export default function ClinicEmergencyTab({
 
                         <button
                           type="button"
+                          onClick={() => openContactEditor(item)}
+                          title="إضافة أو تعديل رقم واتساب والدور"
+                          className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 transition"
+                        >
+                          <span>رقم</span>
+                        </button>
+
+                        <button
+                          type="button"
                           onClick={() => onDeleteLog(item.id)}
                           title="حذف السجل"
                           className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition"
@@ -868,6 +922,85 @@ export default function ClinicEmergencyTab({
           </tbody>
         </table>
       </div>
+
+      {editingContactId && (
+        <div className="fixed inset-0 z-50 bg-slate-900/40 flex items-center justify-center p-4">
+          <form
+            onSubmit={saveContactEditor}
+            className="bg-white w-full max-w-md rounded-2xl border border-slate-200 shadow-xl p-5 space-y-4"
+          >
+            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+              <h4 className="text-sm font-bold text-slate-900">
+                إضافة / تعديل رقم واتساب والدور
+              </h4>
+              <button
+                type="button"
+                onClick={() => setEditingContactId(null)}
+                className="text-slate-400 hover:text-slate-700"
+                aria-label="إغلاق"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="space-y-3">
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">اسم المراجع</label>
+                <input
+                  type="text"
+                  value={editName}
+                  onChange={(e) => setEditName(e.target.value)}
+                  placeholder="مثال: محمود أحمد"
+                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">
+                  رقم واتساب أردني
+                </label>
+                <input
+                  dir="ltr"
+                  type="tel"
+                  required
+                  value={editPhone}
+                  onChange={(e) => setEditPhone(e.target.value)}
+                  placeholder="079xxxxxxx أو 96279xxxxxxx"
+                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">رقم الدور</label>
+                <input
+                  dir="ltr"
+                  type="text"
+                  value={editQueue}
+                  onChange={(e) => setEditQueue(e.target.value)}
+                  placeholder="مثال: 12"
+                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <div className="flex items-center justify-end gap-2 pt-2">
+              <button
+                type="button"
+                onClick={() => setEditingContactId(null)}
+                className="px-4 py-2 rounded-xl text-xs font-bold border border-slate-300 text-slate-700 hover:bg-slate-50"
+              >
+                إلغاء
+              </button>
+              <button
+                type="submit"
+                className="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white hover:bg-indigo-700"
+              >
+                حفظ وتفعيل واتساب
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
     </div>
   );
 }
