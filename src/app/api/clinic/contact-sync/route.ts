@@ -1,64 +1,69 @@
-﻿import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
+import { createClient } from '@supabase/supabase-js';
 
-interface ContactSyncBody {
-  entryId?: string;
-  patientName?: string;
-  patientPhone?: string;
-  queueNumber?: string;
-  lastWhatsAppType?: string;
-  lastWhatsAppAt?: string;
-}
+export const runtime = 'nodejs';
+export const dynamic = 'force-dynamic';
+
+const UUID_REGEX =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 export async function POST(req: NextRequest) {
-  let body: ContactSyncBody;
   try {
-    body = (await req.json()) as ContactSyncBody;
-  } catch {
-    return NextResponse.json({ ok: false, error: 'Invalid JSON payload' }, { status: 400 });
-  }
+    const body = await req.json().catch(() => null);
+    if (!body || typeof body.entryId !== 'string') {
+      return NextResponse.json(
+        { ok: false, synced: false, error: 'entryId is required' },
+        { status: 400 }
+      );
+    }
 
-  if (!body?.entryId || typeof body.entryId !== 'string') {
-    return NextResponse.json({ ok: false, error: 'entryId is required' }, { status: 400 });
-  }
+    const entryId = body.entryId.trim();
+    if (!UUID_REGEX.test(entryId)) {
+      return NextResponse.json(
+        { ok: false, synced: false, error: 'Invalid UUID format for entryId' },
+        { status: 400 }
+      );
+    }
 
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+    const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
+    const key = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
+    if (!url || !key) {
+      return NextResponse.json(
+        { ok: false, synced: false, error: 'Supabase server credentials missing' },
+        { status: 500 }
+      );
+    }
 
-  if (!supabaseUrl || !serviceKey) {
-    return NextResponse.json({
-      ok: true,
-      synced: false,
-      mode: 'local-only',
-      entryId: body.entryId,
+    const supabase = createClient(url, key, {
+      auth: { persistSession: false, autoRefreshToken: false },
     });
-  }
 
-  try {
-    const endpoint = `${supabaseUrl.replace(/\/+$/, '')}/rest/v1/clinic_logs?id=eq.${encodeURIComponent(body.entryId)}`;
-    const patchPayload = {
+    const patch: Record<string, unknown> = {
       patient_name: body.patientName ?? null,
       patient_phone: body.patientPhone ?? null,
       queue_number: body.queueNumber ?? null,
       last_whatsapp_type: body.lastWhatsAppType ?? null,
-      last_whatsapp_at: body.lastWhatsAppAt ?? null,
+      last_whatsapp_at: body.lastWhatsAppAt ?? new Date().toISOString(),
     };
 
-    const response = await fetch(endpoint, {
-      method: 'PATCH',
-      headers: {
-        'Content-Type': 'application/json',
-        apikey: serviceKey,
-        Authorization: `Bearer ${serviceKey}`,
-        Prefer: 'return=minimal',
-      },
-      body: JSON.stringify(patchPayload),
-    });
+    const { data, error } = await supabase
+      .from('clinic_logs')
+      .update(patch)
+      .eq('id', entryId)
+      .select('id')
+      .maybeSingle();
 
-    if (!response.ok) {
-      const details = await response.text();
+    if (error) {
       return NextResponse.json(
-        { ok: false, synced: false, error: 'Supabase update failed', details },
-        { status: 502 }
+        { ok: false, synced: false, error: 'Supabase update failed', details: error },
+        { status: 500 }
+      );
+    }
+
+    if (!data) {
+      return NextResponse.json(
+        { ok: false, synced: false, error: 'Clinic log entry not found', entryId },
+        { status: 404 }
       );
     }
 
@@ -66,14 +71,14 @@ export async function POST(req: NextRequest) {
       ok: true,
       synced: true,
       mode: 'supabase',
-      entryId: body.entryId,
+      entryId: data.id,
     });
-  } catch (error) {
+  } catch (err) {
     return NextResponse.json(
       {
         ok: false,
         synced: false,
-        error: error instanceof Error ? error.message : 'Unexpected sync error',
+        error: err instanceof Error ? err.message : 'Unexpected sync error',
       },
       { status: 500 }
     );
