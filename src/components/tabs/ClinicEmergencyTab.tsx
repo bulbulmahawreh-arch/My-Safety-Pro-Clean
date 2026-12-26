@@ -110,11 +110,12 @@ const CASE_TYPE_LABELS: Record<ClinicCaseType, string> = {
   'Supply Stock': 'مستلزمات العيادة (Supply Stock)',
 };
 
-const DISPATCH_LABELS: Record<WhatsAppMessageType | 'copy', string> = {
-  called: 'نداء الدور',
-  near_turn: 'اقتراب الدور',
-  follow_up: 'متابعة',
-  copy: 'نسخ رسالة',
+const DISPATCH_LABELS: Record<WhatsAppMessageType | "copy", string> = {
+  called: "نداء الدور",
+  near_turn: "اقتراب الدور",
+  follow_up: "متابعة",
+  custom: "رسالة مخصصة",
+  copy: "نسخ رسالة",
 };
 
 const MAX_ATTACHMENT_SIZE_MB = 15;
