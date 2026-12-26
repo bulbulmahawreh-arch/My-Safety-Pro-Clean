@@ -1,17 +1,21 @@
 /* eslint-disable @next/next/no-img-element */
 'use client';
 
-import React, { useMemo, useState , useCallback } from 'react';
+import React, { useMemo, useState, useCallback } from 'react';
 import {
   Activity,
   AlertCircle,
   CalendarClock,
+  Check,
   CheckCircle2,
+  Copy,
   FileDown,
   FileText,
   Film,
   HeartPulse,
   ImagePlus,
+  MessageCircle,
+  PhoneCall,
   PlusCircle,
   Search,
   Siren,
@@ -27,6 +31,12 @@ import {
 import { generateReferenceCode, sanitizeText } from '../../lib/safety-engine';
 import { exportClinicLogsToCsv, exportPrintablePdfReport } from '../../lib/export-reports';
 import { useFeatureFlags } from '@/core/hooks/useFeatureFlags';
+import {
+  openWhatsAppNotification,
+  copyWhatsAppMessage,
+  normalizePhoneForWhatsApp,
+  type WhatsAppMessageType,
+} from '../../services/clinicPortal';
 
 interface ClinicEmergencyTabProps {
   logs: ClinicEmergencyEntry[];
@@ -35,6 +45,15 @@ interface ClinicEmergencyTabProps {
   onDeleteLog: (id: string) => Promise<void>;
   piUsername?: string;
 }
+
+type ClinicEntryWithContact = ClinicEmergencyEntry & {
+  phone?: string;
+  contactPhone?: string;
+  patientPhone?: string;
+  fullName?: string;
+  patientName?: string;
+  queueNumber?: number | string;
+};
 
 const STATUS_BADGES: Record<ClinicStatus, string> = {
   Resolved: 'bg-emerald-50 text-emerald-700 border-emerald-200',
@@ -87,6 +106,25 @@ const readAttachmentFile = (file: File): Promise<SafetyAttachment> => {
   });
 };
 
+const extractPhoneFromEntry = (item: ClinicEntryWithContact): string => {
+  const direct = item.phone || item.contactPhone || item.patientPhone || '';
+  if (direct.trim()) return direct.trim();
+
+  const combinedText = `${item.summary || ''} ${item.firstAidGiven || ''}`;
+  const match = combinedText.match(/(?:\+?962|00962|0)?7[789]\d{7}/);
+  return match ? match[0] : '';
+};
+
+const extractNameFromEntry = (item: ClinicEntryWithContact): string => {
+  return (
+    item.fullName ||
+    item.patientName ||
+    item.locationZone ||
+    item.caseCode ||
+    'المراجع الكريم'
+  );
+};
+
 export default function ClinicEmergencyTab({
   logs,
   onAddLog,
@@ -98,6 +136,9 @@ export default function ClinicEmergencyTab({
   const isPiIntegrationEnabled = flagsLoaded && featureFlags.piIntegration;
   const [incidentType, setIncidentType] = useState<ClinicCaseType>('First Aid');
   const [locationZone, setLocationZone] = useState('');
+  const [patientName, setPatientName] = useState('');
+  const [patientPhone, setPatientPhone] = useState('');
+  const [queueNumber, setQueueNumber] = useState('');
   const [summary, setSummary] = useState('');
   const [firstAidGiven, setFirstAidGiven] = useState('');
   const [followUpDate, setFollowUpDate] = useState('');
@@ -111,6 +152,8 @@ export default function ClinicEmergencyTab({
   const [typeFilter, setTypeFilter] = useState<'ALL' | ClinicCaseType>('ALL');
   const [statusFilter, setStatusFilter] = useState<'ALL' | ClinicStatus>('ALL');
   const [needsActionOnly, setNeedsActionOnly] = useState(false);
+  const [feedbackMessage, setFeedbackMessage] = useState<string>('');
+  const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const todayStr = getTodayDateString();
 
@@ -146,6 +189,67 @@ export default function ClinicEmergencyTab({
     });
   }, [logs, searchQuery, typeFilter, statusFilter, needsActionOnly, isNeedsFollowUp]);
 
+  const showFeedback = (msg: string) => {
+    setFeedbackMessage(msg);
+    window.setTimeout(() => {
+      setFeedbackMessage((prev) => (prev === msg ? '' : prev));
+    }, 4000);
+  };
+
+  const handleWhatsAppAction = (
+    item: ClinicEntryWithContact,
+    type: WhatsAppMessageType
+  ) => {
+    const phone = extractPhoneFromEntry(item);
+    const normalized = normalizePhoneForWhatsApp(phone);
+    if (!normalized) {
+      showFeedback('تعذر فتح واتساب: لا يوجد رقم هاتف أردني صالح في هذا السجل.');
+      return;
+    }
+
+    const fullName = extractNameFromEntry(item);
+    const opened = openWhatsAppNotification(
+      phone,
+      fullName,
+      item.queueNumber || item.caseCode,
+      type
+    );
+
+    if (opened) {
+      const label =
+        type === 'called'
+          ? 'نداء الدور'
+          : type === 'near_turn'
+            ? 'اقتراب الدور'
+            : 'متابعة';
+      showFeedback(`تم فتح واتساب (${label}) للمراجع: ${fullName}`);
+    }
+  };
+
+  const handleCopyMessage = async (item: ClinicEntryWithContact) => {
+    const phone = extractPhoneFromEntry(item);
+    const fullName = extractNameFromEntry(item);
+    const type: WhatsAppMessageType =
+      item.status === 'Follow-up' || item.status === 'Escalated' ? 'follow_up' : 'called';
+
+    const copied = await copyWhatsAppMessage({
+      phone: phone || '0790000000',
+      fullName,
+      queueNumber: item.queueNumber || item.caseCode,
+      type,
+    });
+
+    if (copied) {
+      setCopiedId(item.id);
+      showFeedback(`تم نسخ رسالة الواتساب الخاصة بالسجل ${item.caseCode}.`);
+      window.setTimeout(() => {
+        setCopiedId((prev) => (prev === item.id ? null : prev));
+      }, 2000);
+    } else {
+      showFeedback('تعذر نسخ الرسالة إلى الحافظة.');
+    }
+  };
+
   const handleAttachmentChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     setAttachmentError('');
     const file = e.target.files?.[0];
@@ -175,7 +279,19 @@ export default function ClinicEmergencyTab({
 
     setSubmitting(true);
     try {
-      const entry: ClinicEmergencyEntry = {
+      const contactNotes = [
+        patientName.trim() ? `المراجع: ${sanitizeText(patientName)}` : '',
+        patientPhone.trim() ? `هاتف: ${sanitizeText(patientPhone)}` : '',
+        queueNumber.trim() ? `دور: ${sanitizeText(queueNumber)}` : '',
+      ]
+        .filter(Boolean)
+        .join(' | ');
+
+      const mergedFirstAid = [sanitizeText(firstAidGiven), contactNotes]
+        .filter(Boolean)
+        .join(' — ');
+
+      const entry: ClinicEntryWithContact = {
         id: `cln-${Date.now()}`,
         createdAt: getTodayDateString(),
         followUpDate: followUpDate.trim() || undefined,
@@ -183,13 +299,19 @@ export default function ClinicEmergencyTab({
         incidentType,
         locationZone: sanitizeText(locationZone),
         summary: sanitizeText(summary),
-        firstAidGiven: sanitizeText(firstAidGiven),
+        firstAidGiven: mergedFirstAid,
         status,
         piAuthRef: isPiIntegrationEnabled ? piUsername : undefined,
         attachment,
+        phone: patientPhone.trim() || undefined,
+        fullName: patientName.trim() || undefined,
+        queueNumber: queueNumber.trim() || undefined,
       };
       await onAddLog(entry);
       setLocationZone('');
+      setPatientName('');
+      setPatientPhone('');
+      setQueueNumber('');
       setSummary('');
       setFirstAidGiven('');
       setFollowUpDate('');
@@ -249,7 +371,7 @@ export default function ClinicEmergencyTab({
             className="inline-flex shrink-0 items-center gap-1.5 px-3.5 py-2 min-h-[2.5rem] rounded-xl text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition"
           >
             <FileDown className="w-4 h-4" />
-              تصدير CSV ({filteredLogs.length})
+            تصدير CSV ({filteredLogs.length})
           </button>
           <button
             type="button"
@@ -257,10 +379,24 @@ export default function ClinicEmergencyTab({
             className="inline-flex shrink-0 items-center gap-1.5 px-3.5 py-2 min-h-[2.5rem] rounded-xl text-sm font-semibold bg-slate-800 text-white hover:bg-slate-900 transition"
           >
             <FileText className="w-4 h-4" />
-              طباعة / PDF
+            طباعة / PDF
           </button>
         </div>
       </div>
+
+      {feedbackMessage && (
+        <div className="bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-2xl px-4 py-3 text-xs font-bold flex items-center justify-between gap-2">
+          <span>{feedbackMessage}</span>
+          <button
+            type="button"
+            onClick={() => setFeedbackMessage('')}
+            className="text-emerald-700 hover:text-emerald-950"
+            aria-label="إغلاق التنبيه"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+      )}
 
       {stats.followUp > 0 && (
         <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
@@ -369,6 +505,41 @@ export default function ClinicEmergencyTab({
             </select>
           </div>
 
+          <div>
+            <label className="block text-xs font-bold text-slate-700 mb-1.5">اسم المراجع (اختياري لواتساب)</label>
+            <input
+              type="text"
+              value={patientName}
+              onChange={(e) => setPatientName(e.target.value)}
+              placeholder="مثال: محمود أحمد"
+              className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-rose-500 focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label className="block text-xs font-bold text-slate-700 mb-1.5">رقم واتساب المراجع (أردني)</label>
+            <input
+              dir="ltr"
+              type="tel"
+              value={patientPhone}
+              onChange={(e) => setPatientPhone(e.target.value)}
+              placeholder="079xxxxxxx أو 96279xxxxxxx"
+              className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-rose-500 focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label className="block text-xs font-bold text-slate-700 mb-1.5">رقم الدور (اختياري)</label>
+            <input
+              dir="ltr"
+              type="text"
+              value={queueNumber}
+              onChange={(e) => setQueueNumber(e.target.value)}
+              placeholder="مثال: 12"
+              className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:border-rose-500 focus:outline-none"
+            />
+          </div>
+
           <div className="md:col-span-2">
             <label className="block text-xs font-bold text-slate-700 mb-1.5">* ملخص الحالة أو الإجراء</label>
             <input
@@ -390,11 +561,11 @@ export default function ClinicEmergencyTab({
               onChange={(e) => setFollowUpDate(e.target.value)}
               className="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm bg-white focus:border-rose-500 focus:outline-none"
             />
-                {followUpDate && (
-                  <div className="mt-1 text-[11px] text-slate-500">
-                    <span dir="ltr" className="font-mono">{followUpDate}</span>
-                  </div>
-                )}
+            {followUpDate && (
+              <div className="mt-1 text-[11px] text-slate-500">
+                <span dir="ltr" className="font-mono">{followUpDate}</span>
+              </div>
+            )}
           </div>
 
           <div className="md:col-span-3">
@@ -553,8 +724,12 @@ export default function ClinicEmergencyTab({
                 </td>
               </tr>
             ) : (
-              filteredLogs.map((item) => {
+              filteredLogs.map((rawItem) => {
+                const item = rawItem as ClinicEntryWithContact;
                 const actionNeeded = isNeedsFollowUp(item);
+                const hasValidPhone = Boolean(normalizePhoneForWhatsApp(extractPhoneFromEntry(item)));
+                const isCopied = copiedId === item.id;
+
                 return (
                   <tr
                     key={item.id}
@@ -566,7 +741,9 @@ export default function ClinicEmergencyTab({
                     <td className="py-3 px-4 text-xs whitespace-nowrap">
                       <div className="text-slate-600">{item.createdAt}</div>
                       {item.followUpDate && (
-                  <div className="mt-0.5 font-semibold text-amber-700">متابعة: <span dir="ltr">{item.followUpDate}</span></div>
+                        <div className="mt-0.5 font-semibold text-amber-700">
+                          متابعة: <span dir="ltr">{item.followUpDate}</span>
+                        </div>
                       )}
                     </td>
                     <td className="py-3 px-4 font-medium text-slate-900 whitespace-nowrap">
@@ -627,14 +804,62 @@ export default function ClinicEmergencyTab({
                       </select>
                     </td>
                     <td className="py-3 px-4 whitespace-nowrap">
-                      <button
-                        type="button"
-                        onClick={() => onDeleteLog(item.id)}
-                        title="حذف السجل"
-                        className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition"
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </button>
+                      <div className="flex items-center gap-1">
+                        <button
+                          type="button"
+                          onClick={() => handleWhatsAppAction(item, 'called')}
+                          disabled={!hasValidPhone}
+                          title={hasValidPhone ? 'نداء عبر واتساب' : 'أضف رقم هاتف أردني صالح'}
+                          className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 disabled:opacity-40 disabled:cursor-not-allowed transition"
+                        >
+                          <PhoneCall className="w-3.5 h-3.5" />
+                          <span>نداء</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => handleWhatsAppAction(item, 'near_turn')}
+                          disabled={!hasValidPhone}
+                          title={hasValidPhone ? 'تنبيه اقتراب الدور' : 'أضف رقم هاتف أردني صالح'}
+                          className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold bg-sky-50 text-sky-700 border border-sky-200 hover:bg-sky-100 disabled:opacity-40 disabled:cursor-not-allowed transition"
+                        >
+                          <MessageCircle className="w-3.5 h-3.5" />
+                          <span>قريب</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => handleWhatsAppAction(item, 'follow_up')}
+                          disabled={!hasValidPhone}
+                          title={hasValidPhone ? 'رسالة متابعة واتساب' : 'أضف رقم هاتف أردني صالح'}
+                          className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 disabled:opacity-40 disabled:cursor-not-allowed transition"
+                        >
+                          <span>متابعة</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => handleCopyMessage(item)}
+                          title="نسخ رسالة الواتساب"
+                          className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-50 text-slate-700 border border-slate-200 hover:bg-slate-100 transition"
+                        >
+                          {isCopied ? (
+                            <Check className="w-3.5 h-3.5 text-emerald-600" />
+                          ) : (
+                            <Copy className="w-3.5 h-3.5" />
+                          )}
+                          <span>{isCopied ? 'نُسخ' : 'نسخ'}</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => onDeleteLog(item.id)}
+                          title="حذف السجل"
+                          className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 );
