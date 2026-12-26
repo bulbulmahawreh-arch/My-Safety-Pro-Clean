@@ -111,3 +111,12 @@ export async function fetchStockStatus() {
   if (error) throw error;
   return data ?? [];
 }
+export function openWhatsAppNotification(phone: string, fullName: string, queueNumber: number) {
+  let cleanPhone = phone.replace(/\D/g, "");
+  if (cleanPhone.startsWith("07")) {
+    cleanPhone = "962" + cleanPhone.slice(1);
+  }
+  const message = `مرحباً ${fullName}، تم النداء على دورك في العيادة الآن (الرقم ${queueNumber}).`;
+  const url = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
+  window.open(url, "_blank");
+}
