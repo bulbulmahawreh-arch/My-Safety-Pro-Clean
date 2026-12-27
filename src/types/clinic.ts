@@ -72,9 +72,11 @@ export interface RequisitionItem {
 
 export interface DispenseResult {
   ok: boolean;
+  error?: string;
   message?: string;
   visitId?: string;
   itemId?: string;
   dispensedQty?: number;
   remainingQty?: number;
 }
+
