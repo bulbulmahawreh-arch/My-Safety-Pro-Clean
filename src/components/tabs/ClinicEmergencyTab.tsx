@@ -2,14 +2,9 @@
 
 import React, { useMemo, useState, useCallback, useEffect } from 'react';
 import {
-  Activity,
-  AlertCircle,
   Boxes,
-  CalendarClock,
   Check,
-  CheckCircle2,
   ClipboardList,
-  Clock,
   Copy,
   Download,
   ExternalLink,
@@ -26,8 +21,6 @@ import {
   PlusCircle,
   RotateCcw,
   Search,
-  ShieldCheck,
-  Siren,
   SkipForward,
   Stethoscope,
   Trash2,
@@ -709,8 +702,8 @@ export default function ClinicEmergencyTab({
       r.messagePreview,
     ]);
     const csv = [header, ...rows]
-      .map((row) => row.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(','))
-      .join("\n");
+      .map((row) => row.map((v) => '"' + String(v).replace(/"/g, '""') + '"').join(','))
+      .join('\n');
     const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -720,3 +713,180 @@ export default function ClinicEmergencyTab({
     URL.revokeObjectURL(url);
   };
 
+  const handleAddRequisition = (e: React.FormEvent) => {
+    e.preventDefault();
+    const name = sanitizeText(newReqItem).trim();
+    const qty = Number(newReqQty);
+    if (!name || Number.isNaN(qty) || qty <= 0) {
+      showFeedback('يرجى إدخال اسم صنف وكمية صحيحة.');
+      return;
+    }
+    const row: RequisitionRow = {
+      id: `req-${Date.now()}`,
+      itemName: name,
+      unit: 'وحدة',
+      availableQty: 0,
+      reorderPoint: qty,
+      suggestedQty: qty,
+      status: 'مطلوب',
+    };
+    setRequisitions((prev) => [row, ...prev]);
+    setNewReqItem('');
+    setNewReqQty('10');
+    showFeedback('تمت إضافة طلب الشراء إلى القائمة.');
+  };
+
+  const handleAttachmentChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setAttachmentError('');
+    try {
+      const parsed = await readAttachmentFile(file);
+      setAttachment(parsed);
+    } catch (err) {
+      setAttachmentError(err instanceof Error ? err.message : 'تعذر إرفاق الملف.');
+    }
+  };
+
+  const handleCreateEntry = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!summary.trim()) {
+      showFeedback('يرجى إدخال ملخص الحالة قبل الحفظ.');
+      return;
+    }
+    setSubmitting(true);
+    try {
+      const id = `clinic-${Date.now()}`;
+      const caseCode = generateReferenceCode('CLN');
+      const entry: ClinicEntryWithContact = {
+        id,
+        caseCode,
+        incidentType,
+        locationZone: sanitizeText(locationZone.trim() || 'العيادة الرئيسية'),
+        summary: sanitizeText(summary.trim()),
+        firstAidGiven: sanitizeText(firstAidGiven.trim() || 'متابعة أولية'),
+        followUpDate: followUpDate || undefined,
+        status,
+        createdAt: new Date().toISOString(),
+        attachment,
+        fullName: patientName.trim() || undefined,
+        phone: patientPhone.trim() || undefined,
+        queueNumber: queueNumber.trim() || undefined,
+      };
+      await onAddLog(entry);
+      if (patientName.trim() || patientPhone.trim() || queueNumber.trim()) {
+        setContactOverrides((prev) => ({
+          ...prev,
+          [id]: {
+            fullName: patientName.trim() || undefined,
+            phone: patientPhone.trim() || undefined,
+            queueNumber: queueNumber.trim() || undefined,
+          },
+        }));
+      }
+      setLocationZone('');
+      setPatientName('');
+      setPatientPhone('');
+      setQueueNumber('');
+      setSummary('');
+      setFirstAidGiven('');
+      setFollowUpDate('');
+      setStatus('Resolved');
+      setAttachment(undefined);
+      setAttachmentError('');
+      setFileInputKey((k) => k + 1);
+      showFeedback(`تم تسجيل الحالة (${caseCode}) بنجاح.`);
+    } catch {
+      showFeedback('تعذر حفظ الحالة. يرجى المحاولة مرة أخرى.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  return (
+    <div dir="rtl" className="space-y-5 text-slate-900">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+        <div className="flex items-center gap-3">
+          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-rose-50 text-rose-600">
+            <HeartPulse className="h-5 w-5" />
+          </div>
+          <div>
+            <h2 className="text-base font-bold text-slate-900">
+              العيادة والمخزون الطبي (Clinic &amp; Medical Store)
+            </h2>
+            <p className="text-xs text-slate-500">
+              {isPiIntegrationEnabled && piUsername ? `Pi User: @${piUsername} · ` : ''}
+              إجمالي الحالات: {stats.total} · بانتظار المتابعة: {stats.followUp} · متأخر اليوم:{' '}
+              {stats.overdueToday}
+            </p>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={callNextPatient}
+            className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-emerald-700"
+          >
+            <PhoneCall className="h-3.5 w-3.5" />
+            نداء التالي
+          </button>
+          <button
+            type="button"
+            onClick={() => setBatchModalOpen(true)}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+          >
+            <MessageCircle className="h-3.5 w-3.5" />
+            جهات الاتصال ({knownContacts.length})
+          </button>
+          <button
+            type="button"
+            onClick={() => setAuditModalOpen(true)}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+          >
+            <History className="h-3.5 w-3.5" />
+            سجل التدقيق ({auditHistory.length})
+</button>
+          <button
+            type="button"
+            onClick={() => setKioskMode((v) => !v)}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+          >
+            <Monitor className="h-3.5 w-3.5" />
+            {kioskMode ? 'إنهاء العرض' : 'وضع العرض'}
+          </button>
+          <button
+            type="button"
+            onClick={() => exportClinicLogsToCsv(logs)}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+          >
+            <Download className="h-3.5 w-3.5" />
+            CSV
+          </button>
+              <button
+                type="button"
+                onClick={() =>
+                  exportPrintablePdfReport("Clinic Emergency Log", `${todayStr} · Total: ${stats.total}`, ["Record", "Details"], logs.map((item, idx) => [String(idx + 1), JSON.stringify(item)]))
+                }
+                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+              >
+                <FileText className="h-3.5 w-3.5" />
+                PDF
+              </button>
+            </div>
+          </div>
+          {feedbackMessage && (
+            <div className="flex items-center justify-between gap-3 rounded-lg border border-sky-200 bg-sky-50 px-4 py-2.5 text-sm text-sky-900">
+              <span>{feedbackMessage}</span>
+              <button
+                type="button"
+                onClick={() => setFeedbackMessage('')}
+                className="rounded px-2 py-0.5 text-xs font-medium text-sky-700 hover:bg-sky-100"
+              >
+                X
+              </button>
+            </div>
+          )}
+    </div>
+  );
+}
