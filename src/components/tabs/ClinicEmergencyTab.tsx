@@ -866,7 +866,7 @@ export default function ClinicEmergencyTab({
               <button
                 type="button"
                 onClick={() =>
-                  exportPrintablePdfReport("Clinic Emergency Log", `${todayStr} · Total: ${stats.total}`, ["Record", "Details"], logs.map((item, idx) => [String(idx + 1), JSON.stringify(item)]))
+                  exportPrintablePdfReport("Clinic Emergency Log", `${todayStr} · Total: ${stats.total}`, ["#", "Case", "Date", "Zone", "Type", "Status", "Summary"], logs.map((item, idx) => [String(idx + 1), item.caseCode || item.id, item.createdAt || "", item.locationZone || "", String(item.incidentType || ""), String(item.status || ""), item.summary || item.firstAidGiven || ""]))
                 }
                 className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
               >
