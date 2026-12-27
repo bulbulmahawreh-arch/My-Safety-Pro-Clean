@@ -710,4 +710,4 @@ export default function ClinicEmergencyTab({
     ]);
     const csv = [header, ...rows]
       .map((row) => row.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(','))
-      .join('\
+      .join("\n");
