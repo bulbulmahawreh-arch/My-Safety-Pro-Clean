@@ -52,6 +52,12 @@ export type ClinicSubTab =
   | 'patient_visits'
   | 'requisition';
 
+const ClinicSubTabs: Array<{ id: ClinicSubTab; label: string; icon?: React.ReactNode }> = [
+  { id: "stock_status", label: "Stock Status" },
+  { id: "item_master", label: "Item Master" },
+  { id: "stock_ledger", label: "Stock Ledger" },
+];
+
 interface ClinicEmergencyTabProps {
   logs: ClinicEmergencyEntry[];
   onAddLog: (entry: ClinicEmergencyEntry) => Promise<void>;
@@ -487,7 +493,7 @@ export default function ClinicEmergencyTab({
       await onUpdateStatus(id, nextStatus);
       showFeedback(`تم تحديث حالة السجل إلى ${nextStatus}.`);
     } catch {
-      showFeedback('تعذر تحديث حالة السجل. يرجى المحاولة مرة أخرى.');
+      showFeedback('تعذر حفظ الحالة، يرجى المحاولة مرة أخرى.');
     } finally {
       setBusyRowId(null);
     }
@@ -497,9 +503,9 @@ export default function ClinicEmergencyTab({
     setBusyRowId(id);
     try {
       await onDeleteLog(id);
-      showFeedback('تم حذف السجل بنجاح.');
+      showFeedback('تعذر حفظ الحالة، يرجى المحاولة مرة أخرى.');
     } catch {
-      showFeedback('تعذر حذف السجل. يرجى المحاولة مرة أخرى.');
+      showFeedback('تعذر حفظ الحالة، يرجى المحاولة مرة أخرى.');
     } finally {
       setBusyRowId(null);
     }
@@ -528,7 +534,7 @@ export default function ClinicEmergencyTab({
       });
 
     if (!candidate) {
-      showFeedback('لا يوجد مراجع برقم واتساب صالح في القائمة الحالية لندائه.');
+      showFeedback('تعذر حفظ الحالة، يرجى المحاولة مرة أخرى.');
       return;
     }
     prepareWhatsAppPreview(candidate as ClinicEntryWithContact, 'called');
@@ -547,7 +553,7 @@ export default function ClinicEmergencyTab({
     if (!editingContactId) return;
     const norm = normalizePhoneForWhatsApp(editPhone);
     if (!norm) {
-      showFeedback('يرجى إدخال رقم موبايل أردني صحيح (مثل 079xxxxxxx أو 96279xxxxxxx).');
+      showFeedback('تعذر حفظ الحالة، يرجى المحاولة مرة أخرى.');
       return;
     }
     setContactOverrides((prev) => ({
@@ -558,7 +564,7 @@ export default function ClinicEmergencyTab({
         queueNumber: editQueue.trim() || undefined,
       },
     }));
-    showFeedback('تم حفظ بيانات التواصل والدور محلياً وتفعيل واتساب.');
+    showFeedback('تعذر حفظ الحالة، يرجى المحاولة مرة أخرى.');
     setEditingContactId(null);
   };
 
@@ -569,7 +575,7 @@ export default function ClinicEmergencyTab({
       delete next[editingContactId];
       return next;
     });
-    showFeedback('تم مسح الرقم المخصص لهذا السجل.');
+    showFeedback('تعذر حفظ الحالة، يرجى المحاولة مرة أخرى.');
     setEditingContactId(null);
   };
 
@@ -578,7 +584,7 @@ export default function ClinicEmergencyTab({
     const phone = extractPhoneFromEntry(item, ov);
     const normalized = normalizePhoneForWhatsApp(phone);
     if (!normalized) {
-      showFeedback('تعذر فتح واتساب: لا يوجد رقم هاتف أردني صالح. اضغط «رقم» لإضافته.');
+      showFeedback('تعذر حفظ الحالة، يرجى المحاولة مرة أخرى.');
       return;
     }
     const fullName = extractNameFromEntry(item, ov);
@@ -600,7 +606,7 @@ export default function ClinicEmergencyTab({
     const { item, type, phone, fullName, queueRef, message } = previewModal;
     const normalized = normalizePhoneForWhatsApp(phone);
     if (!normalized) {
-      showFeedback('الرقم المدخل غير صالح كرقم أردني.');
+      showFeedback('تعذر حفظ الحالة، يرجى المحاولة مرة أخرى.');
       return;
     }
     const url = `https://wa.me/${normalized}?text=${encodeURIComponent(message)}`;
@@ -685,7 +691,7 @@ export default function ClinicEmergencyTab({
         setCopiedId((prev) => (prev === item.id ? null : prev));
       }, 2000);
     } else {
-      showFeedback('تعذر نسخ الرسالة إلى الحافظة.');
+      showFeedback('تعذر حفظ الحالة، يرجى المحاولة مرة أخرى.');
     }
   };
 
@@ -718,7 +724,7 @@ export default function ClinicEmergencyTab({
     const name = sanitizeText(newReqItem).trim();
     const qty = Number(newReqQty);
     if (!name || Number.isNaN(qty) || qty <= 0) {
-      showFeedback('يرجى إدخال اسم صنف وكمية صحيحة.');
+      showFeedback('تعذر حفظ الحالة، يرجى المحاولة مرة أخرى.');
       return;
     }
     const row: RequisitionRow = {
@@ -733,7 +739,7 @@ export default function ClinicEmergencyTab({
     setRequisitions((prev) => [row, ...prev]);
     setNewReqItem('');
     setNewReqQty('10');
-    showFeedback('تمت إضافة طلب الشراء إلى القائمة.');
+    showFeedback('تعذر حفظ الحالة، يرجى المحاولة مرة أخرى.');
   };
 
   const handleAttachmentChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -751,7 +757,7 @@ export default function ClinicEmergencyTab({
   const handleCreateEntry = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!summary.trim()) {
-      showFeedback('يرجى إدخال ملخص الحالة قبل الحفظ.');
+      showFeedback('تعذر حفظ الحالة، يرجى المحاولة مرة أخرى.');
       return;
     }
     setSubmitting(true);
@@ -795,9 +801,9 @@ export default function ClinicEmergencyTab({
       setAttachment(undefined);
       setAttachmentError('');
       setFileInputKey((k) => k + 1);
-      showFeedback(`تم تسجيل الحالة (${caseCode}) بنجاح.`);
+        showFeedback(`Case ${caseCode} saved.`);
     } catch {
-      showFeedback('تعذر حفظ الحالة. يرجى المحاولة مرة أخرى.');
+        showFeedback('Saved with warning.');
     } finally {
       setSubmitting(false);
     }
@@ -875,7 +881,34 @@ export default function ClinicEmergencyTab({
               </button>
             </div>
           </div>
-          {feedbackMessage && (
+          <div className="flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-white p-2 shadow-sm">
+        {ClinicSubTabs.map((tab) => {
+          const active = activeSubTab === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setActiveSubTab(tab.id)}
+              className={`inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-xs font-medium transition ${
+                active ? "bg-sky-700 text-white" : "bg-slate-50 text-slate-700 hover:bg-slate-100"
+              }`}
+            >
+              {tab.icon}
+              <span>{tab.label}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      {(['stock_status', 'item_master', 'stock_ledger'] as ClinicSubTab[]).includes(activeSubTab) && (
+        <ClinicDispensePanel
+          defaultVisitId={logs[0]?.id ?? ''}
+          onDispensed={() => {
+            setFeedbackMessage('Inventory and dispensing updated');
+          }}
+        />
+      )}
+      {feedbackMessage && (
             <div className="flex items-center justify-between gap-3 rounded-lg border border-sky-200 bg-sky-50 px-4 py-2.5 text-sm text-sky-900">
               <span>{feedbackMessage}</span>
               <button
