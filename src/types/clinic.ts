@@ -71,6 +71,8 @@ export interface RequisitionItem {
 }
 
 export interface DispenseResult {
+  itemName?: string;
+  details?: { code?: string; [key: string]: unknown };
   ok: boolean;
   error?: string;
   message?: string;
