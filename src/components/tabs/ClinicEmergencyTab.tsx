@@ -1,6 +1,6 @@
+'use client';
 import { ClinicDispensePanel } from '../clinic/ClinicDispensePanel';
 /* eslint-disable @next/next/no-img-element */
-'use client';
 
 import React, { useMemo, useState, useCallback, useEffect } from 'react';
 import {
