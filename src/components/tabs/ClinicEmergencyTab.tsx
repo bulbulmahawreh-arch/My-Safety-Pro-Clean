@@ -1,3 +1,4 @@
+import { ClinicDispensePanel } from '../clinic/ClinicDispensePanel';
 /* eslint-disable @next/next/no-img-element */
 'use client';
 
@@ -1468,6 +1469,10 @@ export default function ClinicEmergencyTab({
           </div>
         </div>
       )}
+    
+      <section className="mt-6">
+        <ClinicDispensePanel />
+      </section>
     </div>
   );
 }
