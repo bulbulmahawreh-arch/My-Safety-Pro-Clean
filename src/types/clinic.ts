@@ -69,3 +69,12 @@ export interface RequisitionItem {
   suggestedQty: number;
   reason: 'out_of_stock' | 'below_min' | 'expiring_soon';
 }
+
+export interface DispenseResult {
+  ok: boolean;
+  message?: string;
+  visitId?: string;
+  itemId?: string;
+  dispensedQty?: number;
+  remainingQty?: number;
+}
