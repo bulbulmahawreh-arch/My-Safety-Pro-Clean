@@ -3,6 +3,8 @@
 import React, { useEffect, useState } from 'react';
 import type { DispenseResult } from '@/types/clinic';
 
+const normalizeDigits = (val: string) => val.replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x0660));
+
 interface ClinicDispensePanelProps {
   defaultVisitId?: string;
   onDispensed?: (result: DispenseResult) => void;
@@ -29,7 +31,7 @@ export function ClinicDispensePanel({
     e.preventDefault();
     const cleanVisitId = visitId.trim();
     const cleanItemName = itemName.trim();
-    const cleanQty = Number(qty);
+    const cleanQty = Number(normalizeDigits(String(qty)).trim());
 
     if (!cleanVisitId || !cleanItemName || !Number.isFinite(cleanQty) || cleanQty <= 0) {
       setFeedback({
@@ -120,7 +122,7 @@ export function ClinicDispensePanel({
           min={1}
           step={1}
           value={qty}
-          onChange={(e) => setQty(Number(e.target.value))}
+          onChange={(e) => { const n = Number(normalizeDigits(e.target.value).trim()); setQty(Number.isFinite(n) ? n : 0); }}
           className="rounded-lg border px-3 py-2 text-sm"
         />
       </div>
