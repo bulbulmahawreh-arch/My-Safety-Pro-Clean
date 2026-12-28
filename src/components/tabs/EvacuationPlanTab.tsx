@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useMemo, useState } from 'react';import { saveEvacuationItemLocally } from '../../lib/evacuationDemoAdapter';
+import { enqueueSyncItem } from '../../lib/offlineSyncQueue';
 
 import { fetchEvacuationPlans,
   upsertEvacuationPlan,
@@ -344,6 +345,18 @@ export default function EvacuationPlanTab() {
     }).catch((err) => {
       console.warn('Supabase drill sync failed:', err?.message || err);
       try {
+        enqueueSyncItem('evacuation_drill', String(entry?.id ?? ''), {
+          plan_code: activePlan.id,
+          unit_id: selectedUnitId || null,
+          target_sec: TARGET_DRILL_SEC,
+          elapsed_sec: elapsedSec,
+          overtime_sec: overtimeSec,
+          total_count: rosterStats.total,
+          accounted_count: rosterStats.accounted,
+          missing_count: rosterStats.missing,
+          absent_count: rosterStats.absent,
+          client_record_id: entry.id,
+        }, String((err as { message?: unknown })?.message || err || 'offline'));
         saveEvacuationItemLocally({
           id: String(entry?.id ?? ''),
           title: String(((activePlan as unknown as Record<string, unknown>)?.title ?? (activePlan as unknown as Record<string, unknown>)?.name ?? activePlan?.id ?? 'Evacuation Drill')),
