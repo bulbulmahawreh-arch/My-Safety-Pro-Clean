@@ -1,6 +1,7 @@
-﻿'use client';
+'use client';
 
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';import { saveEvacuationItemLocally } from '../../lib/evacuationDemoAdapter';
+
 import { fetchEvacuationPlans,
   upsertEvacuationPlan,
   upsertDrillLog,
@@ -342,6 +343,16 @@ export default function EvacuationPlanTab() {
       client_record_id: entry.id,
     }).catch((err) => {
       console.warn('Supabase drill sync failed:', err?.message || err);
+      try {
+        saveEvacuationItemLocally({
+          id: String(entry?.id ?? ''),
+          title: String(((activePlan as unknown as Record<string, unknown>)?.title ?? (activePlan as unknown as Record<string, unknown>)?.name ?? activePlan?.id ?? 'Evacuation Drill')),
+          zone_name: String(selectedUnitId || 'General'),
+          drill_type: 'Evacuation Drill',
+          status: 'Offline Sync Pending',
+          updated_at: new Date().toISOString(),
+        });
+      } catch {}
     });
 
     setDrillActive(false);

@@ -1,4 +1,5 @@
 'use client';
+import { loadLocalClinicLogs } from '../lib/clinicDemoAdapter';
 import { OneHandSafetyBar } from "../components/OneHandSafetyBar";
 import MobileOneHandedShell, {
   type MobileNavItem,
@@ -21,6 +22,7 @@ import RiskAnalysisTab from '../components/tabs/RiskAnalysisTab';
 import SettingsZonesTab from '../components/tabs/SettingsZonesTab';
 import ReadyFormsHubTab from '../components/tabs/ReadyFormsHubTab';
 import { isSupabaseConfigured } from '../lib/supabase';
+import { saveSafetyRecordLocally, loadLocalSafetyRecords } from '../lib/safetyDemoAdapter';
 import {
   loadSafetyRecords,
   addSafetyRecord,
@@ -206,8 +208,22 @@ export default function HomePage() {
       const safeLogs = Array.isArray(clinicRes)
         ? clinicRes
         : ((clinicRes as { logs?: unknown[] } | null | undefined)?.logs ?? []);
-      setSafetyRecords(asArray<SafetyRecord>(safeRecords));
-      setClinicLogs(asArray<ClinicEmergencyEntry>(safeLogs));
+  const localRecs = loadLocalSafetyRecords() as unknown as SafetyRecord[];
+  const remoteRecs = asArray<SafetyRecord>(safeRecords);
+  const mergedMap = new Map<string, SafetyRecord>();
+  for (const r of [...localRecs, ...remoteRecs]) {
+    const key = String((r as any)?.id ?? (r as any)?.reference_code ?? '');
+    if (key && !mergedMap.has(key)) mergedMap.set(key, r);
+  }
+  setSafetyRecords(Array.from(mergedMap.values()));
+      const localClinicLogs = loadLocalClinicLogs() as unknown as ClinicEmergencyEntry[];
+      const remoteClinicLogs = asArray<ClinicEmergencyEntry>(safeLogs);
+      const clinicMap = new Map<string, ClinicEmergencyEntry>();
+      for (const item of [...localClinicLogs, ...remoteClinicLogs]) {
+        const key = String((item as { id?: unknown })?.id ?? '').trim();
+        if (key && !clinicMap.has(key)) clinicMap.set(key, item);
+      }
+      setClinicLogs(Array.from(clinicMap.values()));
     } finally {
       setIsLoadingRecords(false);
     }
@@ -261,12 +277,43 @@ export default function HomePage() {
   }, [activeWorkspaceId, resolvedWorkspaceId, supabaseReady, refreshRecords]);
 
   const handleAddSafety = async (record: Record<string, unknown>) => {
-    const result = await addSafetyRecord({
-      ...record,
-      workspace_id: activeWorkspaceId ?? resolvedWorkspaceId,
-    } as Parameters<typeof addSafetyRecord>[0]);
-    setSafetyRecords(asArray<SafetyRecord>(extractSafetyRecords(result)));
-    setStatusBanner(t.common?.savedSuccess || 'تم الحفظ بنجاح.');
+    try {
+      const result = await addSafetyRecord({
+        ...record,
+        workspace_id: activeWorkspaceId ?? resolvedWorkspaceId,
+      } as Parameters<typeof addSafetyRecord>[0]);
+      setSafetyRecords(asArray<SafetyRecord>(extractSafetyRecords(result)));
+      setStatusBanner(t.common?.savedSuccess || 'تم الحفظ بنجاح.');
+    } catch {
+      const hazard = String(record.hazard ?? record.hazard_title ?? record.title ?? 'بلاغ سلامة');
+      const zone = String(record.zone ?? record.zone_name ?? record.location ?? 'عام');
+      const action = String(record.action ?? record.corrective_action ?? 'حفظ محلي - وضع تجريبي');
+      const severity = String(record.severity ?? 'medium');
+      const status = String(record.status ?? 'open');
+
+      const saved = saveSafetyRecordLocally({
+        code: typeof record.code === 'string' ? record.code : (typeof record.reference_code === 'string' ? record.reference_code : undefined),
+        hazard,
+        zone,
+        action,
+        severity,
+        status,
+      });
+
+      const fallbackRecord = {
+        id: saved.id,
+        reference_code: saved.id,
+        hazard_title: hazard,
+        zone_name: zone,
+        severity,
+        status,
+        corrective_action: action,
+        created_at: new Date().toISOString(),
+      } as unknown as SafetyRecord;
+
+      setSafetyRecords((prev) => [fallbackRecord, ...prev]);
+      setStatusBanner('تم الحفظ محلياً (وضع تجريبي)');
+    }
   };
 
   const handleChangeSafetyStatus = useCallback(async (id: string, status: SafetyRecord['status']) => {
@@ -702,3 +749,4 @@ export default function HomePage() {
     </>
   );
 }
+
