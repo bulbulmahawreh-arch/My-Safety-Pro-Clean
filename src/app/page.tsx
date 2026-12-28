@@ -1,4 +1,6 @@
 'use client';
+
+import { SyncQueueBar } from '../components/SyncQueueBar';
 import { loadLocalClinicLogs } from '../lib/clinicDemoAdapter';
 import { OneHandSafetyBar } from "../components/OneHandSafetyBar";
 import MobileOneHandedShell, {
@@ -657,6 +659,7 @@ export default function HomePage() {
       </MobileOneHandedShell>
 
       <main dir={isAr ? 'rtl' : 'ltr'} className="hidden min-h-screen bg-[#cfe8f3] p-4 pb-24 text-cyan-950 md:block md:p-6">
+        <SyncQueueBar />
         <div className="mx-auto max-w-7xl space-y-5">
           <header className="min-w-0 max-w-full overflow-visible rounded-2xl border border-cyan-200 bg-white p-4 shadow-sm">
             <div className="flex flex-col gap-3 border-b border-cyan-100 pb-4 sm:flex-row sm:items-center sm:justify-between">
