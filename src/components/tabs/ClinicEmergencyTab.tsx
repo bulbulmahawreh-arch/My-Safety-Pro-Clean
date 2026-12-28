@@ -1532,8 +1532,7 @@ export default function ClinicEmergencyTab({
               </button>
             </div>
           )}
-    
-      /* MY_SAFETY_PRO_WALLET_PANEL */
+
       <section className="rounded-2xl border-2 border-emerald-200 bg-white p-5 shadow-sm space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
           <div>
