@@ -107,7 +107,7 @@ const CHIP_TO_STATUS: Record<string, SafetyStatus> = {
 };
 
 const fieldClass =
-  'w-full rounded-xl border border-cyan-200 bg-[#f4fdff] px-3.5 py-2.5 text-sm text-cyan-950 placeholder:text-cyan-700/70 focus:border-cyan-600 focus:bg-white focus:outline-none';
+  'w-full rounded-xl border border-cyan-200 bg-[#f4fdff] px-3.5 py-2.5 text-[16px] text-cyan-950 placeholder:text-cyan-700/70 focus:border-cyan-600 focus:bg-white focus:outline-none';
 
 export function SafetyRecordsTab({
   records,
@@ -255,29 +255,29 @@ export function SafetyRecordsTab({
   }
 
   return (
-    <div className="space-y-6 pb-24 text-cyan-950" dir={isAr ? 'rtl' : 'ltr'}>
+    <div className="msp-page-shell space-y-6 pb-24 text-cyan-950" dir={isAr ? 'rtl' : 'ltr'}>
       <div className="grid grid-cols-2 gap-3 pb-2 md:grid-cols-4">
         <div className="rounded-xl border border-cyan-200 bg-cyan-50 p-4">
-          <div className="text-xs font-medium text-cyan-800">{isAr ? 'إجمالي السجلات' : 'Total Records'}</div>
+          <div className="text-[16px] font-medium text-cyan-800">{isAr ? 'إجمالي السجلات' : 'Total Records'}</div>
           <div className="mt-1 text-2xl font-bold text-cyan-950">{stats.total}</div>
         </div>
         <div className="rounded-xl border border-amber-200 bg-amber-50 p-4">
-          <div className="text-xs font-medium text-amber-800">{isAr ? 'مفتوح' : 'Open'}</div>
+          <div className="text-[16px] font-medium text-amber-800">{isAr ? 'مفتوح' : 'Open'}</div>
           <div className="mt-1 text-2xl font-bold text-amber-900">{stats.open}</div>
         </div>
         <div className="rounded-xl border border-teal-200 bg-teal-50 p-4">
-          <div className="text-xs font-medium text-teal-800">{isAr ? 'قيد المعالجة' : 'In Progress'}</div>
+          <div className="text-[16px] font-medium text-teal-800">{isAr ? 'قيد المعالجة' : 'In Progress'}</div>
           <div className="mt-1 text-2xl font-bold text-teal-900">{stats.inProgress}</div>
         </div>
         <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4">
-          <div className="text-xs font-medium text-emerald-800">{isAr ? 'مغلق' : 'Closed'}</div>
+          <div className="text-[16px] font-medium text-emerald-800">{isAr ? 'مغلق' : 'Closed'}</div>
           <div className="mt-1 text-2xl font-bold text-emerald-900">{stats.closed}</div>
         </div>
       </div>
 
       <form
         onSubmit={handleSubmit}
-        className="space-y-4 rounded-xl border border-cyan-200 bg-[#f4fdff] p-4"
+        className="space-y-6 rounded-xl border border-cyan-200 bg-[#f4fdff] p-4"
       >
         <div className="flex items-center justify-between">
           <h3 className="font-bold text-cyan-950">{isAr ? 'إضافة سجل سلامة جديد' : 'Add Safety Record'}</h3>
@@ -286,7 +286,7 @@ export function SafetyRecordsTab({
               type="button"
               onClick={() => void onRefresh()}
               disabled={isLoading || submitting}
-              className="rounded-xl border border-cyan-300 bg-white px-3 py-1.5 text-xs font-semibold text-cyan-900 hover:bg-cyan-100 disabled:opacity-50"
+              className="rounded-xl border border-cyan-300 bg-white px-4 py-2.5 text-[16px] font-semibold text-cyan-900 hover:bg-cyan-100 disabled:opacity-50"
             >
               {isAr ? 'تحديث' : 'Refresh'}
             </button>
@@ -376,7 +376,7 @@ export function SafetyRecordsTab({
 
         {feedback && (
           <div
-            className={`rounded-xl border px-3.5 py-2.5 text-sm font-medium ${
+            className={`rounded-xl border px-3.5 py-2.5 text-[16px] font-medium ${
               feedback.type === 'success'
                 ? 'border-emerald-300 bg-emerald-50 text-emerald-900'
                 : 'border-rose-300 bg-rose-50 text-rose-900'
@@ -389,7 +389,7 @@ export function SafetyRecordsTab({
         <button
           type="submit"
           disabled={submitting}
-          className="min-h-[44px] w-full rounded-xl bg-cyan-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#15803d] disabled:opacity-50 md:w-auto"
+          className="min-h-[44px] w-full rounded-xl bg-cyan-600 px-5 py-2.5 text-[16px] font-semibold text-white transition hover:bg-[#15803d] disabled:opacity-50 md:w-auto"
         >
           {submitting ? (isAr ? 'جاري الحفظ...' : 'Saving...') : isAr ? 'حفظ السجل' : 'Save Record'}
         </button>
@@ -436,13 +436,13 @@ export function SafetyRecordsTab({
       </div>
 
       {/* بطاقات عرض للموبايل بدون اقتطاع أو شريط تمرير */}
-      <div className="space-y-3 md:hidden">
+      <div className="space-y-5 md:hidden">
         {isLoading ? (
-          <div className="rounded-xl border border-cyan-200 bg-white p-5 text-center text-sm text-cyan-700">
+          <div className="rounded-xl border border-cyan-200 bg-white p-5 text-center text-[16px] text-cyan-700">
             {isAr ? 'جاري تحميل السجلات...' : 'Loading records...'}
           </div>
         ) : filteredRecords.length === 0 ? (
-          <div className="rounded-xl border border-cyan-200 bg-white p-5 text-center text-sm text-cyan-700">
+          <div className="rounded-xl border border-cyan-200 bg-white p-5 text-center text-[16px] text-cyan-700">
             {isAr ? 'لا توجد سجلات مطابقة.' : 'No matching records.'}
           </div>
         ) : (
@@ -458,19 +458,19 @@ export function SafetyRecordsTab({
                 key={record.id ?? `${getRefCode(record)}-${idx}`}
                 className="space-y-2.5 rounded-xl border border-cyan-200 bg-white p-4 shadow-sm"
               >
-                <div className="flex items-start justify-between gap-2">
+                <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0 flex-1">
-                    <div className="font-mono text-xs text-cyan-700">{getRefCode(record) || '-'}</div>
-                    <div className="break-words text-sm font-bold text-cyan-950">
+                    <div className="font-mono text-[16px] text-cyan-700">{getRefCode(record) || '-'}</div>
+                    <div className="break-words text-[16px] font-bold text-cyan-950">
                       {getHazardTitle(record) || '-'}
                     </div>
                   </div>
-                  <span className="shrink-0 rounded-lg bg-cyan-50 px-2 py-1 text-xs font-semibold text-cyan-900">
+                  <span className="shrink-0 rounded-lg bg-cyan-50 px-2 py-1 text-[16px] font-semibold text-cyan-900">
                     {formatSeverity(String(record.severity ?? ''), isAr)}
                   </span>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2 text-xs text-cyan-800">
+                <div className="grid grid-cols-2 gap-3 text-[16px] text-cyan-800">
                   <div className="break-words">
                     <span className="font-semibold">{isAr ? 'المنطقة: ' : 'Zone: '}</span>
                     {formatZone(getZoneName(record), isAr)}
@@ -482,20 +482,20 @@ export function SafetyRecordsTab({
                 </div>
 
                 {getCorrectiveAction(record) && (
-                  <div className="break-words rounded-lg bg-[#f4fdff] px-3 py-2 text-xs text-cyan-900">
+                  <div className="break-words rounded-lg bg-[#f4fdff] px-3 py-2 text-[16px] text-cyan-900">
                     <span className="font-semibold">{isAr ? 'الإجراء التصحيحي: ' : 'Corrective Action: '}</span>
                     {getCorrectiveAction(record)}
                   </div>
                 )}
 
-                <div className="flex items-center gap-2 pt-1">
+                <div className="flex items-center gap-3 pt-1">
                   <select
                     id={`record-card-status-${record.id ?? idx}`}
                     name={`recordCardStatus_${record.id ?? idx}`}
                     aria-label="تغيير حالة السجل"
                     value={currentStatus}
                     onChange={(e) => dispatchStatusChange(recId, e.target.value)}
-                    className="min-w-0 flex-1 rounded-lg border border-[#6ba8c2] bg-[#f4fafd] px-2.5 py-1.5 text-xs text-[#0b2e3d]"
+                    className="min-w-0 flex-1 rounded-lg border border-[#6ba8c2] bg-[#f4fafd] px-2.5 py-1.5 text-[16px] text-[#0b2e3d]"
                   >
                     <option value="Open">{isAr ? 'مفتوح' : 'Open'}</option>
                     <option value="In Progress">{isAr ? 'قيد المعالجة' : 'In Progress'}</option>
@@ -504,7 +504,7 @@ export function SafetyRecordsTab({
                   <button
                     type="button"
                     onClick={() => dispatchDelete(recId)}
-                    className="shrink-0 rounded-lg border border-rose-300 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-100"
+                    className="shrink-0 rounded-lg border border-rose-300 bg-rose-50 px-4 py-2.5 text-[16px] font-semibold text-rose-700 hover:bg-rose-100"
                   >
                     {isAr ? 'حذف' : 'Delete'}
                   </button>
@@ -517,7 +517,7 @@ export function SafetyRecordsTab({
 
       {/* جدول لسطح المكتب مع no-scrollbar */}
       <div className="no-scrollbar hidden overflow-x-auto rounded-xl border border-cyan-200 bg-white md:block">
-        <table className="w-full min-w-[720px] text-start text-sm text-cyan-950">
+        <table className="w-full min-w-[720px] text-start text-[16px] text-cyan-950">
           <thead className="border-b border-cyan-200 bg-cyan-100 text-cyan-950">
             <tr>
               <th className="p-3.5 font-semibold">{isAr ? 'الرمز' : 'Code'}</th>
@@ -565,14 +565,14 @@ export function SafetyRecordsTab({
                         : '-'}
                     </td>
                     <td data-cell="actions" className="whitespace-nowrap px-3 py-2.5">
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-3">
                         <select
                           id={`record-row-status-${record.id ?? idx}`}
                           name={`recordRowStatus_${record.id ?? idx}`}
                           aria-label="تغيير حالة السجل"
                           value={String(record.status ?? 'Open')}
                           onChange={(e) => dispatchStatusChange(recId, e.target.value)}
-                          className="rounded-lg border border-[#6ba8c2] bg-[#f4fafd] px-2 py-1 text-xs text-[#0b2e3d]"
+                          className="rounded-lg border border-[#6ba8c2] bg-[#f4fafd] px-2 py-1 text-[16px] text-[#0b2e3d]"
                         >
                           <option value="Open">{isAr ? 'مفتوح' : 'Open'}</option>
                           <option value="In Progress">{isAr ? 'قيد المعالجة' : 'In Progress'}</option>
@@ -581,7 +581,7 @@ export function SafetyRecordsTab({
                         <button
                           type="button"
                           onClick={() => dispatchDelete(recId)}
-                          className="rounded-lg border border-rose-300 bg-rose-50 px-2.5 py-1 text-xs font-semibold text-rose-700 hover:bg-rose-100"
+                          className="rounded-lg border border-rose-300 bg-rose-50 px-2.5 py-1 text-[16px] font-semibold text-rose-700 hover:bg-rose-100"
                         >
                           {isAr ? 'حذف' : 'Delete'}
                         </button>

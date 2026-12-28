@@ -1,6 +1,128 @@
-﻿@tailwind base;
+@tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* MSP_LOCK_START */
+@layer components {
+  .msp-page-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .msp-subtabs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+  }
+
+  .msp-subtabs-grid > button,
+  .msp-subtabs-grid > [role="tab"] {
+    min-height: 78px;
+    padding: 14px 16px;
+    border-radius: 16px;
+    border-width: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    text-align: right;
+  }
+
+  .msp-page-shell h1,
+  .msp-page-shell h2 {
+    font-size: clamp(20px, 1.5vw, 25px);
+    font-weight: 800;
+    line-height: 1.35;
+  }
+
+  .msp-page-shell h3,
+  .msp-page-shell h4 {
+    font-size: clamp(18px, 1.2vw, 21px);
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .msp-page-shell button,
+  .msp-page-shell [role="tab"] {
+    min-height: 44px;
+    font-size: 16px;
+    font-weight: 700;
+  }
+}
+/* MSP_LOCK_END */
+
+
+/* MY_SAFETY_PRO_STRICT_SYSTEM_START */
+@layer base {
+  :root {
+    --msp-font: var(--font-cairo), "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
+  }
+
+  html,
+  body,
+  .msp-app-body,
+  .msp-page-shell,
+  .msp-page-shell * {
+    font-family: var(--msp-font) !important;
+    letter-spacing: 0 !important;
+  }
+
+  .msp-page-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 16px 0;
+  }
+
+  /* Main headers & section titles */
+  header h1,
+  .msp-page-shell h1,
+  .msp-page-shell h2 {
+    font-size: clamp(20px, 1.6vw, 26px) !important;
+    font-weight: 800 !important;
+    line-height: 1.35 !important;
+    color: #0f172a;
+  }
+
+  .msp-page-shell h3,
+  .msp-page-shell h4,
+  [data-card-title="true"] {
+    font-size: clamp(18px, 1.25vw, 21px) !important;
+    font-weight: 700 !important;
+    line-height: 1.4 !important;
+  }
+
+  /* Keep buttons readable without overriding colored active states */
+  .msp-page-shell button,
+  .msp-page-shell [role="tab"] {
+    min-height: 42px;
+    font-size: 15.5px;
+    font-weight: 700;
+  }
+
+  /* Prevent white background override on colored sub-tab cards */
+  .msp-subtabs-grid button {
+    min-height: 76px;
+    border-width: 2px;
+  }
+
+  .msp-page-shell table th {
+    font-size: 15.5px !important;
+    font-weight: 800 !important;
+  }
+
+  .msp-page-shell table td,
+  .msp-page-shell input,
+  .msp-page-shell select,
+  .msp-page-shell textarea,
+  .msp-page-shell label {
+    font-size: 15px !important;
+    line-height: 1.55 !important;
+  }
+}
+/* MY_SAFETY_PRO_STRICT_SYSTEM_END */
+
 
 :root {
   --cyan-page-bg: #cfe8f3;

@@ -348,7 +348,7 @@ export default function EvacuationPlanTab() {
   };
 
   return (
-    <div className="space-y-5" dir="rtl">
+    <div className="msp-page-shell space-y-5" dir="rtl">
       <style>{`
         @media print {
           .no-print { display: none !important; }
@@ -363,16 +363,16 @@ export default function EvacuationPlanTab() {
             <h2 className="text-lg font-extrabold text-slate-900">
               خطة الإخلاء والطوارئ — وضع التشغيل الميداني
             </h2>
-            <p className="text-xs text-slate-600">
+            <p className="text-[16px] text-slate-600">
               طوارئ: الدفاع المدني 911 — الشرطة 911 — تحقق فوري من التفقد والطباعة المعتمدة.
             </p>
           </div>
-          <div className="no-print flex flex-wrap items-center gap-2">
+          <div className="no-print flex flex-wrap items-center gap-3">
             {!drillActive ? (
               <button
                 type="button"
                 onClick={triggerEmergencyMode}
-                className="rounded-lg bg-red-700 px-4 py-2 text-sm font-extrabold text-white shadow hover:bg-red-800"
+                className="rounded-lg bg-red-700 px-4 py-2 text-[16px] font-extrabold text-white shadow hover:bg-red-800"
               >
                 إعلان إخلاء نشط
               </button>
@@ -380,7 +380,7 @@ export default function EvacuationPlanTab() {
               <button
                 type="button"
                 onClick={finishEmergencyDrill}
-                className="rounded-lg bg-emerald-700 px-4 py-2 text-sm font-extrabold text-white shadow hover:bg-emerald-800"
+                className="rounded-lg bg-emerald-700 px-4 py-2 text-[16px] font-extrabold text-white shadow hover:bg-emerald-800"
               >
                 إنهاء وحفظ التمرين (
                 {overtimeSec > 0 ? formatDuration(overtimeSec) : formatDuration(remainingSec)})
@@ -389,7 +389,7 @@ export default function EvacuationPlanTab() {
             <button
               type="button"
               onClick={() => window.print()}
-              className="rounded-lg bg-[#0c4a6e] px-4 py-2 text-sm font-bold text-white hover:bg-[#075985]"
+              className="rounded-lg bg-[#0c4a6e] px-4 py-2 text-[16px] font-bold text-white hover:bg-[#075985]"
             >
               طباعة الخطة والتفقد
             </button>
@@ -400,14 +400,14 @@ export default function EvacuationPlanTab() {
           <div className="mt-4 rounded-xl border border-red-500 bg-red-50 p-4 text-red-950">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
-                <div className="text-xs font-bold uppercase text-red-700">
+                <div className="text-[16px] font-bold uppercase text-red-700">
                   حالة طوارئ مفعّلة الآن
                 </div>
                 <div className="text-xl font-black">{activePlan.zone}</div>
-                <div className="text-sm font-semibold">
+                <div className="text-[16px] font-semibold">
                   نقطة التجمع: {activePlan.assemblyPoint}
                 </div>
-                <div className="text-xs">
+                <div className="text-[16px]">
                   المسؤول: {activePlan.coordinator} — الإنذار: {activePlan.alarmType}
                 </div>
               </div>
@@ -426,12 +426,12 @@ export default function EvacuationPlanTab() {
       {activePlan && (
         <div className="rounded-xl border border-slate-300 bg-white p-4 shadow-sm print-sheet">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="text-sm font-bold text-[#0c4a6e]">قائمة التفقد:</span>
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="text-[16px] font-bold text-[#0c4a6e]">قائمة التفقد:</span>
               <select
                 value={activePlan.id}
                 onChange={(e) => setSelectedPlanId(e.target.value)}
-                className="no-print rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-semibold"
+                className="no-print rounded-lg border border-slate-300 px-4 py-2.5 text-[16px] font-semibold"
               >
                 {plans.map((p) => (
                   <option key={p.id} value={p.id}>
@@ -440,7 +440,7 @@ export default function EvacuationPlanTab() {
                 ))}
               </select>
             </div>
-            <div className="flex flex-wrap gap-2 text-xs font-bold">
+            <div className="flex flex-wrap gap-3 text-[16px] font-bold">
               <span className="rounded-full bg-slate-100 px-3 py-1 text-slate-800">
                 الإجمالي: {rosterStats.total}
               </span>
@@ -456,29 +456,29 @@ export default function EvacuationPlanTab() {
             </div>
           </div>
 
-          <form onSubmit={handleAddMember} className="no-print mt-3 flex flex-wrap gap-2">
+          <form onSubmit={handleAddMember} className="no-print mt-3 flex flex-wrap gap-3">
             <input
               value={memberName}
               onChange={(e) => setMemberName(e.target.value)}
               placeholder="اسم الموظف أو العامل *"
-              className="min-w-[180px] flex-1 rounded-lg border border-slate-300 px-3 py-1.5 text-sm"
+              className="min-w-[180px] flex-1 rounded-lg border border-slate-300 px-4 py-2.5 text-[16px]"
             />
             <input
               value={memberRole}
               onChange={(e) => setMemberRole(e.target.value)}
               placeholder="القسم / الدور"
-              className="min-w-[140px] rounded-lg border border-slate-300 px-3 py-1.5 text-sm"
+              className="min-w-[140px] rounded-lg border border-slate-300 px-4 py-2.5 text-[16px]"
             />
             <button
               type="submit"
-              className="rounded-lg bg-[#15803d] px-4 py-1.5 text-sm font-bold text-white hover:bg-[#166534]"
+              className="rounded-lg bg-[#15803d] px-4 py-1.5 text-[16px] font-bold text-white hover:bg-[#166534]"
             >
               إضافة للقائمة
             </button>
           </form>
 
           <div className="mt-3 overflow-x-auto">
-            <table className="w-full text-right text-sm">
+            <table className="w-full text-right text-[16px]">
               <thead>
                 <tr>
                   <th className="px-3 py-2">الاسم</th>
@@ -501,17 +501,17 @@ export default function EvacuationPlanTab() {
                       <td className="px-3 py-2 text-slate-600">{m.role}</td>
                       <td className="px-3 py-2">
                         {m.status === 'accounted' && (
-                          <span className="rounded bg-emerald-100 px-2 py-0.5 text-xs font-bold text-emerald-800">
+                          <span className="rounded bg-emerald-100 px-3 py-1 text-[16px] font-bold text-emerald-800">
                             تم التفقد
                           </span>
                         )}
                         {m.status === 'missing' && (
-                          <span className="rounded bg-red-100 px-2 py-0.5 text-xs font-bold text-red-800">
+                          <span className="rounded bg-red-100 px-3 py-1 text-[16px] font-bold text-red-800">
                             مفقود / بانتظار
                           </span>
                         )}
                         {m.status === 'absent' && (
-                          <span className="rounded bg-slate-200 px-2 py-0.5 text-xs font-bold text-slate-700">
+                          <span className="rounded bg-slate-200 px-3 py-1 text-[16px] font-bold text-slate-700">
                             غياب
                           </span>
                         )}
@@ -521,28 +521,28 @@ export default function EvacuationPlanTab() {
                           <button
                             type="button"
                             onClick={() => handleMemberStatus(m.id, 'accounted')}
-                            className="rounded bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-emerald-700"
+                            className="rounded bg-emerald-600 px-2.5 py-1 text-[16px] font-bold text-white hover:bg-emerald-700"
                           >
                             حاضر
                           </button>
                           <button
                             type="button"
                             onClick={() => handleMemberStatus(m.id, 'missing')}
-                            className="rounded bg-amber-500 px-2.5 py-1 text-xs font-bold text-white hover:bg-amber-600"
+                            className="rounded bg-amber-500 px-2.5 py-1 text-[16px] font-bold text-white hover:bg-amber-600"
                           >
                             مفقود
                           </button>
                           <button
                             type="button"
                             onClick={() => handleMemberStatus(m.id, 'absent')}
-                            className="rounded bg-slate-500 px-2.5 py-1 text-xs font-bold text-white hover:bg-slate-600"
+                            className="rounded bg-slate-500 px-2.5 py-1 text-[16px] font-bold text-white hover:bg-slate-600"
                           >
                             غياب
                           </button>
                           <button
                             type="button"
                             onClick={() => handleRemoveMember(m.id)}
-                            className="rounded bg-red-600 px-2 py-1 text-xs font-bold text-white hover:bg-red-700"
+                            className="rounded bg-red-600 px-2 py-1 text-[16px] font-bold text-white hover:bg-red-700"
                           >
                             حذف
                           </button>
@@ -565,31 +565,31 @@ export default function EvacuationPlanTab() {
             value={zone}
             onChange={(e) => setZone(e.target.value)}
             placeholder="المنطقة / القسم *"
-            className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            className="rounded-lg border border-slate-300 px-3 py-2 text-[16px]"
           />
           <input
             value={assemblyPoint}
             onChange={(e) => setAssemblyPoint(e.target.value)}
             placeholder="نقطة التجمع *"
-            className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            className="rounded-lg border border-slate-300 px-3 py-2 text-[16px]"
           />
           <input
             value={coordinator}
             onChange={(e) => setCoordinator(e.target.value)}
             placeholder="مسؤول الإخلاء"
-            className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            className="rounded-lg border border-slate-300 px-3 py-2 text-[16px]"
           />
           <input
             value={alarmType}
             onChange={(e) => setAlarmType(e.target.value)}
             placeholder="وسيلة الإنذار"
-            className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            className="rounded-lg border border-slate-300 px-3 py-2 text-[16px]"
           />
-          <div className="flex gap-2">
+          <div className="flex gap-3">
             <select
               value={status}
               onChange={(e) => setStatus(e.target.value as EvacuationItem['status'])}
-              className="rounded-lg border border-slate-300 px-2 py-2 text-sm"
+              className="rounded-lg border border-slate-300 px-2 py-2 text-[16px]"
             >
               <option value="Active">{isAr ? "نشط" : "Active"}</option>
               <option value="Review">{isAr ? "قيد المراجعة" : "Review"}</option>
@@ -597,7 +597,7 @@ export default function EvacuationPlanTab() {
             </select>
             <button
               type="submit"
-              className="rounded-lg bg-[#15803d] px-4 py-2 text-sm font-bold text-white hover:bg-[#166534]"
+              className="rounded-lg bg-[#15803d] px-4 py-2 text-[16px] font-bold text-white hover:bg-[#166534]"
             >
               حفظ
             </button>
@@ -607,7 +607,7 @@ export default function EvacuationPlanTab() {
 
       {/* جدول خطط الإخلاء */}
       <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm print-sheet">
-        <table className="w-full text-right text-sm">
+        <table className="w-full text-right text-[16px]">
           <thead>
             <tr>
               <th className="px-3 py-2.5">الرمز</th>
@@ -635,7 +635,7 @@ export default function EvacuationPlanTab() {
                     activePlan?.id === item.id ? 'bg-sky-50/70' : ''
                   }`}
                 >
-                  <td className="px-3 py-2.5 font-mono text-xs">{item.id}</td>
+                  <td className="px-3 py-2.5 font-mono text-[16px]">{item.id}</td>
                   <td className="px-3 py-2.5 font-semibold">{item.zone}</td>
                   <td className="px-3 py-2.5">{item.assemblyPoint}</td>
                   <td className="px-3 py-2.5">{item.coordinator}</td>
@@ -645,13 +645,13 @@ export default function EvacuationPlanTab() {
                     className="no-print px-3 py-2.5 whitespace-nowrap"
                     onClick={(e) => e.stopPropagation()}
                   >
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-3">
                       <select
                         value={item.status}
                         onChange={(e) =>
                           handleStatusChange(item.id, e.target.value as EvacuationItem['status'])
                         }
-                        className="rounded-lg border border-amber-500 bg-amber-50 px-2 py-1 text-xs font-semibold text-amber-900"
+                        className="rounded-lg border border-amber-500 bg-amber-50 px-2 py-1 text-[16px] font-semibold text-amber-900"
                       >
                         <option value="Active">{isAr ? "نشط" : "Active"}</option>
                         <option value="Review">{isAr ? "قيد المراجعة" : "Review"}</option>
@@ -660,7 +660,7 @@ export default function EvacuationPlanTab() {
                       <button
                         type="button"
                         onClick={() => handleDeletePlan(item.id)}
-                        className="rounded-lg bg-red-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-red-700"
+                        className="rounded-lg bg-red-600 px-2.5 py-1 text-[16px] font-bold text-white hover:bg-red-700"
                       >
                         حذف
                       </button>
@@ -675,12 +675,12 @@ export default function EvacuationPlanTab() {
 
       {/* سجل التمارين المنفذة */}
       {drillLogs.length > 0 && (
-        <div className="no-print rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-          <h3 className="text-sm font-bold text-slate-800">
+        <div className="no-print rounded-2xl border-2 border-slate-200/90 bg-white p-5 shadow-sm">
+          <h3 className="text-[16px] font-bold text-slate-800">
             سجل التمارين وحالات الإخلاء الأخيرة
           </h3>
           <div className="mt-2 overflow-x-auto">
-            <table className="w-full text-right text-xs">
+            <table className="w-full text-right text-[16px]">
               <thead>
                 <tr>
                   <th className="px-2.5 py-2">الرمز</th>

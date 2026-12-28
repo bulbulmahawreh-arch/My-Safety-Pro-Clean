@@ -54,29 +54,29 @@ export default function SettingsZonesTab({
   };
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-      <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-        <h3 className="text-base font-extrabold text-slate-900 flex items-center gap-2">
+    <div className="msp-page-shell grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+        <h3 className="text-base font-extrabold text-slate-900 flex items-center gap-3">
           <Building2 className="w-5 h-5 text-slate-800" />
           إدارة الأقسام الرئيسية للمنشأة ({departments.length})
         </h3>
-        <form onSubmit={handleAddDepartment} className="flex flex-col sm:flex-row gap-2">
+        <form onSubmit={handleAddDepartment} className="flex flex-col sm:flex-row gap-3">
           <input
             type="text"
             required
             value={deptName}
             onChange={(e) => setDeptName(e.target.value)}
             placeholder="اسم القسم (مثال: الجودة والمختبرات)"
-            className="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm"
+            className="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-[16px]"
           />
           <input
             type="text"
             value={deptCode}
             onChange={(e) => setDeptCode(e.target.value)}
             placeholder="الرمز (QAL)"
-            className="w-full sm:w-28 rounded-xl border border-slate-300 px-3 py-2 text-sm"
+            className="w-full sm:w-28 rounded-xl border border-slate-300 px-3 py-2 text-[16px]"
           />
-          <button type="submit" className="inline-flex items-center justify-center gap-1 px-4 py-2 rounded-xl text-sm font-bold bg-slate-900 text-white">
+          <button type="submit" className="inline-flex items-center justify-center gap-1 px-4 py-2 rounded-xl text-[16px] font-bold bg-slate-900 text-white">
             <PlusCircle className="w-4 h-4" />
             إضافة
           </button>
@@ -84,10 +84,10 @@ export default function SettingsZonesTab({
 
         <ul className="divide-y divide-slate-100">
           {departments.map((d) => (
-            <li key={d.id} className="py-2.5 flex items-center justify-between text-sm">
+            <li key={d.id} className="py-2.5 flex items-center justify-between text-[16px]">
               <div>
                 <span className="font-bold text-slate-900">{d.name}</span>
-                {d.code && <span className="mr-2 text-xs font-mono text-slate-500">({d.code})</span>}
+                {d.code && <span className="mr-2 text-[16px] font-mono text-slate-500">({d.code})</span>}
               </div>
               <button
                 type="button"
@@ -101,16 +101,16 @@ export default function SettingsZonesTab({
         </ul>
       </div>
 
-      <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-        <h3 className="text-base font-extrabold text-slate-900 flex items-center gap-2">
+      <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+        <h3 className="text-base font-extrabold text-slate-900 flex items-center gap-3">
           <MapPin className="w-5 h-5 text-blue-600" />
           مواقع العمل ونقاط التفتيش ({zones.length})
         </h3>
-        <form onSubmit={handleAddZone} className="flex flex-col sm:flex-row gap-2">
+        <form onSubmit={handleAddZone} className="flex flex-col sm:flex-row gap-3">
           <select
             value={selectedDeptId}
             onChange={(e) => setSelectedDeptId(e.target.value)}
-            className="rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white"
+            className="rounded-xl border border-slate-300 px-3 py-2 text-[16px] bg-white"
           >
             {departments.map((d) => (
               <option key={d.id} value={d.id}>{d.name}</option>
@@ -122,9 +122,9 @@ export default function SettingsZonesTab({
             value={zoneName}
             onChange={(e) => setZoneName(e.target.value)}
             placeholder="اسم الموقع / النقطة..."
-            className="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm"
+            className="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-[16px]"
           />
-          <button type="submit" className="inline-flex items-center justify-center gap-1 px-4 py-2 rounded-xl text-sm font-bold bg-blue-600 text-white">
+          <button type="submit" className="inline-flex items-center justify-center gap-1 px-4 py-2 rounded-xl text-[16px] font-bold bg-blue-600 text-white">
             <PlusCircle className="w-4 h-4" />
             إضافة
           </button>
@@ -134,10 +134,10 @@ export default function SettingsZonesTab({
           {zones.map((z) => {
             const dept = departments.find((d) => d.id === z.departmentId);
             return (
-              <li key={z.id} className="py-2.5 flex items-center justify-between text-sm">
+              <li key={z.id} className="py-2.5 flex items-center justify-between text-[16px]">
                 <div>
                   <span className="font-bold text-slate-900">{z.name}</span>
-                  <span className="mr-2 text-xs text-slate-500">— {dept?.name || 'عام'}</span>
+                  <span className="mr-2 text-[16px] text-slate-500">— {dept?.name || 'عام'}</span>
                 </div>
                 <button
                   type="button"

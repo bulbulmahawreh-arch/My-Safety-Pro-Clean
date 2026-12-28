@@ -53,20 +53,20 @@ export default function TrainingAwarenessTab({
   };
 
   return (
-    <div className="space-y-6">
-      <form onSubmit={handleSubmit} className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-        <h2 className="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+    <div className="msp-page-shell space-y-6">
+      <form onSubmit={handleSubmit} className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+        <h2 className="text-lg font-extrabold text-slate-900 flex items-center gap-3">
           <GraduationCap className="w-5 h-5 text-emerald-700" />
           تسجيل جلسة توعية أو تدريب عملي
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">نوع النشاط</label>
+            <label className="block text-[16px] font-bold text-slate-700 mb-1">نوع النشاط</label>
             <select
               value={sessionType}
               onChange={(e) => setSessionType(e.target.value as TrainingSessionEntry['sessionType'])}
-              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white"
+              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-[16px] bg-white"
             >
               <option value="awareness">محاضرة توعوية</option>
               <option value="practical_training">تدريب عملي</option>
@@ -75,23 +75,23 @@ export default function TrainingAwarenessTab({
           </div>
 
           <div className="md:col-span-2">
-            <label className="block text-xs font-bold text-slate-700 mb-1">* عنوان الموضوع التدريبي</label>
+            <label className="block text-[16px] font-bold text-slate-700 mb-1">* عنوان الموضوع التدريبي</label>
             <input
               type="text"
               required
               value={topicTitle}
               onChange={(e) => setTopicTitle(e.target.value)}
               placeholder="مثال: الاستخدام الآمن لطفايات الحريق والإخلاء السريع"
-              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-[16px]"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">القسم المستهدف</label>
+            <label className="block text-[16px] font-bold text-slate-700 mb-1">القسم المستهدف</label>
             <select
               value={departmentName}
               onChange={(e) => setDepartmentName(e.target.value)}
-              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white"
+              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-[16px] bg-white"
             >
               {departments.map((d) => (
                 <option key={d.id} value={d.name}>{d.name}</option>
@@ -100,11 +100,11 @@ export default function TrainingAwarenessTab({
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">موقع التنفيذ</label>
+            <label className="block text-[16px] font-bold text-slate-700 mb-1">موقع التنفيذ</label>
             <select
               value={zoneName}
               onChange={(e) => setZoneName(e.target.value)}
-              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white"
+              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-[16px] bg-white"
             >
               {zones.map((z) => (
                 <option key={z.id} value={z.name}>{z.name}</option>
@@ -113,44 +113,44 @@ export default function TrainingAwarenessTab({
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">الفئة المستهدفة (بدون أسماء)</label>
+            <label className="block text-[16px] font-bold text-slate-700 mb-1">الفئة المستهدفة (بدون أسماء)</label>
             <input
               type="text"
               value={targetGroup}
               onChange={(e) => setTargetGroup(e.target.value)}
-              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-[16px]"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">عدد المشاركين</label>
+            <label className="block text-[16px] font-bold text-slate-700 mb-1">عدد المشاركين</label>
             <input
               type="number"
               min={1}
               value={attendeesCount}
               onChange={(e) => setAttendeesCount(Number(e.target.value))}
-              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-[16px]"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">المدة (بالدقائق)</label>
+            <label className="block text-[16px] font-bold text-slate-700 mb-1">المدة (بالدقائق)</label>
             <input
               type="number"
               min={5}
               value={durationMinutes}
               onChange={(e) => setDurationMinutes(Number(e.target.value))}
-              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-[16px]"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">الجهة المنفذة</label>
-            <div className="flex gap-2">
+            <label className="block text-[16px] font-bold text-slate-700 mb-1">الجهة المنفذة</label>
+            <div className="flex gap-3">
               <select
                 value={providerType}
                 onChange={(e) => setProviderType(e.target.value as 'internal' | 'external')}
-                className="rounded-xl border border-slate-300 px-2.5 py-2 text-xs bg-white"
+                className="rounded-xl border border-slate-300 px-2.5 py-2 text-[16px] bg-white"
               >
                 <option value="internal">داخلية</option>
                 <option value="external">خارجية</option>
@@ -159,14 +159,14 @@ export default function TrainingAwarenessTab({
                 type="text"
                 value={providerDescription}
                 onChange={(e) => setProviderDescription(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-[16px]"
               />
             </div>
           </div>
         </div>
 
         <div className="flex justify-end">
-          <button type="submit" className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-sm font-bold bg-emerald-700 text-white hover:bg-emerald-800">
+          <button type="submit" className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-[16px] font-bold bg-emerald-700 text-white hover:bg-emerald-800">
             <PlusCircle className="w-4 h-4" />
             حفظ سجل التدريب
           </button>
@@ -174,7 +174,7 @@ export default function TrainingAwarenessTab({
       </form>
 
       <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
-        <table className="w-full text-sm text-right">
+        <table className="w-full text-[16px] text-right">
           <thead className="bg-slate-50 border-b border-slate-200 font-bold text-slate-700">
             <tr>
               <th className="py-3 px-4">الرمز</th>
@@ -194,12 +194,12 @@ export default function TrainingAwarenessTab({
             ) : (
               sessions.map((s) => (
                 <tr key={s.id}>
-                  <td className="py-3 px-4 font-mono text-xs font-bold">{s.referenceCode}</td>
-                  <td className="py-3 px-4 text-xs">{s.sessionDate}</td>
+                  <td className="py-3 px-4 font-mono text-[16px] font-bold">{s.referenceCode}</td>
+                  <td className="py-3 px-4 text-[16px]">{s.sessionDate}</td>
                   <td className="py-3 px-4 font-bold">{s.topicTitle}</td>
-                  <td className="py-3 px-4 text-xs">{s.departmentName} - {s.zoneName}</td>
-                  <td className="py-3 px-4 text-xs">{s.attendeesCount} ({s.targetGroup})</td>
-                  <td className="py-3 px-4 text-xs">{s.durationMinutes} دقيقة</td>
+                  <td className="py-3 px-4 text-[16px]">{s.departmentName} - {s.zoneName}</td>
+                  <td className="py-3 px-4 text-[16px]">{s.attendeesCount} ({s.targetGroup})</td>
+                  <td className="py-3 px-4 text-[16px]">{s.durationMinutes} دقيقة</td>
                   <td className="py-3 px-4">
                     <button type="button" onClick={() => onSaveSessions(sessions.filter((x) => x.id !== s.id))} className="p-1.5 text-slate-400 hover:text-rose-600">
                       <Trash2 className="w-4 h-4" />

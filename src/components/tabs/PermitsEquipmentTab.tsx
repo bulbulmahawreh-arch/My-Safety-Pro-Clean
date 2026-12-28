@@ -515,9 +515,9 @@ export default function PermitsEquipmentTab({
   };
 
   return (
-    <div className="space-y-6">
+    <div className="msp-page-shell space-y-6">
       {quickNotice && (
-        <div className="flex items-center justify-between rounded-xl border border-amber-200 bg-amber-50 px-4 py-2 text-xs font-bold text-amber-900">
+        <div className="flex items-center justify-between rounded-xl border border-amber-200 bg-amber-50 px-4 py-2 text-[16px] font-bold text-amber-900">
           <span>{quickNotice}</span>
           <button
             type="button"
@@ -530,23 +530,23 @@ export default function PermitsEquipmentTab({
       )}
 
       {qrModalOpen && (
-        <div className="space-y-3 rounded-2xl border border-amber-300 bg-white p-4 shadow-md">
+        <div className="space-y-5 rounded-2xl border border-amber-300 bg-white p-4 shadow-md">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 text-sm font-extrabold text-slate-900">
+            <div className="flex items-center gap-3 text-[16px] font-extrabold text-slate-900">
               <QrCode className="h-4 w-4 text-amber-600" />
               <span>مسح رمز QR (مركبة / تصريح / إنذار)</span>
             </div>
             <button
               type="button"
               onClick={() => setQrModalOpen(false)}
-              className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-bold text-slate-600 hover:bg-slate-100"
+              className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[16px] font-bold text-slate-600 hover:bg-slate-100"
             >
               <X className="h-4 w-4" />
               إغلاق
             </button>
           </div>
 
-          <div className="flex flex-col gap-2 sm:flex-row">
+          <div className="flex flex-col gap-3 sm:flex-row">
             <input
               type="text"
               value={qrInput}
@@ -558,12 +558,12 @@ export default function PermitsEquipmentTab({
                 }
               }}
               placeholder="أدخل رمز QR أو رقم اللوحة (مثال: VEH-101 أو 60-12345)"
-              className="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm"
+              className="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-[16px]"
             />
             <button
               type="button"
               onClick={() => handleApplyQrCode(qrInput)}
-              className="rounded-xl bg-amber-600 px-4 py-2 text-xs font-bold text-white hover:bg-amber-700"
+              className="rounded-xl bg-amber-600 px-4 py-2 text-[16px] font-bold text-white hover:bg-amber-700"
             >
               تطبيق الرمز
             </button>
@@ -572,7 +572,7 @@ export default function PermitsEquipmentTab({
               onClick={() =>
                 cameraActive ? stopQrCamera() : void startQrCamera(selectedCameraId || undefined)
               }
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2 text-xs font-bold text-white hover:bg-slate-800"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2 text-[16px] font-bold text-white hover:bg-slate-800"
             >
               <Camera className="h-4 w-4" />
               {cameraActive ? 'إيقاف الكاميرا' : 'تشغيل الكاميرا'}
@@ -587,7 +587,7 @@ export default function PermitsEquipmentTab({
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-[16px] font-bold text-slate-700 hover:bg-slate-50"
             >
               <Upload className="h-4 w-4" />
               رفع صورة QR
@@ -596,7 +596,7 @@ export default function PermitsEquipmentTab({
 
           {cameras.length > 0 && (
             <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center">
-              <label className="text-xs font-bold text-slate-700">الكاميرا المختارة:</label>
+              <label className="text-[16px] font-bold text-slate-700">الكاميرا المختارة:</label>
               <select
                 value={selectedCameraId}
                 onChange={(e) => {
@@ -606,7 +606,7 @@ export default function PermitsEquipmentTab({
                     void startQrCamera(id);
                   }
                 }}
-                className="rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-800"
+                className="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-[16px] font-medium text-slate-800"
               >
                 {cameras.map((cam) => (
                   <option key={cam.deviceId} value={cam.deviceId}>
@@ -626,15 +626,15 @@ export default function PermitsEquipmentTab({
             }`}
           />
 
-          {qrFeedback && <p className="text-xs font-semibold text-amber-800">{qrFeedback}</p>}
+          {qrFeedback && <p className="text-[16px] font-semibold text-amber-800">{qrFeedback}</p>}
         </div>
       )}
 
-      <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-slate-200 bg-white p-2 shadow-sm">
+      <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-slate-200 bg-white p-2 shadow-sm">
         <button
           type="button"
           onClick={() => setSub('vehicles')}
-          className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition sm:text-sm ${
+          className={`inline-flex items-center gap-3 rounded-xl px-4 py-2 text-[16px] font-bold transition sm:text-[16px] ${
             sub === 'vehicles' ? 'bg-amber-600 text-white' : 'text-slate-600 hover:bg-slate-100'
           }`}
         >
@@ -645,7 +645,7 @@ export default function PermitsEquipmentTab({
         <button
           type="button"
           onClick={() => setSub('permits')}
-          className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition sm:text-sm ${
+          className={`inline-flex items-center gap-3 rounded-xl px-4 py-2 text-[16px] font-bold transition sm:text-[16px] ${
             sub === 'permits' ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100'
           }`}
         >
@@ -656,7 +656,7 @@ export default function PermitsEquipmentTab({
         <button
           type="button"
           onClick={() => setSub('alarms')}
-          className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition sm:text-sm ${
+          className={`inline-flex items-center gap-3 rounded-xl px-4 py-2 text-[16px] font-bold transition sm:text-[16px] ${
             sub === 'alarms' ? 'bg-rose-600 text-white' : 'text-slate-600 hover:bg-slate-100'
           }`}
         >
@@ -667,7 +667,7 @@ export default function PermitsEquipmentTab({
         <button
           type="button"
           onClick={() => setSub('water_extinguishers')}
-          className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition sm:text-sm ${
+          className={`inline-flex items-center gap-3 rounded-xl px-4 py-2 text-[16px] font-bold transition sm:text-[16px] ${
             sub === 'water_extinguishers'
               ? 'bg-emerald-700 text-white'
               : 'text-slate-600 hover:bg-slate-100'
@@ -680,7 +680,7 @@ export default function PermitsEquipmentTab({
         <button
           type="button"
           onClick={openQrScanner}
-          className="ms-auto inline-flex items-center gap-1.5 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-bold text-amber-900 hover:bg-amber-100"
+          className="ms-auto inline-flex items-center gap-1.5 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-[16px] font-bold text-amber-900 hover:bg-amber-100"
         >
           <QrCode className="h-4 w-4" />
           مسح QR
@@ -694,15 +694,15 @@ export default function PermitsEquipmentTab({
               <h2 className="text-lg font-extrabold text-slate-900">
                 نموذج فحص وتفتيش سلامة المركبات والآليات
               </h2>
-              <p className="mt-0.5 text-xs text-slate-500">
+              <p className="mt-0.5 text-[16px] text-slate-500">
                 فحص شامل للهيكل، السلامة المرورية، الإطارات والحمولة، تجهيزات الطوارئ، والقرار الفني
               </p>
             </div>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-3">
               <button
                 type="button"
                 onClick={exportVehiclesCsv}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-emerald-700"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 py-2 text-[16px] font-bold text-white hover:bg-emerald-700"
               >
                 <FileDown className="h-4 w-4" />
                 تصدير CSV
@@ -710,7 +710,7 @@ export default function PermitsEquipmentTab({
               <button
                 type="button"
                 onClick={exportVehiclesPdf}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-slate-800 px-3.5 py-2 text-xs font-bold text-white hover:bg-slate-900"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-slate-800 px-3.5 py-2 text-[16px] font-bold text-white hover:bg-slate-900"
               >
                 <FileText className="h-4 w-4" />
                 طباعة النموذج / PDF
@@ -724,23 +724,23 @@ export default function PermitsEquipmentTab({
           >
             <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
               <div>
-                <label className="mb-1 block text-xs font-bold text-slate-700">* رقم المركبة / اللوحة</label>
+                <label className="mb-1 block text-[16px] font-bold text-slate-700">* رقم المركبة / اللوحة</label>
                 <input
                   type="text"
                   required
                   value={vehId}
                   onChange={(e) => setVehId(e.target.value)}
                   placeholder="مثال: 60-12345"
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-[16px]"
                 />
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-bold text-slate-700">فئة المركبة</label>
+                <label className="mb-1 block text-[16px] font-bold text-slate-700">فئة المركبة</label>
                 <select
                   value={vehCat}
                   onChange={(e) => setVehCat(e.target.value as VehicleCategory)}
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-[16px]"
                 >
                   <option value="freight_distribution">نقل وتوزيع</option>
                   <option value="service">خدمة</option>
@@ -749,22 +749,22 @@ export default function PermitsEquipmentTab({
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-bold text-slate-700">قراءة العداد (كم)</label>
+                <label className="mb-1 block text-[16px] font-bold text-slate-700">قراءة العداد (كم)</label>
                 <input
                   type="text"
                   value={odometerKm}
                   onChange={(e) => setOdometerKm(e.target.value)}
                   placeholder="مثال: 142500"
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-[16px]"
                 />
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-bold text-slate-700">القسم</label>
+                <label className="mb-1 block text-[16px] font-bold text-slate-700">القسم</label>
                 <select
                   value={vehDept}
                   onChange={(e) => setVehDept(e.target.value)}
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-[16px]"
                 >
                   {departments.map((d) => (
                     <option key={d.id} value={d.name}>
@@ -775,11 +775,11 @@ export default function PermitsEquipmentTab({
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-bold text-slate-700">موقع الفحص</label>
+                <label className="mb-1 block text-[16px] font-bold text-slate-700">موقع الفحص</label>
                 <select
                   value={vehZone}
                   onChange={(e) => setVehZone(e.target.value)}
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-[16px]"
                 >
                   {zones.map((z) => (
                     <option key={z.id} value={z.name}>
@@ -790,21 +790,21 @@ export default function PermitsEquipmentTab({
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-bold text-slate-700">رمز المفتش (بدون أسماء)</label>
+                <label className="mb-1 block text-[16px] font-bold text-slate-700">رمز المفتش (بدون أسماء)</label>
                 <input
                   type="text"
                   value={inspectorCode}
                   onChange={(e) => setInspectorCode(e.target.value)}
                   placeholder="INSP-01"
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-[16px]"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 gap-4 border-t border-slate-100 pt-2 md:grid-cols-2">
               <div className="space-y-2.5 rounded-xl border border-slate-200 bg-slate-50 p-4">
-                <h3 className="text-xs font-extrabold text-slate-900">أولاً: الهيكل الخارجي والسلامة العامة</h3>
-                <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">
+                <h3 className="text-[16px] font-extrabold text-slate-900">أولاً: الهيكل الخارجي والسلامة العامة</h3>
+                <label className="flex items-center gap-3 text-[16px] font-semibold text-slate-700">
                   <input
                     type="checkbox"
                     checked={exteriorBodyOk}
@@ -812,7 +812,7 @@ export default function PermitsEquipmentTab({
                   />
                   سلامة الهيكل الخارجي وخلوه من الضربات الجديدة
                 </label>
-                <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">
+                <label className="flex items-center gap-3 text-[16px] font-semibold text-slate-700">
                   <input
                     type="checkbox"
                     checked={lightingIndicatorsOk}
@@ -820,7 +820,7 @@ export default function PermitsEquipmentTab({
                   />
                   الإنارة والمؤشرات (الغمازات والفرامل)
                 </label>
-                <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">
+                <label className="flex items-center gap-3 text-[16px] font-semibold text-slate-700">
                   <input
                     type="checkbox"
                     checked={glassMirrorsOk}
@@ -828,7 +828,7 @@ export default function PermitsEquipmentTab({
                   />
                   الزجاج الأمامي والمرايا الجانبية
                 </label>
-                <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">
+                <label className="flex items-center gap-3 text-[16px] font-semibold text-slate-700">
                   <input
                     type="checkbox"
                     checked={wipersWasherOk}
@@ -841,17 +841,17 @@ export default function PermitsEquipmentTab({
                   value={newDamageNotes}
                   onChange={(e) => setNewDamageNotes(e.target.value)}
                   placeholder="توثيق أي أضرار أو ضربات جديدة في الهيكل..."
-                  className="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs"
+                  className="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-[16px]"
                 />
               </div>
 
               <div className="space-y-2.5 rounded-xl border border-slate-200 bg-slate-50 p-4">
-                <h3 className="text-xs font-extrabold text-slate-900">ثانياً: السلامة المرورية وأجهزة التنبيه</h3>
-                <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">
+                <h3 className="text-[16px] font-extrabold text-slate-900">ثانياً: السلامة المرورية وأجهزة التنبيه</h3>
+                <label className="flex items-center gap-3 text-[16px] font-semibold text-slate-700">
                   <input type="checkbox" checked={hornOk} onChange={(e) => setHornOk(e.target.checked)} />
                   منبه الصوت (بوق المركبة)
                 </label>
-                <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">
+                <label className="flex items-center gap-3 text-[16px] font-semibold text-slate-700">
                   <input
                     type="checkbox"
                     checked={serviceHandBrakeOk}
@@ -859,7 +859,7 @@ export default function PermitsEquipmentTab({
                   />
                   فرامل الخدمة وفرامل اليد
                 </label>
-                <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">
+                <label className="flex items-center gap-3 text-[16px] font-semibold text-slate-700">
                   <input
                     type="checkbox"
                     checked={seatbeltsAirbagsOk}
@@ -867,7 +867,7 @@ export default function PermitsEquipmentTab({
                   />
                   أحزمة الأمان والوسائد الهوائية
                 </label>
-                <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">
+                <label className="flex items-center gap-3 text-[16px] font-semibold text-slate-700">
                   <input
                     type="checkbox"
                     checked={reverseAlarmOk}
@@ -878,8 +878,8 @@ export default function PermitsEquipmentTab({
               </div>
 
               <div className="space-y-2.5 rounded-xl border border-slate-200 bg-slate-50 p-4">
-                <h3 className="text-xs font-extrabold text-slate-900">ثالثاً: الإطارات والحمولة</h3>
-                <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">
+                <h3 className="text-[16px] font-extrabold text-slate-900">ثالثاً: الإطارات والحمولة</h3>
+                <label className="flex items-center gap-3 text-[16px] font-semibold text-slate-700">
                   <input
                     type="checkbox"
                     checked={tiresPressureOk}
@@ -887,7 +887,7 @@ export default function PermitsEquipmentTab({
                   />
                   حالة وضغط الإطارات
                 </label>
-                <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">
+                <label className="flex items-center gap-3 text-[16px] font-semibold text-slate-700">
                   <input
                     type="checkbox"
                     checked={spareTireOk}
@@ -895,7 +895,7 @@ export default function PermitsEquipmentTab({
                   />
                   الإطار الاحتياطي (سبير)
                 </label>
-                <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">
+                <label className="flex items-center gap-3 text-[16px] font-semibold text-slate-700">
                   <input
                     type="checkbox"
                     checked={tireRepairKitOk}
@@ -904,11 +904,11 @@ export default function PermitsEquipmentTab({
                   عُدّة تغيير الإطارات والبنشر
                 </label>
                 <div>
-                  <label className="mb-1 block text-xs font-bold text-slate-700">حالة الحمولة</label>
+                  <label className="mb-1 block text-[16px] font-bold text-slate-700">حالة الحمولة</label>
                   <select
                     value={loadStatus}
                     onChange={(e) => setLoadStatus(e.target.value as LoadStatus)}
-                    className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                    className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-[16px]"
                   >
                     <option value="normal">حمولة نظامية وآمنة</option>
                     <option value="overweight">حمولة زائدة</option>
@@ -921,13 +921,13 @@ export default function PermitsEquipmentTab({
                   value={loadNotes}
                   onChange={(e) => setLoadNotes(e.target.value)}
                   placeholder="ملاحظات إضافية حول الحمولة أو التثبيت..."
-                  className="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs"
+                  className="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-[16px]"
                 />
               </div>
 
               <div className="space-y-2.5 rounded-xl border border-slate-200 bg-slate-50 p-4">
-                <h3 className="text-xs font-extrabold text-slate-900">رابعاً: تجهيزات الطوارئ والسلامة البيئية</h3>
-                <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">
+                <h3 className="text-[16px] font-extrabold text-slate-900">رابعاً: تجهيزات الطوارئ والسلامة البيئية</h3>
+                <label className="flex items-center gap-3 text-[16px] font-semibold text-slate-700">
                   <input
                     type="checkbox"
                     checked={fireExtinguisherOk}
@@ -935,7 +935,7 @@ export default function PermitsEquipmentTab({
                   />
                   طفاية الحريق (صالحة ومثبتة)
                 </label>
-                <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">
+                <label className="flex items-center gap-3 text-[16px] font-semibold text-slate-700">
                   <input
                     type="checkbox"
                     checked={firstAidKitOk}
@@ -943,7 +943,7 @@ export default function PermitsEquipmentTab({
                   />
                   حقيبة الإسعافات الأولية
                 </label>
-                <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">
+                <label className="flex items-center gap-3 text-[16px] font-semibold text-slate-700">
                   <input
                     type="checkbox"
                     checked={warningTriangleOk}
@@ -951,7 +951,7 @@ export default function PermitsEquipmentTab({
                   />
                   مثلث الطوارئ العاكس
                 </label>
-                <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">
+                <label className="flex items-center gap-3 text-[16px] font-semibold text-slate-700">
                   <input
                     type="checkbox"
                     checked={noFluidLeaksOk}
@@ -959,7 +959,7 @@ export default function PermitsEquipmentTab({
                   />
                   عدم وجود تسريب سوائل / زيوت
                 </label>
-                <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">
+                <label className="flex items-center gap-3 text-[16px] font-semibold text-slate-700">
                   <input
                     type="checkbox"
                     checked={exhaustEmissionsOk}
@@ -972,13 +972,13 @@ export default function PermitsEquipmentTab({
 
             <div className="grid grid-cols-1 items-end gap-4 rounded-xl border border-amber-200 bg-amber-50/60 p-4 md:grid-cols-3">
               <div>
-                <label className="mb-1 block text-xs font-extrabold text-slate-900">
+                <label className="mb-1 block text-[16px] font-extrabold text-slate-900">
                   خامساً: النتيجة والقرار الفني
                 </label>
                 <select
                   value={roadWorthiness}
                   onChange={(e) => setRoadWorthiness(e.target.value as RoadWorthiness)}
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-bold"
+                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-[16px] font-bold"
                 >
                   <option value="fit">صالحة للاستخدام (Fit)</option>
                   <option value="conditional">صالحة بشروط (Conditional)</option>
@@ -987,19 +987,19 @@ export default function PermitsEquipmentTab({
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-bold text-slate-700">ملاحظات وإجراءات تصحيحية</label>
+                <label className="mb-1 block text-[16px] font-bold text-slate-700">ملاحظات وإجراءات تصحيحية</label>
                 <input
                   type="text"
                   value={correctiveNotes}
                   onChange={(e) => setCorrectiveNotes(e.target.value)}
                   placeholder="أدخل الملاحظات أو الإجراء المطلوب..."
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-[16px]"
                 />
               </div>
 
               <button
                 type="submit"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-amber-600 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-amber-700"
+                className="inline-flex items-center justify-center gap-3 rounded-xl bg-amber-600 px-5 py-2.5 text-[16px] font-bold text-white transition hover:bg-amber-700"
               >
                 <CheckCircle2 className="h-4 w-4" />
                 حفظ بطاقة فحص المركبة
@@ -1008,7 +1008,7 @@ export default function PermitsEquipmentTab({
           </form>
 
           <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
-            <table className="w-full text-right text-sm">
+            <table className="w-full text-right text-[16px]">
               <thead className="border-b border-slate-200 bg-slate-50 font-bold text-slate-700">
                 <tr>
                   <th className="px-4 py-3">الرمز</th>
@@ -1031,21 +1031,21 @@ export default function PermitsEquipmentTab({
                 ) : (
                   vehicles.map((v) => (
                     <tr key={v.id} className="hover:bg-slate-50">
-                      <td className="px-4 py-3 font-mono text-xs font-bold">{v.referenceCode}</td>
-                      <td className="px-4 py-3 text-xs">{v.inspectedAt}</td>
+                      <td className="px-4 py-3 font-mono text-[16px] font-bold">{v.referenceCode}</td>
+                      <td className="px-4 py-3 text-[16px]">{v.inspectedAt}</td>
                       <td className="px-4 py-3 font-bold">{v.vehicleIdentifier}</td>
-                      <td className="px-4 py-3 text-xs">{VEHICLE_CATEGORY_LABELS[v.vehicleCategory]}</td>
-                      <td className="px-4 py-3 text-xs">
+                      <td className="px-4 py-3 text-[16px]">{VEHICLE_CATEGORY_LABELS[v.vehicleCategory]}</td>
+                      <td className="px-4 py-3 text-[16px]">
                         {v.departmentName} - {v.zoneName}
                       </td>
                       <td className="px-4 py-3">
                         <span
-                          className={`rounded-full border px-2.5 py-1 text-xs font-bold ${WORTHINESS_BADGES[v.roadWorthiness]}`}
+                          className={`rounded-full border px-2.5 py-1 text-[16px] font-bold ${WORTHINESS_BADGES[v.roadWorthiness]}`}
                         >
                           {WORTHINESS_LABELS[v.roadWorthiness]}
                         </span>
                       </td>
-                      <td className="px-4 py-3 text-xs text-slate-600">
+                      <td className="px-4 py-3 text-[16px] text-slate-600">
                         {v.correctiveNotes || v.newDamageNotes || '-'}
                       </td>
                       <td className="px-4 py-3">
@@ -1070,50 +1070,50 @@ export default function PermitsEquipmentTab({
         <div className="space-y-6">
           <form
             onSubmit={handleAddPermit}
-            className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+            className="space-y-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
           >
-            <h3 className="flex items-center gap-2 text-base font-extrabold text-slate-900">
+            <h3 className="flex items-center gap-3 text-base font-extrabold text-slate-900">
               <PlusCircle className="h-5 w-5 text-slate-800" />
               إصدار تصريح عمل جديد (داخلي / خارجي)
             </h3>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
               <div>
-                <label className="mb-1 block text-xs font-bold text-slate-700">نوع التصريح</label>
+                <label className="mb-1 block text-[16px] font-bold text-slate-700">نوع التصريح</label>
                 <input
                   type="text"
                   value={permitType}
                   onChange={(e) => setPermitType(e.target.value)}
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-[16px]"
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-bold text-slate-700">الجهة المنفذة</label>
+                <label className="mb-1 block text-[16px] font-bold text-slate-700">الجهة المنفذة</label>
                 <select
                   value={executorType}
                   onChange={(e) => setExecutorType(e.target.value as 'internal' | 'external')}
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-[16px]"
                 >
                   <option value="internal">فريق داخلي</option>
                   <option value="external">مقاول / جهة خارجية</option>
                 </select>
               </div>
               <div>
-                <label className="mb-1 block text-xs font-bold text-slate-700">* وصف الجهة المنفذة</label>
+                <label className="mb-1 block text-[16px] font-bold text-slate-700">* وصف الجهة المنفذة</label>
                 <input
                   type="text"
                   required
                   value={executorName}
                   onChange={(e) => setExecutorName(e.target.value)}
                   placeholder="مثال: فريق الصيانة الكهربائية / مقاول التكييف"
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-[16px]"
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-bold text-slate-700">القسم</label>
+                <label className="mb-1 block text-[16px] font-bold text-slate-700">القسم</label>
                 <select
                   value={permitDept}
                   onChange={(e) => setPermitDept(e.target.value)}
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-[16px]"
                 >
                   {departments.map((d) => (
                     <option key={d.id} value={d.name}>
@@ -1123,11 +1123,11 @@ export default function PermitsEquipmentTab({
                 </select>
               </div>
               <div>
-                <label className="mb-1 block text-xs font-bold text-slate-700">الموقع</label>
+                <label className="mb-1 block text-[16px] font-bold text-slate-700">الموقع</label>
                 <select
                   value={permitZone}
                   onChange={(e) => setPermitZone(e.target.value)}
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-[16px]"
                 >
                   {zones.map((z) => (
                     <option key={z.id} value={z.name}>
@@ -1137,30 +1137,30 @@ export default function PermitsEquipmentTab({
                 </select>
               </div>
               <div>
-                <label className="mb-1 block text-xs font-bold text-slate-700">المخاطر المحددة</label>
+                <label className="mb-1 block text-[16px] font-bold text-slate-700">المخاطر المحددة</label>
                 <input
                   type="text"
                   value={hazardsIdentified}
                   onChange={(e) => setHazardsIdentified(e.target.value)}
                   placeholder="شرر لحام، ارتفاع، كهرباء..."
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-[16px]"
                 />
               </div>
               <div className="md:col-span-3">
-                <label className="mb-1 block text-xs font-bold text-slate-700">شروط السلامة والوقاية</label>
+                <label className="mb-1 block text-[16px] font-bold text-slate-700">شروط السلامة والوقاية</label>
                 <input
                   type="text"
                   value={safetyPrecautions}
                   onChange={(e) => setSafetyPrecautions(e.target.value)}
                   placeholder="طفاية حريق، عزل الطاقة، معدات وقاية..."
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-[16px]"
                 />
               </div>
             </div>
             <div className="flex justify-end">
               <button
                 type="submit"
-                className="rounded-xl bg-slate-900 px-5 py-2 text-sm font-bold text-white hover:bg-slate-800"
+                className="rounded-xl bg-slate-900 px-5 py-2 text-[16px] font-bold text-white hover:bg-slate-800"
               >
                 حفظ تصريح العمل
               </button>
@@ -1168,7 +1168,7 @@ export default function PermitsEquipmentTab({
           </form>
 
           <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
-            <table className="w-full text-right text-sm">
+            <table className="w-full text-right text-[16px]">
               <thead className="border-b border-slate-200 bg-slate-50 font-bold text-slate-700">
                 <tr>
                   <th className="px-4 py-3">الرمز</th>
@@ -1190,17 +1190,17 @@ export default function PermitsEquipmentTab({
                 ) : (
                   permits.map((p) => (
                     <tr key={p.id}>
-                      <td className="px-4 py-3 font-mono text-xs font-bold">{p.referenceCode}</td>
-                      <td className="px-4 py-3 text-xs">{p.createdAt}</td>
+                      <td className="px-4 py-3 font-mono text-[16px] font-bold">{p.referenceCode}</td>
+                      <td className="px-4 py-3 text-[16px]">{p.createdAt}</td>
                       <td className="px-4 py-3 font-bold">{p.permitType}</td>
-                      <td className="px-4 py-3 text-xs">
+                      <td className="px-4 py-3 text-[16px]">
                         {p.executorType === 'internal' ? 'داخلي: ' : 'خارجي: '}
                         {p.executorName}
                       </td>
-                      <td className="px-4 py-3 text-xs">
+                      <td className="px-4 py-3 text-[16px]">
                         {p.departmentName} - {p.zoneName}
                       </td>
-                      <td className="px-4 py-3 text-xs text-slate-600">{p.safetyPrecautions || '-'}</td>
+                      <td className="px-4 py-3 text-[16px] text-slate-600">{p.safetyPrecautions || '-'}</td>
                       <td className="px-4 py-3">
                         <button
                           type="button"
@@ -1223,57 +1223,57 @@ export default function PermitsEquipmentTab({
         <div className="space-y-6">
           <form
             onSubmit={handleAddAlarm}
-            className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+            className="space-y-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
           >
-            <h3 className="flex items-center gap-2 text-base font-extrabold text-slate-900">
+            <h3 className="flex items-center gap-3 text-base font-extrabold text-slate-900">
               <BellRing className="h-5 w-5 text-rose-600" />
               سجل فحص لوحات الإنذار والطفايات
             </h3>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
               <div>
-                <label className="mb-1 block text-xs font-bold text-slate-700">* اسم اللوحة</label>
+                <label className="mb-1 block text-[16px] font-bold text-slate-700">* اسم اللوحة</label>
                 <input
                   type="text"
                   required
                   value={panelName}
                   onChange={(e) => setPanelName(e.target.value)}
                   placeholder="اللوحة الرئيسية / اللوحة الفرعية"
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-[16px]"
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-bold text-slate-700">تصنيف اللوحة</label>
+                <label className="mb-1 block text-[16px] font-bold text-slate-700">تصنيف اللوحة</label>
                 <select
                   value={isMainPanel ? 'main' : 'sub'}
                   onChange={(e) => setIsMainPanel(e.target.value === 'main')}
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-[16px]"
                 >
                   <option value="main">لوحة رئيسية</option>
                   <option value="sub">لوحة فرعية</option>
                 </select>
               </div>
               <div>
-                <label className="mb-1 block text-xs font-bold text-slate-700">رقم النقطة المعنونة (Point)</label>
+                <label className="mb-1 block text-[16px] font-bold text-slate-700">رقم النقطة المعنونة (Point)</label>
                 <input
                   type="text"
                   value={pointAddress}
                   onChange={(e) => setPointAddress(e.target.value)}
                   placeholder="مثال: Z01-D014"
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-[16px]"
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-bold text-slate-700">رقم اللوب (Loop)</label>
+                <label className="mb-1 block text-[16px] font-bold text-slate-700">رقم اللوب (Loop)</label>
                 <input
                   type="text"
                   value={loopNumber}
                   onChange={(e) => setLoopNumber(e.target.value)}
                   placeholder="Loop 1"
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-[16px]"
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-bold text-slate-700">
+                <label className="mb-1 block text-[16px] font-bold text-slate-700">
                   التسمية / المنطقة المبرمجة على اللوحة
                 </label>
                 <input
@@ -1281,15 +1281,15 @@ export default function PermitsEquipmentTab({
                   value={programmedLocation}
                   onChange={(e) => setProgrammedLocation(e.target.value)}
                   placeholder="مثال: مستودع رقم 2 - المدخل الشرقي"
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-[16px]"
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-bold text-slate-700">حالة القراءة</label>
+                <label className="mb-1 block text-[16px] font-bold text-slate-700">حالة القراءة</label>
                 <select
                   value={alarmStatus}
                   onChange={(e) => setAlarmStatus(e.target.value as FireAlarmEntry['status'])}
-                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+                  className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-[16px]"
                 >
                   <option value="ok">سليمة (Normal / OK)</option>
                   <option value="needs_maintenance">تحتاج صيانة</option>
@@ -1298,7 +1298,7 @@ export default function PermitsEquipmentTab({
                 </select>
               </div>
               <div className="md:col-span-3">
-                <label className="mb-1 block text-xs font-bold text-slate-700">
+                <label className="mb-1 block text-[16px] font-bold text-slate-700">
                   نص القراءة / العطل الظاهر على شاشة اللوحة
                 </label>
                 <input
@@ -1306,14 +1306,14 @@ export default function PermitsEquipmentTab({
                   value={issueDisplayed}
                   onChange={(e) => setIssueDisplayed(e.target.value)}
                   placeholder="مثال: SYSTEM NORMAL أو TROUBLE LOOP 1 DETECTOR 14"
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-[16px]"
                 />
               </div>
             </div>
             <div className="flex justify-end">
               <button
                 type="submit"
-                className="rounded-xl bg-rose-600 px-5 py-2 text-sm font-bold text-white hover:bg-rose-700"
+                className="rounded-xl bg-rose-600 px-5 py-2 text-[16px] font-bold text-white hover:bg-rose-700"
               >
                 حفظ قراءة لوحة الإنذار
               </button>
@@ -1321,7 +1321,7 @@ export default function PermitsEquipmentTab({
           </form>
 
           <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
-            <table className="w-full text-right text-sm">
+            <table className="w-full text-right text-[16px]">
               <thead className="border-b border-slate-200 bg-slate-50 font-bold text-slate-700">
                 <tr>
                   <th className="px-4 py-3">الرمز</th>
@@ -1343,16 +1343,16 @@ export default function PermitsEquipmentTab({
                 ) : (
                   alarms.map((a) => (
                     <tr key={a.id} className="hover:bg-slate-50">
-                      <td className="px-4 py-3 font-mono text-xs font-bold">{a.referenceCode}</td>
-                      <td className="px-4 py-3 text-xs font-bold">
+                      <td className="px-4 py-3 font-mono text-[16px] font-bold">{a.referenceCode}</td>
+                      <td className="px-4 py-3 text-[16px] font-bold">
                         {a.panelName} ({a.isMainPanel ? 'رئيسية' : 'فرعية'})
                       </td>
-                      <td className="px-4 py-3 font-mono text-xs">
+                      <td className="px-4 py-3 font-mono text-[16px]">
                         {a.pointAddress || '-'} / {a.loopNumber || '-'}
                       </td>
-                      <td className="px-4 py-3 text-xs">{a.programmedLocation || '-'}</td>
-                      <td className="px-4 py-3 text-xs text-slate-600">{a.issueDisplayed || '-'}</td>
-                      <td className="px-4 py-3 text-xs font-bold">{ALARM_STATUS_LABELS[a.status]}</td>
+                      <td className="px-4 py-3 text-[16px]">{a.programmedLocation || '-'}</td>
+                      <td className="px-4 py-3 text-[16px] text-slate-600">{a.issueDisplayed || '-'}</td>
+                      <td className="px-4 py-3 text-[16px] font-bold">{ALARM_STATUS_LABELS[a.status]}</td>
                       <td className="px-4 py-3">
                         <button
                           type="button"
@@ -1372,18 +1372,18 @@ export default function PermitsEquipmentTab({
       )}
 
       {sub === 'water_extinguishers' && (
-        <div id="water-fire-report" className="space-y-4">
+        <div id="water-fire-report" className="space-y-6">
           <div className="print-only-header hidden text-right">
             <div className="flex items-center justify-between">
               <div>
                 <h2 className="text-base font-bold text-slate-900">
                   تقرير النظام المائي والمرشات والطفايات
                 </h2>
-                <p className="text-xs text-slate-600">
+                <p className="text-[16px] text-slate-600">
                   الشركة التجارية للمواد الأساسية - مجموعة شعبان (القسطل)
                 </p>
               </div>
-              <div className="text-xs text-slate-600">
+              <div className="text-[16px] text-slate-600">
                 {new Date().toLocaleDateString('ar-JO')}
               </div>
             </div>
